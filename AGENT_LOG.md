@@ -215,3 +215,56 @@ Copy this outline for each entry:
   | University of Georgia | $370,950.00 | $374,950.00 | +1.08% |
   | University of California, Davis | $900,000.00 | $885,000.00 | -1.67% |
   | The University of North Carolina at Chapel Hill | $745,000.00 | $710,500.00 | -4.63% |
+
+  ## 2026-12-04: Q5 campus-area median days on market
+
+  - **Asked:**
+    ```
+    Read AGENTS.md and docs/data_description_sheet.md first. Check the latest version of the website on the main branch.
+
+    Implement Q5 only. Keep Q1 to Q4 unchanged.
+
+    Q5: For each campus area, what is the median days on market? Which campus area is the slowest (highest median), and which is the fastest (lowest median)?
+
+    Requirements:
+
+    - Only include sales with a sale_price from $10,000 to $5,000,000, including both limits.
+    - Group by university, not by city. There should be 11 campus areas.
+    - Calculate days on market as contract_date minus list_date, in days.
+    - Only use rows that have both dates. Do not treat missing dates as 0.
+    - Keep repeated street addresses.
+    - Calculate the median days on market and the number of sales used for each campus area.
+    - Identify the fastest and slowest campus areas with exact numbers. Report all ties if there are any.
+    - Write a clear answer to Q5.
+    - Use a horizontal lollipop chart to show the median days on market for all 11 campus areas.
+    - Sort the campus areas from the lowest to the highest median.
+    - Highlight the fastest campus area in green and the slowest in red. Use a muted color for the other campus areas.
+    - Show the median days next to each point. Include a chart title, axis labels, and a legend.
+    - Add tooltips showing the campus area, median days on market, and number of sales used.
+    - Add a simple table showing the results for all 11 campus areas.
+    - Check the results independently using both CSV and SQLite.
+    - Q5 should not change when visitors use website filters.
+    - Keep the design consistent with Q1 to Q4. Make sure it works on desktop and mobile without horizontal scrolling.
+    - Do not change the original dataset files.
+    - Update AGENT_LOG.md.
+    - Only use localhost (127.0.0.1) for browser testing.
+    - Do not commit directly to main or merge automatically.
+
+    Only work on Q5. Do not start Q6 yet.
+    ```
+  - **Agent produced:** Added an independent Q5 calculation using valid-price sales with both listing and contract dates, grouped by university without address deduplication. Added the exact fastest/slowest answer, an ascending horizontal lollipop chart with tie/slowest colors, accessible point tooltips, and a responsive table showing each median and sale count. Q1–Q4 calculations and answers remain unchanged.
+  - **Checked or changed:** The checkout matched latest `origin/main` (`7f0a7ba`) and work was done on `copilot/q5-days-on-market`. Independent CSV/Python and SQLite/window-function calculations agreed for all 11 groups. Browser checks against localhost verified all 11 chart/table rows, exact answers, unchanged Q1–Q4 answers, and no horizontal overflow at 1920px, 390px, or 320px; the console had no errors. An initial chart-axis scale produced awkward fractional tick labels; I caught that in the mobile browser check and adjusted the scale to show clean 0, 10, 20, 30, and 40 day ticks. JavaScript syntax and `git diff --check` passed; dataset files were unchanged.
+
+    | Campus area | Median days | Sales used |
+    |---|---:|---:|
+    | University of Illinois Urbana-Champaign | 7 | 2,868 |
+    | University of Michigan | 7 | 2,448 |
+    | University of Virginia | 7 | 2,049 |
+    | University of Wisconsin-Madison | 7 | 4,628 |
+    | The Pennsylvania State University | 8 | 908 |
+    | Purdue University | 10 | 3,896 |
+    | The University of North Carolina at Chapel Hill | 10 | 2,408 |
+    | University of California, Davis | 11 | 792 |
+    | The University of Iowa | 23.5 | 1,248 |
+    | University of Florida | 25 | 4,505 |
+    | University of Georgia | 27 | 2,278 |
