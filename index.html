@@ -887,12 +887,185 @@
       text-align: left;
     }
 
+    .q6-method {
+      margin: 0.75rem 0 0;
+      color: var(--muted);
+    }
+
+    .q6-chart {
+      margin: 1.5rem 0 0;
+      padding: 1.25rem;
+      border: 1px solid var(--line);
+      border-radius: 0.75rem;
+      background: var(--surface);
+      box-shadow: 0 0.5rem 1.5rem rgb(23 32 51 / 6%);
+    }
+
+    .q6-chart figcaption {
+      margin-bottom: 0.25rem;
+      font-weight: 650;
+    }
+
+    .q6-description {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.875rem;
+    }
+
+    .q6-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem 1.25rem;
+      margin: 0.75rem 0 1rem;
+      color: var(--muted);
+      font-size: 0.875rem;
+    }
+
+    .q6-legend .legend-dot {
+      border-radius: 50%;
+    }
+
+    .q6-legend .highest { background: var(--accent); }
+    .q6-legend .lowest { background: #238363; }
+    .q6-legend .other { background: var(--bar); }
+
+    .q6-heading, .q6-row, .q6-axis-row {
+      display: grid;
+      grid-template-columns: minmax(10rem, 14rem) minmax(0, 1fr) minmax(4.5rem, auto);
+      column-gap: 1rem;
+      align-items: center;
+    }
+
+    .q6-heading {
+      color: var(--muted);
+      font-size: 0.8rem;
+      font-weight: 650;
+    }
+
+    .q6-heading span:last-child {
+      text-align: right;
+    }
+
+    .q6-list {
+      margin: 0.35rem 0 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .q6-row {
+      min-height: 2.4rem;
+      padding: 0.35rem 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .q6-row:last-child {
+      border-bottom: 0;
+    }
+
+    .q6-university {
+      min-width: 0;
+      overflow-wrap: anywhere;
+    }
+
+    .q6-track {
+      position: relative;
+      display: block;
+      width: 100%;
+      height: 1.6rem;
+    }
+
+    .q6-dot {
+      position: absolute;
+      top: 50%;
+      left: var(--q6-position);
+      width: 0.85rem;
+      height: 0.85rem;
+      border: 2px solid var(--surface);
+      border-radius: 50%;
+      background: var(--bar);
+      box-shadow: 0 0 0 1px var(--bar);
+      cursor: help;
+      transform: translate(-50%, -50%);
+    }
+
+    .q6-dot:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 3px;
+    }
+
+    .q6-row.q6-highest .q6-dot {
+      background: var(--accent);
+      box-shadow: 0 0 0 1px var(--accent);
+    }
+
+    .q6-row.q6-lowest .q6-dot {
+      background: #238363;
+      box-shadow: 0 0 0 1px #238363;
+    }
+
+    .q6-value {
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+      font-weight: 650;
+      white-space: nowrap;
+    }
+
+    .q6-row.q6-highest .q6-value { color: var(--accent); }
+    .q6-row.q6-lowest .q6-value { color: #17684f; }
+
+    .q6-axis-row {
+      margin-top: 0.55rem;
+    }
+
+    .q6-axis {
+      position: relative;
+      height: 1.35rem;
+      color: var(--muted);
+      font-size: 0.75rem;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .q6-axis-tick {
+      position: absolute;
+      transform: translateX(-50%);
+      white-space: nowrap;
+    }
+
+    .q6-axis-tick:first-child {
+      transform: none;
+    }
+
+    .q6-axis-tick:last-child {
+      transform: translateX(-100%);
+    }
+
+    .q6-axis-label {
+      margin: 0.15rem 0 0;
+      color: var(--muted);
+      font-size: 0.8rem;
+      text-align: center;
+    }
+
+    .q6-table th,
+    .q6-table td:nth-child(n + 2) {
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .q6-table thead th:first-child {
+      text-align: left;
+    }
+
     @media (max-width: 40rem) {
       main {
         padding-top: 2rem;
       }
 
       .chart, .dumbbell-chart, .slope-chart, .q4-chart, .q5-chart {
+        padding: 1rem;
+      }
+
+      .q6-chart {
         padding: 1rem;
       }
 
@@ -1228,6 +1401,99 @@
       .q5-table td:nth-child(3) {
         text-align: left;
       }
+
+      .q6-heading, .q6-row, .q6-axis-row {
+        grid-template-columns: minmax(0, 1fr) auto;
+        column-gap: 0.65rem;
+      }
+
+      .q6-heading span:nth-child(2) {
+        display: none;
+      }
+
+      .q6-heading span:last-child {
+        text-align: right;
+      }
+
+      .q6-row {
+        grid-template-areas:
+          "university value"
+          "track track";
+        row-gap: 0.1rem;
+        padding: 0.5rem 0;
+      }
+
+      .q6-university { grid-area: university; }
+      .q6-track { grid-area: track; }
+      .q6-value { grid-area: value; }
+
+      .q6-axis-row > span:first-child,
+      .q6-axis-row > span:last-child {
+        display: none;
+      }
+
+      .q6-axis-row {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .q6-axis {
+        grid-column: 1 / -1;
+      }
+
+      .q6-table thead {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        padding: 0;
+        margin: -1px;
+        overflow: hidden;
+        clip: rect(0, 0, 0, 0);
+        white-space: nowrap;
+        border: 0;
+      }
+
+      .q6-table, .q6-table tbody {
+        display: block;
+        width: 100%;
+      }
+
+      .q6-table tbody tr {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        border-bottom: 1px solid var(--line);
+      }
+
+      .q6-table tbody tr:last-child {
+        border-bottom: 0;
+      }
+
+      .q6-table tbody td {
+        display: flex;
+        flex-direction: column;
+        gap: 0.1rem;
+        min-width: 0;
+        border: 0;
+        padding: 0.55rem 0.45rem;
+        text-align: left;
+        overflow-wrap: anywhere;
+      }
+
+      .q6-table tbody td:first-child {
+        grid-column: 1 / -1;
+        font-weight: 700;
+      }
+
+      .q6-table tbody td:not(:first-child)::before {
+        content: attr(data-label);
+        color: var(--muted);
+        font-size: 0.65rem;
+        font-weight: 600;
+        line-height: 1.25;
+      }
+
+      .q6-table td:nth-child(n + 2) {
+        text-align: left;
+      }
     }
   </style>
 </head>
@@ -1318,6 +1584,24 @@
       <div id="q5-results"></div>
     </section>
 
+    <section aria-labelledby="q6-heading">
+      <h2 id="q6-heading">Q6</h2>
+      <p class="intro">
+        For each campus area, what is the total annual property tax as a percent of the total sale price?
+        Which campus area has the highest tax burden, and which has the lowest?
+      </p>
+      <p id="q6-answer" class="answer" aria-live="polite"></p>
+      <p class="q6-method">
+        Q6 groups by university and includes sales priced from $10,000 to $5,000,000, inclusive,
+        only when annual property tax is greater than zero and less than 10% of the sale price.
+        Tax and sale-price totals use the same qualifying sales; repeated street addresses are retained.
+        Tax burden is total annual property tax divided by total sale price, multiplied by 100.
+        Rankings use unrounded totals from the full dataset and do not change with website filters.
+      </p>
+      <p id="q6-status" class="status">Loading the full dataset for Q6…</p>
+      <div id="q6-results"></div>
+    </section>
+
     <footer>
       Data: <a href="docs/data_description_sheet.md">College-town home sales dataset, version 1.0 (2026)</a>.
       Values are computed in this page from <code>data/college_town_home_sales.csv</code>.
@@ -1334,6 +1618,15 @@
     });
     const percentage = new Intl.NumberFormat("en-US", {
       minimumFractionDigits: 1,
+      maximumFractionDigits: 1
+    });
+    const q6Percentage = new Intl.NumberFormat("en-US", {
+      minimumFractionDigits: 2,
+      maximumFractionDigits: 2
+    });
+    const currencyWithTenths = new Intl.NumberFormat("en-US", {
+      style: "currency",
+      currency: "USD",
       maximumFractionDigits: 1
     });
 
@@ -2139,6 +2432,208 @@
       return (toUtcMilliseconds(endDate) - toUtcMilliseconds(startDate)) / 86400000;
     }
 
+    function parseTaxTenths(value) {
+      if (value === "") return 0n;
+      const match = /^(-?)(\d+)(?:\.(\d))?$/.exec(value);
+      if (!match) throw new Error(`Q6 found an invalid annual tax amount: ${value}.`);
+      const sign = match[1] === "-" ? -1n : 1n;
+      return BigInt(`${match[1]}${match[2]}`) * 10n +
+        sign * BigInt(match[3] || "0");
+    }
+
+    function formatTaxTotal(totalTenths) {
+      return totalTenths % 10n === 0n
+        ? currency.format(Number(totalTenths / 10n))
+        : currencyWithTenths.format(Number(totalTenths) / 10);
+    }
+
+    function compareTaxBurden(a, b) {
+      const left = a.totalTaxTenths * BigInt(b.totalSalePrice);
+      const right = b.totalTaxTenths * BigInt(a.totalSalePrice);
+      return left === right ? 0 : left > right ? -1 : 1;
+    }
+
+    function renderQ6(campusGroups) {
+      const summaries = [...campusGroups.entries()].map(([university, totals]) => ({
+        university,
+        ...totals,
+        burden: Number(totals.totalTaxTenths) / 10 / totals.totalSalePrice * 100
+      }));
+      if (summaries.length !== 11 || summaries.some(({ count, totalSalePrice }) =>
+        count === 0 || totalSalePrice <= 0
+      )) {
+        throw new Error(`Q6 expected qualifying sales in all 11 campus areas, but found ${summaries.length}.`);
+      }
+
+      summaries.sort((a, b) =>
+        compareTaxBurden(a, b) || a.university.localeCompare(b.university)
+      );
+      const highest = summaries[0];
+      const lowest = summaries[summaries.length - 1];
+      const highestTies = summaries.filter((summary) => compareTaxBurden(summary, highest) === 0);
+      const lowestTies = summaries.filter((summary) => compareTaxBurden(summary, lowest) === 0);
+      const describe = (summary) =>
+        `${summary.university} (${q6Percentage.format(summary.burden)}%; ` +
+        `${formatTaxTotal(summary.totalTaxTenths)} total annual property tax ` +
+        `on ${currency.format(summary.totalSalePrice)} in sales)`;
+      const highestDescription = highestTies.map(describe).join("; ");
+      const lowestDescription = lowestTies.map(describe).join("; ");
+      document.querySelector("#q6-answer").textContent =
+        `Highest tax burden: ${highestDescription}. Lowest tax burden: ${lowestDescription}. ` +
+        (highestTies.length === 1 && lowestTies.length === 1
+          ? "Neither result is tied."
+          : "Ties are reported for each result.");
+
+      const includedRows = summaries.reduce((total, { count }) => total + count, 0);
+      document.querySelector("#q6-status").textContent =
+        `${includedRows.toLocaleString("en-US")} qualifying sales across ${summaries.length} university campus areas.`;
+
+      const chart = document.createElement("figure");
+      chart.className = "q6-chart";
+      const caption = document.createElement("figcaption");
+      caption.textContent = "Total annual property tax as a share of total sale price by campus area";
+      chart.append(caption);
+
+      const description = document.createElement("p");
+      description.className = "q6-description";
+      description.textContent =
+        "Sorted from the highest to the lowest tax burden. Hover over or focus a point for the totals and sales used.";
+      chart.append(description);
+
+      const legend = document.createElement("div");
+      legend.className = "q6-legend";
+      [
+        ["highest", "Highest tax burden"],
+        ["lowest", "Lowest tax burden"],
+        ["other", "Other campus areas"]
+      ].forEach(([kind, label]) => {
+        const item = document.createElement("span");
+        item.className = "legend-item";
+        const swatch = document.createElement("span");
+        swatch.className = `legend-dot ${kind}`;
+        swatch.setAttribute("aria-hidden", "true");
+        const text = document.createElement("span");
+        text.textContent = label;
+        item.append(swatch, text);
+        legend.append(item);
+      });
+      chart.append(legend);
+
+      const heading = document.createElement("div");
+      heading.className = "q6-heading";
+      ["Campus area", "Tax burden (%)", "Tax burden"].forEach((label) => {
+        const cell = document.createElement("span");
+        cell.textContent = label;
+        heading.append(cell);
+      });
+      chart.append(heading);
+
+      const axisMax = Math.ceil(highest.burden * 2) / 2;
+      const list = document.createElement("ol");
+      list.className = "q6-list";
+      summaries.forEach((summary) => {
+        const row = document.createElement("li");
+        const isHighest = highestTies.includes(summary);
+        const isLowest = lowestTies.includes(summary);
+        row.className = `q6-row ${isHighest ? "q6-highest" : isLowest ? "q6-lowest" : ""}`;
+
+        const university = document.createElement("span");
+        university.className = "q6-university";
+        university.textContent = summary.university;
+
+        const track = document.createElement("span");
+        track.className = "q6-track";
+        const position = summary.burden / axisMax * 100;
+        track.style.setProperty("--q6-position", `${position}%`);
+        const tooltip =
+          `${summary.university}; total annual property tax: ` +
+          `${formatTaxTotal(summary.totalTaxTenths)}; ` +
+          `total sale price: ${currency.format(summary.totalSalePrice)}; ` +
+          `tax burden: ${q6Percentage.format(summary.burden)}%; ` +
+          `sales used: ${summary.count.toLocaleString("en-US")}.`;
+        const dot = document.createElement("span");
+        dot.className = "q6-dot";
+        dot.tabIndex = 0;
+        dot.setAttribute("role", "img");
+        dot.title = tooltip;
+        dot.setAttribute("aria-label", tooltip);
+        track.append(dot);
+
+        const value = document.createElement("span");
+        value.className = "q6-value";
+        value.textContent = `${q6Percentage.format(summary.burden)}%`;
+        row.append(university, track, value);
+        list.append(row);
+      });
+      chart.append(list);
+
+      const axisRow = document.createElement("div");
+      axisRow.className = "q6-axis-row";
+      axisRow.append(document.createElement("span"));
+      const axis = document.createElement("div");
+      axis.className = "q6-axis";
+      axis.setAttribute("aria-label", "Tax burden percentage axis");
+      for (let index = 0; index <= 4; index += 1) {
+        const tick = document.createElement("span");
+        tick.className = "q6-axis-tick";
+        tick.style.left = `${index * 25}%`;
+        tick.textContent = `${(axisMax * index / 4).toLocaleString("en-US", {
+          maximumFractionDigits: 2
+        })}%`;
+        axis.append(tick);
+      }
+      axisRow.append(axis, document.createElement("span"));
+      chart.append(axisRow);
+      const axisLabel = document.createElement("p");
+      axisLabel.className = "q6-axis-label";
+      axisLabel.textContent = "Tax burden (total annual property tax / total sale price, %)";
+      chart.append(axisLabel);
+
+      const tableHeading = document.createElement("h3");
+      tableHeading.className = "table-heading";
+      tableHeading.textContent = "Annual property tax burden by campus area";
+      const tableWrap = document.createElement("div");
+      tableWrap.className = "table-wrap";
+      const table = document.createElement("table");
+      table.className = "q6-table";
+      const tableCaption = document.createElement("caption");
+      tableCaption.textContent =
+        "Totals and burden use the same qualifying sales; results are sorted from highest to lowest burden.";
+      table.append(tableCaption);
+      const tableHead = document.createElement("thead");
+      const headerRow = document.createElement("tr");
+      ["Campus area", "Total annual property tax", "Total sale price", "Tax burden", "Sales used"]
+        .forEach((label) => {
+          const header = document.createElement("th");
+          header.scope = "col";
+          header.textContent = label;
+          headerRow.append(header);
+        });
+      tableHead.append(headerRow);
+      table.append(tableHead);
+
+      const tableBody = document.createElement("tbody");
+      summaries.forEach((summary) => {
+        const row = document.createElement("tr");
+        [
+          [summary.university, "Campus area"],
+          [formatTaxTotal(summary.totalTaxTenths), "Total annual property tax"],
+          [currency.format(summary.totalSalePrice), "Total sale price"],
+          [`${q6Percentage.format(summary.burden)}%`, "Tax burden"],
+          [summary.count.toLocaleString("en-US"), "Sales used"]
+        ].forEach(([text, label]) => {
+          const cell = document.createElement("td");
+          cell.textContent = text;
+          cell.setAttribute("data-label", label);
+          row.append(cell);
+        });
+        tableBody.append(row);
+      });
+      table.append(tableBody);
+      tableWrap.append(table);
+      document.querySelector("#q6-results").replaceChildren(chart, tableHeading, tableWrap);
+    }
+
     function renderQ5(campusGroups) {
       const summaries = [...campusGroups.entries()].map(([university, days]) => ({
         university,
@@ -2313,6 +2808,7 @@
       const allByCity = new Map();
       const q4ByCampus = new Map();
       const q5ByCampus = new Map();
+      const q6ByCampus = new Map();
       let excludedRows = 0;
 
       sales.forEach((sale) => {
@@ -2329,6 +2825,21 @@
         if (!Number.isFinite(price) || price < PRICE_FLOOR || price > PRICE_CEILING) {
           excludedRows += 1;
           return;
+        }
+
+        const taxTenths = parseTaxTenths(sale.tax_annual_amount);
+        if (taxTenths > 0n && taxTenths < BigInt(price)) {
+          if (!q6ByCampus.has(sale.university)) {
+            q6ByCampus.set(sale.university, {
+              count: 0,
+              totalTaxTenths: 0n,
+              totalSalePrice: 0
+            });
+          }
+          const totals = q6ByCampus.get(sale.university);
+          totals.count += 1;
+          totals.totalTaxTenths += taxTenths;
+          totals.totalSalePrice += price;
         }
 
         if (sale.list_date && sale.contract_date) {
@@ -2391,6 +2902,7 @@
       renderQ3(q3AllRows, q3ValidPriceRows, sales.length, q3ValidRows);
       renderQ4(q4ByCampus);
       renderQ5(q5ByCampus);
+      renderQ6(q6ByCampus);
     }
 
     loadSales().catch((error) => {
