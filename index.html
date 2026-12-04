@@ -14,6 +14,7 @@
       --surface: #ffffff;
       --background: #f4f7fb;
       --accent: #2457a6;
+      --bar: #91a0b6;
     }
 
     * { box-sizing: border-box; }
@@ -70,6 +71,108 @@
       color: var(--muted);
     }
 
+    h2 {
+      margin: 2rem 0 0.5rem;
+      font-size: 1.5rem;
+    }
+
+    .answer {
+      margin: 0;
+      font-size: 1.15rem;
+      font-weight: 650;
+    }
+
+    .chart {
+      margin: 1.5rem 0 0;
+      padding: 1.25rem;
+      border: 1px solid var(--line);
+      border-radius: 0.75rem;
+      background: var(--surface);
+      box-shadow: 0 0.5rem 1.5rem rgb(23 32 51 / 6%);
+    }
+
+    .chart figcaption {
+      margin-bottom: 1rem;
+      font-weight: 650;
+    }
+
+    .chart-heading, .bar-row {
+      display: grid;
+      grid-template-columns: minmax(9rem, 1fr) minmax(0, 2fr) minmax(7rem, auto);
+      column-gap: 1rem;
+      align-items: center;
+    }
+
+    .chart-heading {
+      color: var(--muted);
+      font-size: 0.8rem;
+      font-weight: 650;
+    }
+
+    .chart-heading span:last-child {
+      text-align: right;
+    }
+
+    .chart-list {
+      margin: 0.35rem 0 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .bar-row {
+      padding: 0.45rem 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .bar-row:last-child {
+      border-bottom: 0;
+    }
+
+    .bar-track {
+      height: 1rem;
+      overflow: hidden;
+      border-radius: 999px;
+      background: #e7ebf1;
+    }
+
+    .bar-fill {
+      display: block;
+      height: 100%;
+      border-radius: inherit;
+      background: var(--bar);
+    }
+
+    .bar-row.is-highest .bar-fill {
+      background: var(--accent);
+    }
+
+    .bar-value {
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .chart-key {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      margin: 1rem 0 0;
+      color: var(--muted);
+      font-size: 0.875rem;
+    }
+
+    .key-swatch {
+      width: 0.8rem;
+      height: 0.8rem;
+      border-radius: 0.15rem;
+      background: var(--accent);
+    }
+
+    .table-heading {
+      margin: 1.75rem 0 0;
+      font-size: 1.2rem;
+    }
+
     .table-wrap {
       overflow-x: auto;
       margin-top: 1rem;
@@ -122,6 +225,42 @@
     .error {
       color: #9c2c2c;
     }
+
+    @media (max-width: 40rem) {
+      main {
+        padding-top: 2rem;
+      }
+
+      .chart {
+        padding: 1rem;
+      }
+
+      .chart-heading, .bar-row {
+        grid-template-columns: minmax(0, 1fr) auto;
+      }
+
+      .bar-row {
+        grid-template-areas:
+          "city price"
+          "bar bar";
+      }
+
+      .bar-row > span:first-child {
+        grid-area: city;
+      }
+
+      .chart-heading span:nth-child(2) {
+        display: none;
+      }
+
+      .bar-track {
+        grid-area: bar;
+      }
+
+      .bar-value {
+        grid-area: price;
+      }
+    }
   </style>
 </head>
 <body>
@@ -130,17 +269,21 @@
       <h1>What does a typical home cost in each college town?</h1>
       <p class="intro">
         Median sale prices for completed home sales in the College-town home sales dataset,
-        grouped by city.
-      </p>
-      <p class="method">
-        <strong>Price rule:</strong> Sales under $10,000 are left out because the data
-        description identifies them as implausible values. The median is calculated from the
-        remaining sale prices in each city.
+        grouped by city and state.
       </p>
     </header>
 
-    <p id="status" class="status">Loading the sales data…</p>
-    <div id="results"></div>
+    <section aria-labelledby="q1-heading">
+      <h2 id="q1-heading">Q1</h2>
+      <p id="q1-answer" class="answer" aria-live="polite"></p>
+      <p class="method">
+        <strong>Price rule:</strong> Only sales with prices from $10,000 to $5,000,000,
+        inclusive, are included. City and state are grouped together. Repeated street addresses
+        are retained and are not deduplicated.
+      </p>
+      <p id="status" class="status">Loading the sales data…</p>
+      <div id="results"></div>
+    </section>
 
     <footer>
       Data: <a href="docs/data_description_sheet.md">College-town home sales dataset, version 1.0 (2026)</a>.
@@ -150,10 +293,11 @@
 
   <script>
     const PRICE_FLOOR = 10000;
+    const PRICE_CEILING = 5000000;
     const currency = new Intl.NumberFormat("en-US", {
       style: "currency",
       currency: "USD",
-      maximumFractionDigits: 2
+      maximumFractionDigits: 0
     });
 
     function parseCsv(text) {
@@ -204,31 +348,106 @@
         : (sorted[middle - 1] + sorted[middle]) / 2;
     }
 
-    function renderTable(summaries, totalRows, excludedRows) {
-      const rows = summaries
-        .sort((a, b) => a.city.localeCompare(b.city))
-        .map(({ city, state, prices }) => `
-          <tr>
-            <td>${city}, ${state}</td>
-            <td>${prices.length.toLocaleString("en-US")}</td>
-            <td>${currency.format(median(prices))}</td>
-          </tr>
-        `)
-        .join("");
+    function renderResults(summaries, totalRows, excludedRows) {
+      summaries.sort((a, b) =>
+        b.median - a.median || a.city.localeCompare(b.city) || a.state.localeCompare(b.state)
+      );
+      const highestMedian = summaries[0].median;
+      const highestCities = summaries.filter((summary) => summary.median === highestMedian);
+      const answer = document.querySelector("#q1-answer");
+      const leaders = highestCities.map(({ city, state }) => `${city}, ${state}`).join("; ");
+      answer.textContent = highestCities.length === 1
+        ? `${leaders} has the highest median sale price at ${currency.format(highestMedian)}. No other city ties.`
+        : `${leaders} tie for the highest median sale price at ${currency.format(highestMedian)}.`;
 
       document.querySelector("#status").textContent =
-        `${totalRows.toLocaleString("en-US")} sales loaded; ${excludedRows.toLocaleString("en-US")} under-$10,000 sales excluded.`;
-      document.querySelector("#results").innerHTML = `
-        <div class="table-wrap">
-          <table>
-            <caption>Median sale price after applying the stated price rule</caption>
-            <thead>
-              <tr><th scope="col">City</th><th scope="col">Sales included</th><th scope="col">Median sale price</th></tr>
-            </thead>
-            <tbody>${rows}</tbody>
-          </table>
-        </div>
-      `;
+        `${totalRows.toLocaleString("en-US")} sales loaded; ${excludedRows.toLocaleString("en-US")} outside the inclusive price range excluded.`;
+
+      const chart = document.createElement("figure");
+      chart.className = "chart";
+      const caption = document.createElement("figcaption");
+      caption.textContent = "Median sale price by city and state, highest to lowest";
+      chart.append(caption);
+
+      const chartHeading = document.createElement("div");
+      chartHeading.className = "chart-heading";
+      ["City, state", "Relative bar length", "Median sale price"].forEach((label) => {
+        const heading = document.createElement("span");
+        heading.textContent = label;
+        chartHeading.append(heading);
+      });
+      chart.append(chartHeading);
+
+      const chartList = document.createElement("ol");
+      chartList.className = "chart-list";
+      summaries.forEach(({ city, state, median: medianPrice }) => {
+        const row = document.createElement("li");
+        row.className = "bar-row";
+        const isHighest = medianPrice === highestMedian;
+        if (isHighest) row.classList.add("is-highest");
+
+        const cityLabel = document.createElement("span");
+        cityLabel.textContent = `${city}, ${state}`;
+        const track = document.createElement("span");
+        track.className = "bar-track";
+        track.setAttribute("aria-hidden", "true");
+        const fill = document.createElement("span");
+        fill.className = "bar-fill";
+        fill.style.width = `${medianPrice / highestMedian * 100}%`;
+        track.append(fill);
+        const valueLabel = document.createElement("span");
+        valueLabel.className = "bar-value";
+        valueLabel.textContent = currency.format(medianPrice);
+        row.append(cityLabel, track, valueLabel);
+        chartList.append(row);
+      });
+      chart.append(chartList);
+
+      const key = document.createElement("p");
+      key.className = "chart-key";
+      const swatch = document.createElement("span");
+      swatch.className = "key-swatch";
+      swatch.setAttribute("aria-hidden", "true");
+      const keyText = document.createElement("span");
+      keyText.textContent = "Highest median sale price";
+      key.append(swatch, keyText);
+      chart.append(key);
+
+      const tableHeading = document.createElement("h3");
+      tableHeading.className = "table-heading";
+      tableHeading.textContent = "All city medians";
+      const tableWrap = document.createElement("div");
+      tableWrap.className = "table-wrap";
+      const table = document.createElement("table");
+      const tableCaption = document.createElement("caption");
+      tableCaption.textContent = "Median sale price and included sales for each city and state";
+      table.append(tableCaption);
+      const tableHead = document.createElement("thead");
+      const headerRow = document.createElement("tr");
+      ["City, state", "Sales included", "Median sale price"].forEach((label) => {
+        const heading = document.createElement("th");
+        heading.scope = "col";
+        heading.textContent = label;
+        headerRow.append(heading);
+      });
+      tableHead.append(headerRow);
+      table.append(tableHead);
+
+      const tableBody = document.createElement("tbody");
+      summaries.forEach(({ city, state, count, median: medianPrice }) => {
+        const row = document.createElement("tr");
+        [ `${city}, ${state}`, count.toLocaleString("en-US"), currency.format(medianPrice) ]
+          .forEach((value) => {
+            const cell = document.createElement("td");
+            cell.textContent = value;
+            row.append(cell);
+          });
+        tableBody.append(row);
+      });
+      table.append(tableBody);
+      tableWrap.append(table);
+
+      document.querySelector("#results").replaceChildren(chart, tableHeading, tableWrap);
     }
 
     async function loadSales() {
@@ -241,19 +460,25 @@
 
       sales.forEach((sale) => {
         const price = Number(sale.sale_price);
-        if (price < PRICE_FLOOR) {
+        if (!Number.isFinite(price) || price < PRICE_FLOOR || price > PRICE_CEILING) {
           excludedRows += 1;
           return;
         }
 
-        const key = `${sale.city}|${sale.state}`;
+        const key = `${sale.city}\u0000${sale.state}`;
         if (!byCity.has(key)) {
           byCity.set(key, { city: sale.city, state: sale.state, prices: [] });
         }
         byCity.get(key).prices.push(price);
       });
 
-      renderTable([...byCity.values()], sales.length, excludedRows);
+      const summaries = [...byCity.values()].map(({ city, state, prices }) => ({
+        city,
+        state,
+        count: prices.length,
+        median: median(prices)
+      }));
+      renderResults(summaries, sales.length, excludedRows);
     }
 
     loadSales().catch((error) => {
