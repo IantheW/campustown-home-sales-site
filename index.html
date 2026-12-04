@@ -420,12 +420,113 @@
       transform: translateX(-100%);
     }
 
+    .q3-method, .q3-explanation {
+      margin: 0.75rem 0 0;
+      color: var(--muted);
+    }
+
+    .slope-chart {
+      margin: 1.5rem 0 0;
+      padding: 1.25rem;
+      border: 1px solid var(--line);
+      border-radius: 0.75rem;
+      background: var(--surface);
+      box-shadow: 0 0.5rem 1.5rem rgb(23 32 51 / 6%);
+    }
+
+    .slope-chart figcaption {
+      font-weight: 650;
+    }
+
+    .slope-plot {
+      margin-top: 0.75rem;
+    }
+
+    .slope-svg {
+      display: block;
+      width: 100%;
+    }
+
+    .slope-mark {
+      cursor: help;
+    }
+
+    .slope-mark:focus {
+      outline: none;
+    }
+
+    .slope-mark:focus .slope-visible-line {
+      stroke-width: 4;
+    }
+
+    .slope-heading, .slope-rank {
+      pointer-events: none;
+    }
+
+    .slope-heading {
+      fill: var(--muted);
+      font-size: 12px;
+      font-weight: 650;
+    }
+
+    .slope-rank {
+      fill: var(--muted);
+      font-size: 11px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .slope-city {
+      font-size: 12px;
+    }
+
+    .q3-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem 1.25rem;
+      margin: 0.75rem 0 0;
+      color: var(--muted);
+      font-size: 0.875rem;
+    }
+
+    .q3-legend .legend-dot {
+      width: 1rem;
+      height: 0;
+      border-top: 3px solid;
+      background: transparent;
+    }
+
+    .q3-legend .move-up {
+      border-color: #238363;
+    }
+
+    .q3-legend .move-down {
+      border-color: #bd4b3b;
+    }
+
+    .q3-legend .no-change {
+      border-color: #76869d;
+    }
+
+    .q3-table .move-up {
+      color: #17684f;
+      font-weight: 650;
+    }
+
+    .q3-table .move-down {
+      color: #9c2c2c;
+      font-weight: 650;
+    }
+
+    .q3-table .no-change {
+      color: var(--muted);
+    }
+
     @media (max-width: 40rem) {
       main {
         padding-top: 2rem;
       }
 
-      .chart, .dumbbell-chart {
+      .chart, .dumbbell-chart, .slope-chart {
         padding: 1rem;
       }
 
@@ -516,6 +617,73 @@
       .price-tick:nth-child(4) {
         display: none;
       }
+
+      .q3-table thead {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        padding: 0;
+        margin: -1px;
+        overflow: hidden;
+        clip: rect(0, 0, 0, 0);
+        white-space: nowrap;
+        border: 0;
+      }
+
+      .q3-table, .q3-table tbody {
+        display: block;
+        width: 100%;
+      }
+
+      .q3-table tbody tr {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        border-bottom: 1px solid var(--line);
+      }
+
+      .q3-table tbody tr:last-child {
+        border-bottom: 0;
+      }
+
+      .q3-table tbody td {
+        display: flex;
+        flex-direction: column;
+        gap: 0.1rem;
+        min-width: 0;
+        border: 0;
+        padding: 0.55rem 0.45rem;
+        text-align: left;
+      }
+
+      .q3-table tbody td:first-child {
+        grid-column: 1 / -1;
+        padding-bottom: 0.25rem;
+        font-weight: 700;
+      }
+
+      .q3-table tbody td:not(:first-child)::before {
+        content: attr(data-label);
+        color: var(--muted);
+        font-size: 0.65rem;
+        font-weight: 600;
+        line-height: 1.25;
+      }
+
+      .q3-table tbody td:last-child {
+        text-align: left;
+      }
+
+      .slope-heading {
+        font-size: 10px;
+      }
+
+      .slope-rank {
+        font-size: 10px;
+      }
+
+      .slope-city {
+        font-size: 10.5px;
+      }
     }
   </style>
 </head>
@@ -554,6 +722,25 @@
       </p>
       <p id="q2-status" class="status">Loading the full dataset for Q2…</p>
       <div id="q2-results"></div>
+    </section>
+
+    <section aria-labelledby="q3-heading">
+      <h2 id="q3-heading">Q3</h2>
+      <p class="intro">
+        Which cities change rank when the mean sale price is ranked with all rows and with valid prices?
+      </p>
+      <p id="q3-answer" class="answer" aria-live="polite"></p>
+      <p class="q3-explanation">
+        The all-rows ranking includes every sale, including prices below $10,000 and above $5,000,000.
+        The valid-price ranking includes prices from $10,000 through $5,000,000, inclusive, and excludes
+        prices outside those limits. Both rankings group by city and state and keep repeated street addresses.
+      </p>
+      <p class="q3-method">
+        Q3 always uses the full dataset and is independent of the price rule in Q1 and any website filters.
+        Means are ranked using their original, unrounded values.
+      </p>
+      <p id="q3-status" class="status">Loading the full dataset for Q3…</p>
+      <div id="q3-results"></div>
     </section>
 
     <footer>
@@ -862,6 +1049,285 @@
       document.querySelector("#q2-results").replaceChildren(chart);
     }
 
+    const currencyWithCents = new Intl.NumberFormat("en-US", {
+      style: "currency",
+      currency: "USD",
+      minimumFractionDigits: 2,
+      maximumFractionDigits: 2
+    });
+
+    function compareMean(a, b) {
+      const left = BigInt(a.sum) * BigInt(b.count);
+      const right = BigInt(b.sum) * BigInt(a.count);
+      return left === right ? 0 : left > right ? -1 : 1;
+    }
+
+    function rankMeanPrices(cityGroups) {
+      const summaries = [...cityGroups.values()].map(({ city, state, prices }) => {
+        const sum = prices.reduce((total, price) => total + price, 0);
+        return { city, state, sum, count: prices.length, mean: sum / prices.length };
+      });
+      summaries.sort((a, b) =>
+        compareMean(a, b) || a.city.localeCompare(b.city) || a.state.localeCompare(b.state)
+      );
+
+      let rank = 0;
+      summaries.forEach((summary, index) => {
+        if (index === 0 || compareMean(summaries[index - 1], summary) !== 0) {
+          rank = index + 1;
+        }
+        summary.rank = rank;
+      });
+      return summaries;
+    }
+
+    function renderQ3(allRows, validPriceRows, totalRows, validRows) {
+      const validByCity = new Map(validPriceRows.map((summary) => [
+        `${summary.city}\u0000${summary.state}`,
+        summary
+      ]));
+      const summaries = allRows.map((allSummary) => {
+        const validSummary = validByCity.get(`${allSummary.city}\u0000${allSummary.state}`);
+        if (!validSummary) {
+          throw new Error(`No valid-price sales were found for ${allSummary.city}, ${allSummary.state}.`);
+        }
+        return {
+          city: allSummary.city,
+          state: allSummary.state,
+          meanAll: allSummary.mean,
+          rankAll: allSummary.rank,
+          meanValid: validSummary.mean,
+          rankValid: validSummary.rank,
+          change: allSummary.rank - validSummary.rank
+        };
+      });
+
+      const changed = summaries.filter(({ change }) => change !== 0);
+      const changeDescriptions = changed.map(({ city, state, rankAll, rankValid, change }) => {
+        const direction = change > 0 ? "up" : "down";
+        const positions = Math.abs(change);
+        return `${city}, ${state} moved ${direction} ${positions} ${positions === 1 ? "position" : "positions"} (from rank ${rankAll} to ${rankValid})`;
+      });
+      const unchanged = summaries.length - changed.length;
+      document.querySelector("#q3-answer").textContent =
+        `${changeDescriptions.join("; ")}. The other ${unchanged} cities stay at the same rank. No ties in either ranking.`;
+      document.querySelector("#q3-status").textContent =
+        `${totalRows.toLocaleString("en-US")} sales across ${summaries.length} cities ranked with all rows; ${validRows.toLocaleString("en-US")} sales included under the valid-price rule.`;
+
+      const chart = document.createElement("figure");
+      chart.className = "slope-chart";
+      const caption = document.createElement("figcaption");
+      caption.textContent = "Mean sale price rank: all rows vs. valid prices";
+      chart.append(caption);
+
+      const description = document.createElement("p");
+      description.className = "chart-description";
+      description.textContent = "Rank 1 is the highest mean. Hover over or focus a city's line for both mean prices, ranks, and its movement.";
+      chart.append(description);
+
+      const legend = document.createElement("div");
+      legend.className = "q3-legend";
+      [
+        ["move-up", "Moved up"],
+        ["move-down", "Moved down"],
+        ["no-change", "Stayed the same"]
+      ].forEach(([kind, label]) => {
+        const item = document.createElement("span");
+        item.className = "legend-item";
+        const swatch = document.createElement("span");
+        swatch.className = `legend-dot ${kind}`;
+        swatch.setAttribute("aria-hidden", "true");
+        const text = document.createElement("span");
+        text.textContent = label;
+        item.append(swatch, text);
+        legend.append(item);
+      });
+      chart.append(legend);
+
+      const plot = document.createElement("div");
+      plot.className = "slope-plot";
+      const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+      svg.classList.add("slope-svg");
+      svg.setAttribute("role", "group");
+      svg.setAttribute("aria-label", "Slope chart comparing each city's rank with all rows and with valid prices");
+      plot.append(svg);
+      chart.append(plot);
+
+      const movementFor = (change) => {
+        if (change > 0) return { className: "move-up", color: "#238363", label: `moved up ${change} ${change === 1 ? "position" : "positions"}` };
+        if (change < 0) return { className: "move-down", color: "#bd4b3b", label: `moved down ${Math.abs(change)} ${Math.abs(change) === 1 ? "position" : "positions"}` };
+        return { className: "no-change", color: "#76869d", label: "stayed at the same rank" };
+      };
+
+      function drawSlopeChart() {
+        const width = plot.clientWidth;
+        if (!width) return;
+        const mobile = width < 560;
+        const leftRankX = mobile ? Math.min(108, width * 0.39) : Math.min(174, width * 0.2);
+        const rightRankX = mobile ? width - 43 : width - 174;
+        const lineStartX = leftRankX + 18;
+        const lineEndX = rightRankX - 18;
+        const top = 43;
+        const rowGap = 32;
+        const height = top + (summaries.length - 1) * rowGap + 31;
+        const svgNs = "http://www.w3.org/2000/svg";
+        svg.setAttribute("viewBox", `0 0 ${width} ${height}`);
+        svg.setAttribute("height", height);
+        svg.replaceChildren();
+
+        const addText = (x, y, text, className, anchor = "start") => {
+          const element = document.createElementNS(svgNs, "text");
+          element.setAttribute("x", x);
+          element.setAttribute("y", y);
+          element.setAttribute("class", className);
+          element.setAttribute("text-anchor", anchor);
+          element.textContent = text;
+          svg.append(element);
+          return element;
+        };
+        addText(2, 18, "City", "slope-heading");
+        addText(leftRankX, 18, "All rows", "slope-heading", "middle");
+        addText(rightRankX, 18, "Valid prices", "slope-heading", "middle");
+
+        for (let rank = 1; rank <= summaries.length; rank += 1) {
+          const y = top + (rank - 1) * rowGap + 4;
+          addText(leftRankX, y, String(rank), "slope-rank", "middle");
+          addText(rightRankX, y, String(rank), "slope-rank", "middle");
+        }
+
+        summaries.forEach((summary) => {
+          const movement = movementFor(summary.change);
+          const yAll = top + (summary.rankAll - 1) * rowGap;
+          const yValid = top + (summary.rankValid - 1) * rowGap;
+          const group = document.createElementNS(svgNs, "g");
+          group.classList.add("slope-mark", movement.className);
+          group.setAttribute("tabindex", "0");
+          group.setAttribute("role", "img");
+          const tooltip =
+            `${summary.city}, ${summary.state}\n` +
+            `Mean, all rows: ${currencyWithCents.format(summary.meanAll)} (rank ${summary.rankAll})\n` +
+            `Mean, valid prices: ${currencyWithCents.format(summary.meanValid)} (rank ${summary.rankValid})\n` +
+            `Ranking change: ${movement.label}.`;
+          group.setAttribute("aria-label", tooltip.replaceAll("\n", " "));
+          const title = document.createElementNS(svgNs, "title");
+          title.textContent = tooltip;
+          group.append(title);
+
+          const line = document.createElementNS(svgNs, "line");
+          line.setAttribute("x1", lineStartX);
+          line.setAttribute("y1", yAll);
+          line.setAttribute("x2", lineEndX);
+          line.setAttribute("y2", yValid);
+          line.setAttribute("stroke", "transparent");
+          line.setAttribute("stroke-width", "14");
+          line.setAttribute("pointer-events", "stroke");
+          group.append(line);
+
+          const visibleLine = document.createElementNS(svgNs, "line");
+          visibleLine.classList.add("slope-visible-line");
+          visibleLine.setAttribute("x1", lineStartX);
+          visibleLine.setAttribute("y1", yAll);
+          visibleLine.setAttribute("x2", lineEndX);
+          visibleLine.setAttribute("y2", yValid);
+          visibleLine.setAttribute("stroke", movement.color);
+          visibleLine.setAttribute("stroke-width", "2.5");
+          visibleLine.setAttribute("pointer-events", "none");
+          group.append(visibleLine);
+
+          [ [lineStartX, yAll], [lineEndX, yValid] ].forEach(([x, y]) => {
+            const point = document.createElementNS(svgNs, "circle");
+            point.setAttribute("cx", x);
+            point.setAttribute("cy", y);
+            point.setAttribute("r", "4");
+            point.setAttribute("fill", movement.color);
+            group.append(point);
+          });
+
+          const leftLabel = document.createElementNS(svgNs, "text");
+          leftLabel.setAttribute("x", 2);
+          leftLabel.setAttribute("y", yAll + 4);
+          leftLabel.setAttribute("class", "slope-city");
+          leftLabel.setAttribute("fill", movement.color);
+          leftLabel.textContent = `${summary.city}, ${summary.state}`;
+          if (mobile) {
+            leftLabel.setAttribute("textLength", Math.max(30, leftRankX - 13));
+            leftLabel.setAttribute("lengthAdjust", "spacingAndGlyphs");
+          }
+          group.append(leftLabel);
+
+          if (!mobile) {
+            const rightLabel = document.createElementNS(svgNs, "text");
+            rightLabel.setAttribute("x", rightRankX + 14);
+            rightLabel.setAttribute("y", yValid + 4);
+            rightLabel.setAttribute("class", "slope-city");
+            rightLabel.setAttribute("fill", movement.color);
+            rightLabel.textContent = `${summary.city}, ${summary.state}`;
+            group.append(rightLabel);
+          }
+          svg.append(group);
+        });
+      }
+
+      const tableHeading = document.createElement("h3");
+      tableHeading.className = "table-heading";
+      tableHeading.textContent = "Mean prices and rank changes for all cities";
+      const tableWrap = document.createElement("div");
+      tableWrap.className = "table-wrap";
+      const table = document.createElement("table");
+      table.className = "q3-table";
+      const tableCaption = document.createElement("caption");
+      tableCaption.textContent = "Mean sale prices are shown to cents; ranks use unrounded means.";
+      table.append(tableCaption);
+
+      const tableHead = document.createElement("thead");
+      const headerRow = document.createElement("tr");
+      ["City, state", "Mean, all rows", "Rank, all rows", "Mean, valid prices", "Rank, valid prices", "Rank change"].forEach((label) => {
+        const heading = document.createElement("th");
+        heading.scope = "col";
+        heading.textContent = label;
+        headerRow.append(heading);
+      });
+      tableHead.append(headerRow);
+      table.append(tableHead);
+
+      const tableBody = document.createElement("tbody");
+      summaries.forEach((summary) => {
+        const row = document.createElement("tr");
+        const movement = movementFor(summary.change);
+        const movementText = summary.change > 0
+          ? `Up ${summary.change} ${summary.change === 1 ? "position" : "positions"}`
+          : summary.change < 0
+            ? `Down ${Math.abs(summary.change)} ${Math.abs(summary.change) === 1 ? "position" : "positions"}`
+            : "No change";
+        const cells = [
+          [`${summary.city}, ${summary.state}`, "City, state"],
+          [currencyWithCents.format(summary.meanAll), "Mean, all rows"],
+          [String(summary.rankAll), "Rank, all rows"],
+          [currencyWithCents.format(summary.meanValid), "Mean, valid prices"],
+          [String(summary.rankValid), "Rank, valid prices"],
+          [movementText, "Rank change"]
+        ];
+        cells.forEach(([value, label], index) => {
+          const cell = document.createElement("td");
+          cell.textContent = value;
+          cell.setAttribute("data-label", label);
+          if (index === cells.length - 1) cell.classList.add(movement.className);
+          row.append(cell);
+        });
+        tableBody.append(row);
+      });
+      table.append(tableBody);
+      tableWrap.append(table);
+      document.querySelector("#q3-results").replaceChildren(chart, tableHeading, tableWrap);
+
+      drawSlopeChart();
+      let resizeTimer;
+      window.addEventListener("resize", () => {
+        window.clearTimeout(resizeTimer);
+        resizeTimer = window.setTimeout(drawSlopeChart, 100);
+      });
+    }
+
     async function loadSales() {
       const response = await fetch("data/college_town_home_sales.csv");
       if (!response.ok) throw new Error(`Could not load the CSV (${response.status}).`);
@@ -923,6 +1389,11 @@
         };
       });
       renderQ2(q2Summaries, sales.length);
+
+      const q3AllRows = rankMeanPrices(allByCity);
+      const q3ValidPriceRows = rankMeanPrices(byCity);
+      const q3ValidRows = q3ValidPriceRows.reduce((total, summary) => total + summary.count, 0);
+      renderQ3(q3AllRows, q3ValidPriceRows, sales.length, q3ValidRows);
     }
 
     loadSales().catch((error) => {
