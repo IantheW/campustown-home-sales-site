@@ -162,3 +162,56 @@ Copy this outline for each entry:
   | Lafayette, IN | $282,796.66 | 16 | $283,162.25 | 16 | No change |
   | Champaign, IL | $277,275.70 | 17 | $277,393.76 | 17 | No change |
   | Urbana, IL | $246,548.81 | 18 | $246,548.81 | 18 | No change |
+
+## 2026-12-04: Q4 campus-area median price changes
+
+- **Asked:**
+  ```
+  Read AGENTS.md and docs/data_description_sheet.md first. Check the latest version of the website on the main branch.
+
+  Implement Q4 only. Keep Q1, Q2, and Q3 unchanged.
+
+  Q4: For each campus area, what was the percent change in median sale price from 2024 to 2025? Which campus area had the largest increase, and which campus areas had a decrease?
+
+  Requirements:
+
+  - Only include sales with a sale_price from $10,000 to $5,000,000, including both limits.
+  - Group by university, not by city. There should be 11 campus areas.
+  - Use sale_date to get the year.
+  - Keep repeated street addresses.
+  - Calculate the median sale price for 2024 and 2025 for each campus area.
+  - Calculate the percentage change using (2025 median - 2024 median) / 2024 median × 100.
+  - Use the original values for calculations and ranking. Only round the final displayed results.
+  - Write a clear answer with exact numbers. Identify the campus area with the largest increase and all campus areas with a decrease. Report all ties if there are any.
+  - Use a horizontal diverging bar chart to show the percentage change for all 11 campus areas. Sort from the largest increase to the largest decrease.
+  - Positive values should go to the right of zero, and negative values should go to the left.
+  - Highlight the largest increase in blue and show decreases in red. Use a muted color for the other results.
+  - Show percentage labels, a chart title, axis labels, and a legend.
+  - Add tooltips showing the campus area, median sale prices in both years, and the percentage change.
+  - Add a simple table showing the 2024 median, 2025 median, and percentage change for each campus area.
+  - Check the results independently using both CSV and SQLite.
+  - Q4 should not change when visitors use website filters.
+  - Keep the design consistent with Q1 to Q3. Make sure it works on desktop and mobile without horizontal scrolling.
+  - Do not change the original dataset files.
+  - Update AGENT_LOG.md.
+  - Only use localhost (127.0.0.1) for browser testing.
+  - Do not commit directly to main or merge automatically.
+
+  Only work on Q4. Do not start Q5 yet.
+  ```
+- **Agent produced:** Added an independent Q4 section that uses sale dates and the inclusive valid-price range to calculate 2024/2025 medians by university, preserving repeated-address sales and ignoring any website filters. It reports the largest increase and all decreases, with a responsive diverging chart, exact two-decimal percentage labels, hover/focus tooltips, a legend, and a median/change table. Q1–Q3 calculations and answers were not changed.
+- **Checked or changed:** The checkout matched the latest `origin/main` commit (`6aad326`). Independently computed campus-year medians and counts from CSV (Python) and SQLite (window-ranked SQL); all 22 medians and counts matched across 11 campus areas. The largest increase is University of Illinois Urbana-Champaign (+7.55%); the decreases are University of California, Davis (-1.67%) and The University of North Carolina at Chapel Hill (-4.63%); no ties. Browser checks at 1920px, 390px, and 320px verified 11 sorted chart and table rows, the zero-axis bar directions, tooltips, and no Q4 horizontal overflow; the console had no errors. Final diff review caught an accidental removal of Q3's rank-loop index parameter; I restored it and confirmed all Q1–Q3 answers were unchanged after reloading. Original dataset files were not edited.
+
+  | Campus area | 2024 median | 2025 median | Change |
+  |---|---:|---:|---:|
+  | University of Illinois Urbana-Champaign | $245,000.00 | $263,500.00 | +7.55% |
+  | University of Virginia | $614,923.00 | $650,000.00 | +5.70% |
+  | University of Wisconsin-Madison | $430,000.00 | $450,000.00 | +4.65% |
+  | The Pennsylvania State University | $425,000.00 | $439,000.00 | +3.29% |
+  | The University of Iowa | $345,000.00 | $355,000.00 | +2.90% |
+  | University of Michigan | $571,000.00 | $585,000.00 | +2.45% |
+  | Purdue University | $301,000.00 | $307,000.00 | +1.99% |
+  | University of Florida | $355,000.00 | $360,000.00 | +1.41% |
+  | University of Georgia | $370,950.00 | $374,950.00 | +1.08% |
+  | University of California, Davis | $900,000.00 | $885,000.00 | -1.67% |
+  | The University of North Carolina at Chapel Hill | $745,000.00 | $710,500.00 | -4.63% |

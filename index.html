@@ -521,12 +521,182 @@
       color: var(--muted);
     }
 
+    .q4-method {
+      margin: 0.75rem 0 0;
+      color: var(--muted);
+    }
+
+    .q4-chart {
+      margin: 1.5rem 0 0;
+      padding: 1.25rem;
+      border: 1px solid var(--line);
+      border-radius: 0.75rem;
+      background: var(--surface);
+      box-shadow: 0 0.5rem 1.5rem rgb(23 32 51 / 6%);
+    }
+
+    .q4-chart figcaption {
+      margin-bottom: 0.25rem;
+      font-weight: 650;
+    }
+
+    .q4-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem 1.25rem;
+      margin: 0.75rem 0 1rem;
+      color: var(--muted);
+      font-size: 0.875rem;
+    }
+
+    .q4-legend .legend-dot {
+      width: 1rem;
+      height: 0.7rem;
+      border-radius: 0.15rem;
+    }
+
+    .q4-legend .largest { background: var(--accent); }
+    .q4-legend .decrease { background: #bd4b3b; }
+    .q4-legend .other { background: var(--bar); }
+
+    .q4-heading, .q4-row, .q4-axis-row {
+      display: grid;
+      grid-template-columns: minmax(10rem, 14rem) minmax(0, 1fr) minmax(4.5rem, 5rem);
+      column-gap: 1rem;
+      align-items: center;
+    }
+
+    .q4-heading {
+      color: var(--muted);
+      font-size: 0.8rem;
+      font-weight: 650;
+    }
+
+    .q4-heading span:last-child, .q4-value {
+      text-align: right;
+    }
+
+    .q4-list {
+      margin: 0.35rem 0 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .q4-row {
+      min-height: 2.4rem;
+      padding: 0.35rem 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .q4-row:last-child {
+      border-bottom: 0;
+    }
+
+    .q4-university {
+      min-width: 0;
+      overflow-wrap: anywhere;
+    }
+
+    .q4-track {
+      position: relative;
+      display: block;
+      width: 100%;
+      height: 1.4rem;
+      cursor: help;
+    }
+
+    .q4-track:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+      border-radius: 0.2rem;
+    }
+
+    .q4-zero {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 50%;
+      width: 1px;
+      background: #76869d;
+    }
+
+    .q4-bar {
+      position: absolute;
+      top: 0.2rem;
+      height: 1rem;
+      border-radius: 0.2rem;
+    }
+
+    .q4-row.q4-largest .q4-bar { background: var(--accent); }
+    .q4-row.q4-decrease .q4-bar { background: #bd4b3b; }
+    .q4-row.q4-other .q4-bar { background: var(--bar); }
+
+    .q4-value {
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .q4-row.q4-largest .q4-value {
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    .q4-row.q4-decrease .q4-value {
+      color: #9c2c2c;
+      font-weight: 650;
+    }
+
+    .q4-axis-row {
+      margin-top: 0.65rem;
+    }
+
+    .q4-axis {
+      position: relative;
+      height: 1.4rem;
+      color: var(--muted);
+      font-size: 0.75rem;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .q4-axis-tick {
+      position: absolute;
+      transform: translateX(-50%);
+      white-space: nowrap;
+    }
+
+    .q4-axis-tick:first-child {
+      transform: none;
+    }
+
+    .q4-axis-tick:last-child {
+      transform: translateX(-100%);
+    }
+
+    .q4-table thead {
+      text-align: left;
+    }
+
+    .q4-table td:nth-child(2),
+    .q4-table td:nth-child(3),
+    .q4-table td:nth-child(4),
+    .q4-table th:nth-child(2),
+    .q4-table th:nth-child(3),
+    .q4-table th:nth-child(4) {
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .q4-table .q4-decrease {
+      color: #9c2c2c;
+      font-weight: 650;
+    }
+
     @media (max-width: 40rem) {
       main {
         padding-top: 2rem;
       }
 
-      .chart, .dumbbell-chart, .slope-chart {
+      .chart, .dumbbell-chart, .slope-chart, .q4-chart {
         padding: 1rem;
       }
 
@@ -684,6 +854,100 @@
       .slope-city {
         font-size: 10.5px;
       }
+
+      .q4-heading, .q4-row, .q4-axis-row {
+        grid-template-columns: minmax(0, 1fr) auto;
+        column-gap: 0.65rem;
+      }
+
+      .q4-heading {
+        grid-template-areas: "campus change";
+      }
+
+      .q4-heading span:first-child { grid-area: campus; }
+      .q4-heading span:nth-child(2) { display: none; }
+      .q4-heading span:last-child { grid-area: change; }
+
+      .q4-row {
+        grid-template-areas:
+          "university university"
+          "track value";
+        row-gap: 0.15rem;
+        padding: 0.5rem 0;
+      }
+
+      .q4-university { grid-area: university; }
+      .q4-track { grid-area: track; }
+      .q4-value { grid-area: value; }
+      .q4-axis-row > span:first-child,
+      .q4-axis-row > span:last-child {
+        display: none;
+      }
+
+      .q4-axis-row {
+        grid-template-columns: minmax(0, 1fr) auto;
+      }
+
+      .q4-axis {
+        grid-column: 1 / -1;
+      }
+
+      .q4-table thead {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        padding: 0;
+        margin: -1px;
+        overflow: hidden;
+        clip: rect(0, 0, 0, 0);
+        white-space: nowrap;
+        border: 0;
+      }
+
+      .q4-table, .q4-table tbody {
+        display: block;
+        width: 100%;
+      }
+
+      .q4-table tbody tr {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        border-bottom: 1px solid var(--line);
+      }
+
+      .q4-table tbody tr:last-child {
+        border-bottom: 0;
+      }
+
+      .q4-table tbody td {
+        display: flex;
+        flex-direction: column;
+        gap: 0.1rem;
+        min-width: 0;
+        border: 0;
+        padding: 0.55rem 0.45rem;
+        text-align: left;
+        overflow-wrap: anywhere;
+      }
+
+      .q4-table tbody td:first-child {
+        grid-column: 1 / -1;
+        font-weight: 700;
+      }
+
+      .q4-table tbody td:not(:first-child)::before {
+        content: attr(data-label);
+        color: var(--muted);
+        font-size: 0.65rem;
+        font-weight: 600;
+        line-height: 1.25;
+      }
+
+      .q4-table td:nth-child(2),
+      .q4-table td:nth-child(3),
+      .q4-table td:nth-child(4) {
+        text-align: left;
+      }
     }
   </style>
 </head>
@@ -741,6 +1005,21 @@
       </p>
       <p id="q3-status" class="status">Loading the full dataset for Q3…</p>
       <div id="q3-results"></div>
+    </section>
+
+    <section aria-labelledby="q4-heading">
+      <h2 id="q4-heading">Q4</h2>
+      <p class="intro">
+        For each campus area, what was the percent change in median sale price from 2024 to 2025?
+      </p>
+      <p id="q4-answer" class="answer" aria-live="polite"></p>
+      <p class="q4-method">
+        Q4 groups sales by university and uses sale_date to select 2024 and 2025 closings.
+        Prices from $10,000 to $5,000,000, inclusive, are included; repeated street addresses
+        are retained. The calculation uses the full dataset and is independent of website filters.
+      </p>
+      <p id="q4-status" class="status">Loading the full dataset for Q4…</p>
+      <div id="q4-results"></div>
     </section>
 
     <footer>
@@ -1328,6 +1607,230 @@
       });
     }
 
+    const q4Percentage = new Intl.NumberFormat("en-US", {
+      minimumFractionDigits: 2,
+      maximumFractionDigits: 2
+    });
+
+    function formatQ4Change(value) {
+      return `${value > 0 ? "+" : ""}${q4Percentage.format(value)}%`;
+    }
+
+    function compareQ4Changes(a, b) {
+      const left = a.changeNumerator * b.changeDenominator;
+      const right = b.changeNumerator * a.changeDenominator;
+      return left === right ? 0 : left > right ? -1 : 1;
+    }
+
+    function renderQ4(campusGroups) {
+      const summaries = [...campusGroups.entries()].map(([university, years]) => {
+        const prices2024 = years.get("2024");
+        const prices2025 = years.get("2025");
+        if (!prices2024?.length || !prices2025?.length) {
+          throw new Error(`Q4 requires valid-price sales in both years for ${university}.`);
+        }
+
+        const medianTwice = (prices) => {
+          const sorted = [...prices].sort((a, b) => a - b);
+          const middle = Math.floor(sorted.length / 2);
+          return sorted.length % 2
+            ? sorted[middle] * 2
+            : sorted[middle - 1] + sorted[middle];
+        };
+        const median2024Twice = medianTwice(prices2024);
+        const median2025Twice = medianTwice(prices2025);
+        const changeNumerator = BigInt(median2025Twice - median2024Twice);
+        const changeDenominator = BigInt(median2024Twice);
+
+        return {
+          university,
+          count2024: prices2024.length,
+          count2025: prices2025.length,
+          median2024: median2024Twice / 2,
+          median2025: median2025Twice / 2,
+          changeNumerator,
+          changeDenominator,
+          change: Number(changeNumerator) / Number(changeDenominator) * 100
+        };
+      });
+
+      if (summaries.length !== 11) {
+        throw new Error(`Q4 expected 11 university campus areas, but found ${summaries.length}.`);
+      }
+
+      summaries.sort((a, b) =>
+        compareQ4Changes(a, b) || a.university.localeCompare(b.university)
+      );
+      const leaders = summaries.filter((summary) => compareQ4Changes(summary, summaries[0]) === 0);
+      const decreases = summaries.filter(({ changeNumerator }) => changeNumerator < 0n);
+      const leaderDescription = leaders.map(({ university, median2024, median2025, change }) =>
+        `${university} (${currencyWithCents.format(median2024)} in 2024 to ${currencyWithCents.format(median2025)} in 2025, ${formatQ4Change(change)})`
+      ).join("; ");
+      const decreaseDescription = decreases.length
+        ? decreases.map(({ university, median2024, median2025, change }) =>
+          `${university} (${currencyWithCents.format(median2024)} in 2024 to ${currencyWithCents.format(median2025)} in 2025, ${formatQ4Change(change)})`
+        ).join("; ")
+        : "none";
+      document.querySelector("#q4-answer").textContent =
+        `${leaders.length === 1 ? "The largest increase was" : "The largest increase was tied by"} ${leaderDescription}${leaders.length === 1 ? ". No other campus area ties." : "."} Campus areas with a decrease: ${decreaseDescription}.`;
+
+      const includedRows = summaries.reduce((total, summary) =>
+        total + summary.count2024 + summary.count2025, 0
+      );
+      document.querySelector("#q4-status").textContent =
+        `${includedRows.toLocaleString("en-US")} valid-price sales closed in 2024 or 2025 across ${summaries.length} university campus areas.`;
+
+      const chart = document.createElement("figure");
+      chart.className = "q4-chart";
+      const caption = document.createElement("figcaption");
+      caption.textContent = "Percent change in campus-area median sale price, 2024 to 2025";
+      chart.append(caption);
+
+      const description = document.createElement("p");
+      description.className = "chart-description";
+      description.textContent = "Sorted from largest increase to largest decrease. Bars extend right for increases and left for decreases. Hover over or focus a bar for both yearly medians.";
+      chart.append(description);
+
+      const legend = document.createElement("div");
+      legend.className = "q4-legend";
+      [
+        ["largest", "Largest increase"],
+        ["decrease", "Decrease"],
+        ["other", "Other increase"]
+      ].forEach(([kind, label]) => {
+        const item = document.createElement("span");
+        item.className = "legend-item";
+        const swatch = document.createElement("span");
+        swatch.className = `legend-dot ${kind}`;
+        swatch.setAttribute("aria-hidden", "true");
+        const text = document.createElement("span");
+        text.textContent = label;
+        item.append(swatch, text);
+        legend.append(item);
+      });
+      chart.append(legend);
+
+      const heading = document.createElement("div");
+      heading.className = "q4-heading";
+      ["Campus area", "Percent change in median sale price", "Change"].forEach((label) => {
+        const cell = document.createElement("span");
+        cell.textContent = label;
+        heading.append(cell);
+      });
+      chart.append(heading);
+
+      const maxAbsChange = Math.max(...summaries.map(({ change }) => Math.abs(change)));
+      const axisMax = Math.max(1, Math.ceil(maxAbsChange / 2) * 2);
+      const list = document.createElement("ol");
+      list.className = "q4-list";
+      summaries.forEach((summary) => {
+        const row = document.createElement("li");
+        const isLargest = leaders.some((leader) =>
+          compareQ4Changes(summary, leader) === 0
+        );
+        const isDecrease = summary.changeNumerator < 0n;
+        row.className = `q4-row ${isLargest ? "q4-largest" : isDecrease ? "q4-decrease" : "q4-other"}`;
+
+        const university = document.createElement("span");
+        university.className = "q4-university";
+        university.textContent = summary.university;
+
+        const track = document.createElement("span");
+        track.className = "q4-track";
+        track.tabIndex = 0;
+        track.setAttribute("role", "img");
+        const changeLabel = formatQ4Change(summary.change);
+        const tooltip =
+          `${summary.university}; 2024 median sale price: ${currencyWithCents.format(summary.median2024)}; ` +
+          `2025 median sale price: ${currencyWithCents.format(summary.median2025)}; ` +
+          `percentage change: ${changeLabel}.`;
+        track.title = tooltip;
+        track.setAttribute("aria-label", tooltip);
+
+        const zero = document.createElement("span");
+        zero.className = "q4-zero";
+        zero.setAttribute("aria-hidden", "true");
+        const bar = document.createElement("span");
+        bar.className = "q4-bar";
+        const barWidth = Math.abs(summary.change) / axisMax * 50;
+        bar.style.width = `${barWidth}%`;
+        bar.style.left = summary.changeNumerator < 0n
+          ? `${50 - barWidth}%`
+          : "50%";
+        bar.setAttribute("aria-hidden", "true");
+        track.append(zero, bar);
+
+        const value = document.createElement("span");
+        value.className = "q4-value";
+        value.textContent = changeLabel;
+        row.append(university, track, value);
+        list.append(row);
+      });
+      chart.append(list);
+
+      const axisRow = document.createElement("div");
+      axisRow.className = "q4-axis-row";
+      axisRow.append(document.createElement("span"));
+      const axis = document.createElement("div");
+      axis.className = "q4-axis";
+      axis.setAttribute("aria-label", "Percent change axis");
+      for (let index = 0; index <= 4; index += 1) {
+        const tickValue = -axisMax + index * axisMax / 2;
+        const tick = document.createElement("span");
+        tick.className = "q4-axis-tick";
+        tick.style.left = `${index * 25}%`;
+        tick.textContent = `${tickValue > 0 ? "+" : ""}${tickValue}%`;
+        axis.append(tick);
+      }
+      axisRow.append(axis, document.createElement("span"));
+      chart.append(axisRow);
+
+      const tableHeading = document.createElement("h3");
+      tableHeading.className = "table-heading";
+      tableHeading.textContent = "2024 and 2025 median prices by campus area";
+      const tableWrap = document.createElement("div");
+      tableWrap.className = "table-wrap";
+      const table = document.createElement("table");
+      table.className = "q4-table";
+      const tableCaption = document.createElement("caption");
+      tableCaption.textContent = "Medians are shown to cents; percentage changes use unrounded medians.";
+      table.append(tableCaption);
+      const tableHead = document.createElement("thead");
+      const headerRow = document.createElement("tr");
+      ["Campus area", "2024 median", "2025 median", "Percent change"].forEach((label) => {
+        const header = document.createElement("th");
+        header.scope = "col";
+        header.textContent = label;
+        headerRow.append(header);
+      });
+      tableHead.append(headerRow);
+      table.append(tableHead);
+
+      const tableBody = document.createElement("tbody");
+      summaries.forEach((summary) => {
+        const row = document.createElement("tr");
+        const cells = [
+          [summary.university, "Campus area"],
+          [currencyWithCents.format(summary.median2024), "2024 median"],
+          [currencyWithCents.format(summary.median2025), "2025 median"],
+          [formatQ4Change(summary.change), "Percent change"]
+        ];
+        cells.forEach(([text, label], index) => {
+          const cell = document.createElement("td");
+          cell.textContent = text;
+          cell.setAttribute("data-label", label);
+          if (index === cells.length - 1 && summary.changeNumerator < 0n) {
+            cell.className = "q4-decrease";
+          }
+          row.append(cell);
+        });
+        tableBody.append(row);
+      });
+      table.append(tableBody);
+      tableWrap.append(table);
+      document.querySelector("#q4-results").replaceChildren(chart, tableHeading, tableWrap);
+    }
+
     async function loadSales() {
       const response = await fetch("data/college_town_home_sales.csv");
       if (!response.ok) throw new Error(`Could not load the CSV (${response.status}).`);
@@ -1335,6 +1838,7 @@
       const sales = parseCsv(await response.text());
       const byCity = new Map();
       const allByCity = new Map();
+      const q4ByCampus = new Map();
       let excludedRows = 0;
 
       sales.forEach((sale) => {
@@ -1351,6 +1855,16 @@
         if (!Number.isFinite(price) || price < PRICE_FLOOR || price > PRICE_CEILING) {
           excludedRows += 1;
           return;
+        }
+
+        const saleYear = sale.sale_date.slice(0, 4);
+        if (saleYear === "2024" || saleYear === "2025") {
+          if (!q4ByCampus.has(sale.university)) {
+            q4ByCampus.set(sale.university, new Map());
+          }
+          const campusYears = q4ByCampus.get(sale.university);
+          if (!campusYears.has(saleYear)) campusYears.set(saleYear, []);
+          campusYears.get(saleYear).push(price);
         }
 
         if (!byCity.has(key)) {
@@ -1394,6 +1908,7 @@
       const q3ValidPriceRows = rankMeanPrices(byCity);
       const q3ValidRows = q3ValidPriceRows.reduce((total, summary) => total + summary.count, 0);
       renderQ3(q3AllRows, q3ValidPriceRows, sales.length, q3ValidRows);
+      renderQ4(q4ByCampus);
     }
 
     loadSales().catch((error) => {
