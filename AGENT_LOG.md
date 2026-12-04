@@ -268,3 +268,56 @@ Copy this outline for each entry:
     | The University of Iowa | 23.5 | 1,248 |
     | University of Florida | 25 | 4,505 |
     | University of Georgia | 27 | 2,278 |
+
+## 2026-12-04: Q6 campus-area annual property tax burden
+
+- **Asked:**
+  ```
+  Read AGENTS.md and docs/data_description_sheet.md first. Check the latest version of the website on the main branch.
+
+  Implement Q6 only. Keep Q1 to Q5 unchanged.
+
+  Q6: For each campus area, what is the total annual property tax as a percent of the total sale price? Which campus area has the highest tax burden, and which has the lowest?
+
+  Requirements:
+
+  - Only use sales with a sale_price from $10,000 to $5,000,000, including both limits.
+  - Only include rows where tax_annual_amount is greater than 0 and less than 10% of the sale_price.
+  - Group by university, not by city. There should be 11 campus areas.
+  - Keep repeated street addresses.
+  - For each campus area, add up tax_annual_amount and sale_price using the same qualifying rows.
+  - Calculate the tax burden as total annual property tax divided by total sale price, multiplied by 100.
+  - Do not calculate the average of individual property tax percentages.
+  - Use unrounded values for calculations and ranking. Only round the final displayed results.
+  - Write a clear answer with exact numbers. Identify the campus areas with the highest and lowest tax burden. Report all ties if there are any.
+  - Use a horizontal Cleveland dot plot to show the tax burden for all 11 campus areas. Sort from highest to lowest.
+  - Highlight the highest tax burden in blue and the lowest in green. Use a muted color for the other campus areas.
+  - Include percentage labels, a chart title, an axis label, and a legend.
+  - Add tooltips showing the campus area, total annual property tax, total sale price, tax burden percentage, and number of sales used.
+  - Add a simple table showing these results for all campus areas.
+  - Check the results independently using both CSV and SQLite.
+  - Q6 should not change when visitors use website filters.
+  - Keep the design consistent with Q1 to Q5. Make sure it works on desktop and mobile without horizontal scrolling.
+  - Do not change the original dataset files.
+  - Update AGENT_LOG.md.
+  - Only use localhost (127.0.0.1) for browser testing.
+  - Do not commit directly to main or merge automatically.
+
+  Only work on Q6. Do not start Q7 yet.
+  ```
+- **Agent produced:** Added an independent Q6 section after Q5 with the exact inclusion rules, university-level totals, unrounded-ratio ranking and tie detection, highest/lowest answer, responsive horizontal Cleveland dot plot, tooltips, axis, legend, and table. Q1–Q5 code and markup and all dataset files were left unchanged.
+- **Checked or changed:** The checkout matched the latest `main` commit (`59b6040`) before edits; changes are on `copilot/q6-property-tax-burden`. Independent Python `Decimal` aggregation from CSV and SQLite SQL matched all 11 groups exactly, including counts and both sums (34,683 qualifying sales). The initial browser check showed unnecessary `.0` on whole-dollar tax totals; corrected the formatter to retain a decimal only where the summed source values require it. Browser checks at 1920px, 390px, and 320px verified 11 sorted chart points and table rows, blue/green/muted colors, complete tooltips, unchanged Q1–Q5 answers and row counts, and no document or Q6 table horizontal overflow. The browser console had no errors; JavaScript syntax and `git diff --check` passed.
+
+  | Campus area | Annual property tax | Sale price total | Tax burden | Sales used |
+  |---|---:|---:|---:|---:|
+  | University of Illinois Urbana-Champaign | $19,456,633 | $1,008,225,786 | 1.93% | 3,636 |
+  | University of Michigan | $29,238,330 | $1,930,761,583 | 1.51% | 2,966 |
+  | University of Wisconsin-Madison | $40,307,653 | $2,810,010,038 | 1.43% | 5,582 |
+  | The University of Iowa | $10,136,022 | $743,991,690 | 1.36% | 1,908 |
+  | University of Florida | $26,482,946 | $2,194,169,195 | 1.21% | 5,506 |
+  | University of California, Davis | $10,084,922 | $901,766,620 | 1.12% | 925 |
+  | The Pennsylvania State University | $6,795,791 | $632,902,325 | 1.07% | 1,335 |
+  | University of Georgia | $10,514,026 | $1,271,822,826 | 0.83% | 2,789 |
+  | The University of North Carolina at Chapel Hill | $18,572,061 | $2,380,212,954 | 0.78% | 2,921 |
+  | University of Virginia | $15,771,539 | $2,054,803,788 | 0.77% | 2,710 |
+  | Purdue University | $8,969,536 | $1,423,523,850 | 0.63% | 4,405 |
