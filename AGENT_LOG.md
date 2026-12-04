@@ -104,3 +104,61 @@ Copy this outline for each entry:
   | Urbana, IL | $246,549 | $229,900 | 7.2% |
   | Savoy, IL | $420,053 | $402,700 | 4.3% |
   | Carrboro, NC | $612,495 | $601,250 | 1.9% |
+
+## 2026-12-04: Q3 mean-price rank changes
+
+- **Asked:**
+  ```
+  Read AGENTS.md and docs/data_description_sheet.md first. Check the latest version of the website on the main branch.
+
+  Now I want to add Q3. Please keep Q1 and Q2 unchanged.
+
+  Q3: Rank the cities by mean sale price twice, first using all rows and then using only sales between $10,000 and $5,000,000, including both limits. Which cities change rank, and by how many positions? Rank 1 is the highest mean sale price.
+
+  Here is what I want:
+
+  - Calculate the mean sale price for all 18 cities before and after applying the price rule.
+  - Group by city and state, and keep sales with repeated street addresses.
+  - Rank the cities from highest to lowest mean sale price. Use the original values before rounding and check for ties.
+  - Explain which cities change rank, their old and new ranks, and how many positions they move up or down.
+  - Use a slope chart to show the ranking changes. Put the rankings using all rows on the left and the rankings using valid prices on the right.
+  - Show all 18 cities. Use different colors for cities that move up, move down, or stay the same.
+  - Add a chart title, rank labels, and a legend. Make sure the city names are easy to read and do not overlap.
+  - When users hover over a city, show its mean prices, ranks, and ranking change.
+  - Add a table with the mean prices, ranks, and ranking changes for all cities.
+  - Explain the difference between the two price rules.
+  - Double-check all the numbers and rankings using both CSV and SQLite.
+
+  Q3 should always use the full dataset under these rules and should not change when users change the website filters.
+
+  Please keep the same style as Q1 and Q2. Make sure the website works on both desktop and mobile without horizontal scrolling.
+
+  Do not change the original dataset files. Update AGENT_LOG.md with what you did and how you checked the results.
+
+  Use localhost (127.0.0.1) only for browser testing. Do not commit directly to main or merge automatically.
+
+  Only work on Q3 for now. We will do Q4 later.
+  ```
+- **Agent produced:** Added an independent Q3 section that computes both mean-price rankings from the full CSV, with city/state grouping, repeated addresses retained, exact cross-product comparisons of unrounded means, tie checks, a responsive 18-city slope chart, movement colors and legend, per-city hover/focus details, and a complete mean/rank/change table. The valid-price rule is inclusive from $10,000 through $5,000,000; Q3 does not depend on Q1 or future filters. Q1 and Q2 markup and calculations were left unchanged.
+- **Checked or changed:** Confirmed `origin/main` was the website version at `d2447f5bd6ac4a8a5f6aff3a6225e8798a027ee8` before editing. CSV and SQLite aggregate sums and row counts matched exactly for all 18 city/state groups under both rules (35,442 total rows; 35,371 valid-price rows; 71 excluded); exact rank comparisons found no ties. The first browser hover test hit the rank-label text instead of a city mark; made rank labels non-interactive and added a wider transparent line hit area, then verified hovering a city label and line exposes the city's values. Browser checks at 1920px, 390px, and 320px found no horizontal overflow; all 18 chart lines and table rows rendered, Q1 and Q2 results remained the same, and the browser console had no errors. `git diff --check` and `node --check` passed. No dataset files were changed.
+
+  | City, state | Mean, all rows | Rank | Mean, valid prices | Rank | Change |
+  |---|---:|---:|---:|---:|---|
+  | Davis, CA | $976,896.14 | 1 | $976,896.14 | 1 | No change |
+  | Pittsboro, NC | $954,456.85 | 2 | $954,456.85 | 2 | No change |
+  | Chapel Hill, NC | $837,117.08 | 3 | $823,824.21 | 3 | No change |
+  | Charlottesville, VA | $795,161.45 | 4 | $759,055.10 | 4 | No change |
+  | Middleton, WI | $709,295.40 | 5 | $709,295.40 | 5 | No change |
+  | Ann Arbor, MI | $656,991.99 | 6 | $653,387.56 | 6 | No change |
+  | Carrboro, NC | $612,494.66 | 7 | $621,410.15 | 7 | No change |
+  | Newberry, FL | $497,059.61 | 8 | $497,059.61 | 8 | No change |
+  | Athens, GA | $491,376.90 | 9 | $455,638.72 | 11 | Down 2 |
+  | Madison, WI | $477,144.44 | 10 | $477,144.44 | 9 | Up 1 |
+  | State College, PA | $473,504.15 | 11 | $474,550.16 | 10 | Up 1 |
+  | Savoy, IL | $420,053.16 | 12 | $420,053.16 | 12 | No change |
+  | West Lafayette, IN | $416,652.09 | 13 | $416,652.09 | 13 | No change |
+  | Gainesville, FL | $403,359.09 | 14 | $394,709.42 | 14 | No change |
+  | Iowa City, IA | $389,733.99 | 15 | $389,733.99 | 15 | No change |
+  | Lafayette, IN | $282,796.66 | 16 | $283,162.25 | 16 | No change |
+  | Champaign, IL | $277,275.70 | 17 | $277,393.76 | 17 | No change |
+  | Urbana, IL | $246,548.81 | 18 | $246,548.81 | 18 | No change |
