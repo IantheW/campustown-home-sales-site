@@ -226,13 +226,226 @@
       color: #9c2c2c;
     }
 
+    .q2-method {
+      margin: 0.75rem 0 0;
+      color: var(--muted);
+    }
+
+    .q2-explanation {
+      margin: 0.5rem 0 0;
+      color: var(--muted);
+    }
+
+    .dumbbell-chart {
+      margin: 1.5rem 0 0;
+      padding: 1.25rem;
+      border: 1px solid var(--line);
+      border-radius: 0.75rem;
+      background: var(--surface);
+      box-shadow: 0 0.5rem 1.5rem rgb(23 32 51 / 6%);
+    }
+
+    .dumbbell-chart figcaption {
+      margin-bottom: 0.25rem;
+      font-weight: 650;
+    }
+
+    .chart-description {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.875rem;
+    }
+
+    .dumbbell-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem 1.25rem;
+      margin: 1rem 0;
+      color: var(--muted);
+      font-size: 0.875rem;
+    }
+
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    .legend-dot {
+      width: 0.7rem;
+      height: 0.7rem;
+      background: var(--bar);
+    }
+
+    .legend-dot.mean {
+      border-radius: 50%;
+    }
+
+    .legend-dot.median {
+      background: #536780;
+    }
+
+    .legend-dot.winner {
+      background: var(--accent);
+    }
+
+    .dumbbell-heading, .dumbbell-row, .price-axis-row {
+      display: grid;
+      grid-template-columns: minmax(9rem, 1fr) minmax(0, 2fr) minmax(4.5rem, auto);
+      column-gap: 1rem;
+      align-items: center;
+    }
+
+    .dumbbell-heading {
+      color: var(--muted);
+      font-size: 0.8rem;
+      font-weight: 650;
+    }
+
+    .dumbbell-heading span:last-child {
+      text-align: right;
+    }
+
+    .dumbbell-list {
+      margin: 0.35rem 0 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .dumbbell-row {
+      min-height: 2.45rem;
+      padding: 0.35rem 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .dumbbell-row:last-child {
+      border-bottom: 0;
+    }
+
+    .dumbbell-city {
+      min-width: 0;
+      overflow-wrap: anywhere;
+    }
+
+    .dumbbell-gap {
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .dumbbell-track {
+      position: relative;
+      display: block;
+      width: 100%;
+      height: 1.5rem;
+      padding: 0;
+      border: 0;
+      background: transparent;
+      cursor: help;
+    }
+
+    .dumbbell-track:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+      border-radius: 0.2rem;
+    }
+
+    .dumbbell-connector {
+      position: absolute;
+      top: 50%;
+      height: 3px;
+      transform: translateY(-50%);
+      background: #a7b2c2;
+    }
+
+    .dumbbell-point {
+      position: absolute;
+      top: 50%;
+      z-index: 1;
+      width: 0.8rem;
+      height: 0.8rem;
+      border: 2px solid var(--surface);
+      background: var(--bar);
+      transform: translate(-50%, -50%);
+      box-shadow: 0 0 0 1px #76869d;
+    }
+
+    .dumbbell-point.mean {
+      border-radius: 50%;
+    }
+
+    .dumbbell-point.median {
+      background: #536780;
+      border-radius: 0.1rem;
+      box-shadow: 0 0 0 1px #536780;
+    }
+
+    .dumbbell-row.is-highest .dumbbell-connector {
+      background: var(--accent);
+    }
+
+    .dumbbell-row.is-highest .dumbbell-point {
+      background: var(--accent);
+      box-shadow: 0 0 0 1px var(--accent);
+    }
+
+    .dumbbell-row.is-highest .dumbbell-gap {
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    .price-axis-row {
+      margin-top: 0.5rem;
+    }
+
+    .price-axis {
+      position: relative;
+      height: 1.5rem;
+      color: var(--muted);
+      font-size: 0.75rem;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .price-tick {
+      position: absolute;
+      transform: translateX(-50%);
+      white-space: nowrap;
+    }
+
+    .price-tick:first-child {
+      transform: none;
+    }
+
+    .price-tick:last-child {
+      transform: translateX(-100%);
+    }
+
     @media (max-width: 40rem) {
       main {
         padding-top: 2rem;
       }
 
-      .chart {
+      .chart, .dumbbell-chart {
         padding: 1rem;
+      }
+
+      .table-wrap {
+        overflow-x: visible;
+      }
+
+      table {
+        table-layout: fixed;
+      }
+
+      caption {
+        padding: 0.75rem 0.5rem 0.4rem;
+        font-size: 0.8rem;
+      }
+
+      th, td {
+        padding: 0.6rem 0.35rem;
+        font-size: 0.75rem;
+        overflow-wrap: anywhere;
       }
 
       .chart-heading, .bar-row {
@@ -260,6 +473,49 @@
       .bar-value {
         grid-area: price;
       }
+
+      .dumbbell-heading, .dumbbell-row, .price-axis-row {
+        grid-template-columns: minmax(0, 1fr) auto;
+        column-gap: 0.75rem;
+      }
+
+      .dumbbell-heading span:nth-child(2) {
+        display: none;
+      }
+
+      .dumbbell-row {
+        grid-template-areas:
+          "city gap"
+          "track track";
+        row-gap: 0.1rem;
+        padding: 0.45rem 0;
+      }
+
+      .dumbbell-city {
+        grid-area: city;
+      }
+
+      .dumbbell-gap {
+        grid-area: gap;
+      }
+
+      .dumbbell-track {
+        grid-area: track;
+      }
+
+      .price-axis-row > span:first-child,
+      .price-axis-row > span:last-child {
+        display: none;
+      }
+
+      .price-axis {
+        grid-column: 1 / -1;
+      }
+
+      .price-tick:nth-child(2),
+      .price-tick:nth-child(4) {
+        display: none;
+      }
     }
   </style>
 </head>
@@ -285,6 +541,21 @@
       <div id="results"></div>
     </section>
 
+    <section aria-labelledby="q2-heading">
+      <h2 id="q2-heading">Q2</h2>
+      <p class="intro">
+        Which city’s mean sale price is furthest above its median, as a percent of the median?
+      </p>
+      <p id="q2-answer" class="answer" aria-live="polite"></p>
+      <p id="q2-explanation" class="q2-explanation"></p>
+      <p class="q2-method">
+        All rows are included with no price rule. Cities are grouped by city and state; repeated
+        street addresses are retained.
+      </p>
+      <p id="q2-status" class="status">Loading the full dataset for Q2…</p>
+      <div id="q2-results"></div>
+    </section>
+
     <footer>
       Data: <a href="docs/data_description_sheet.md">College-town home sales dataset, version 1.0 (2026)</a>.
       Values are computed in this page from <code>data/college_town_home_sales.csv</code>.
@@ -298,6 +569,10 @@
       style: "currency",
       currency: "USD",
       maximumFractionDigits: 0
+    });
+    const percentage = new Intl.NumberFormat("en-US", {
+      minimumFractionDigits: 1,
+      maximumFractionDigits: 1
     });
 
     function parseCsv(text) {
@@ -450,22 +725,168 @@
       document.querySelector("#results").replaceChildren(chart, tableHeading, tableWrap);
     }
 
+    function compareGaps(a, b) {
+      const left = a.gapNumerator * b.gapDenominator;
+      const right = b.gapNumerator * a.gapDenominator;
+      return left === right ? 0 : left > right ? -1 : 1;
+    }
+
+    function renderQ2(summaries, totalRows) {
+      summaries.sort((a, b) =>
+        compareGaps(a, b) || a.city.localeCompare(b.city) || a.state.localeCompare(b.state)
+      );
+      const highest = summaries[0];
+      const leaders = summaries.filter((summary) => compareGaps(summary, highest) === 0);
+      const leaderNames = leaders.map(({ city, state }) => `${city}, ${state}`).join("; ");
+      const leaderGap = percentage.format(highest.gap) + "%";
+      const answer = document.querySelector("#q2-answer");
+      answer.textContent = leaders.length === 1
+        ? `${leaderNames} has the largest mean-to-median gap: mean ${currency.format(highest.mean)}, median ${currency.format(highest.median)}, a gap of ${leaderGap}. No other city ties.`
+        : `${leaderNames} tie for the largest mean-to-median gap at ${leaderGap}.`;
+
+      const causes = leaders.map(({ city, state, prices }) => {
+        const upperTailCount = prices.filter((price) => price > 5000000).length;
+        const highestPrice = Math.max(...prices);
+        return `In ${city}, ${state}, the upper tail includes ${upperTailCount.toLocaleString("en-US")} sales above $5 million, with a highest recorded sale of ${currency.format(highestPrice)}.`;
+      });
+      document.querySelector("#q2-explanation").textContent =
+        `${causes.join(" ")} These unusually high values pull the mean above the median; Q2 keeps them, along with every other sale.`;
+      document.querySelector("#q2-status").textContent =
+        `${totalRows.toLocaleString("en-US")} sales included; no price filter applied.`;
+
+      const maxMean = Math.max(...summaries.map(({ mean }) => mean));
+      const tickStep = Math.ceil(maxMean / 1000000) * 250000;
+      const axisMax = tickStep * 4;
+      const chart = document.createElement("figure");
+      chart.className = "dumbbell-chart";
+      const caption = document.createElement("figcaption");
+      caption.textContent = "Mean and median sale price by city and state";
+      chart.append(caption);
+
+      const description = document.createElement("p");
+      description.className = "chart-description";
+      description.textContent = "Sorted by percentage gap, largest to smallest. Hover or focus a row to compare its values.";
+      chart.append(description);
+
+      const legend = document.createElement("div");
+      legend.className = "dumbbell-legend";
+      [
+        ["mean", "Mean sale price"],
+        ["median", "Median sale price"],
+        ["winner", "Largest percentage gap"]
+      ].forEach(([kind, label]) => {
+        const item = document.createElement("span");
+        item.className = "legend-item";
+        const marker = document.createElement("span");
+        marker.className = `legend-dot ${kind}`;
+        marker.setAttribute("aria-hidden", "true");
+        const text = document.createElement("span");
+        text.textContent = label;
+        item.append(marker, text);
+        legend.append(item);
+      });
+      chart.append(legend);
+
+      const heading = document.createElement("div");
+      heading.className = "dumbbell-heading";
+      ["City, state", "Sale price", "Gap"].forEach((label) => {
+        const cell = document.createElement("span");
+        cell.textContent = label;
+        heading.append(cell);
+      });
+      chart.append(heading);
+
+      const list = document.createElement("ol");
+      list.className = "dumbbell-list";
+      summaries.forEach((summary) => {
+        const { city, state, mean, median: medianPrice, gap } = summary;
+        const row = document.createElement("li");
+        row.className = "dumbbell-row";
+        if (compareGaps(summary, highest) === 0) row.classList.add("is-highest");
+
+        const cityLabel = document.createElement("span");
+        cityLabel.className = "dumbbell-city";
+        cityLabel.textContent = `${city}, ${state}`;
+
+        const track = document.createElement("span");
+        track.className = "dumbbell-track";
+        track.tabIndex = 0;
+        track.setAttribute("role", "img");
+        const gapLabel = percentage.format(gap) + "%";
+        const tooltip = `${city}, ${state}: mean ${currency.format(mean)}; median ${currency.format(medianPrice)}; gap ${gapLabel}.`;
+        track.title = tooltip;
+        track.setAttribute("aria-label", tooltip);
+        const meanPosition = mean / axisMax * 100;
+        const medianPosition = medianPrice / axisMax * 100;
+
+        const connector = document.createElement("span");
+        connector.className = "dumbbell-connector";
+        connector.style.left = `${Math.min(meanPosition, medianPosition)}%`;
+        connector.style.width = `${Math.abs(meanPosition - medianPosition)}%`;
+        connector.setAttribute("aria-hidden", "true");
+
+        const meanPoint = document.createElement("span");
+        meanPoint.className = "dumbbell-point mean";
+        meanPoint.style.left = `${meanPosition}%`;
+        meanPoint.setAttribute("aria-hidden", "true");
+
+        const medianPoint = document.createElement("span");
+        medianPoint.className = "dumbbell-point median";
+        medianPoint.style.left = `${medianPosition}%`;
+        medianPoint.setAttribute("aria-hidden", "true");
+        track.append(connector, meanPoint, medianPoint);
+
+        const gapValue = document.createElement("span");
+        gapValue.className = "dumbbell-gap";
+        gapValue.textContent = gapLabel;
+        row.append(cityLabel, track, gapValue);
+        list.append(row);
+      });
+      chart.append(list);
+
+      const axisRow = document.createElement("div");
+      axisRow.className = "price-axis-row";
+      axisRow.append(document.createElement("span"));
+      const axis = document.createElement("div");
+      axis.className = "price-axis";
+      axis.setAttribute("aria-label", "Sale price axis");
+      for (let index = 0; index <= 4; index += 1) {
+        const tick = document.createElement("span");
+        tick.className = "price-tick";
+        tick.style.left = `${index * 25}%`;
+        tick.textContent = currency.format(tickStep * index);
+        axis.append(tick);
+      }
+      axisRow.append(axis, document.createElement("span"));
+      chart.append(axisRow);
+      document.querySelector("#q2-results").replaceChildren(chart);
+    }
+
     async function loadSales() {
       const response = await fetch("data/college_town_home_sales.csv");
       if (!response.ok) throw new Error(`Could not load the CSV (${response.status}).`);
 
       const sales = parseCsv(await response.text());
       const byCity = new Map();
+      const allByCity = new Map();
       let excludedRows = 0;
 
       sales.forEach((sale) => {
         const price = Number(sale.sale_price);
+        if (!Number.isSafeInteger(price)) {
+          throw new Error(`A sale price is missing or invalid for ${sale.city}, ${sale.state}.`);
+        }
+        const key = `${sale.city}\u0000${sale.state}`;
+        if (!allByCity.has(key)) {
+          allByCity.set(key, { city: sale.city, state: sale.state, prices: [] });
+        }
+        allByCity.get(key).prices.push(price);
+
         if (!Number.isFinite(price) || price < PRICE_FLOOR || price > PRICE_CEILING) {
           excludedRows += 1;
           return;
         }
 
-        const key = `${sale.city}\u0000${sale.state}`;
         if (!byCity.has(key)) {
           byCity.set(key, { city: sale.city, state: sale.state, prices: [] });
         }
@@ -479,6 +900,29 @@
         median: median(prices)
       }));
       renderResults(summaries, sales.length, excludedRows);
+
+      const q2Summaries = [...allByCity.values()].map(({ city, state, prices }) => {
+        const sortedPrices = [...prices].sort((a, b) => a - b);
+        const count = sortedPrices.length;
+        const sum = prices.reduce((total, price) => total + price, 0);
+        const middle = Math.floor(count / 2);
+        const medianTwice = count % 2
+          ? sortedPrices[middle] * 2
+          : sortedPrices[middle - 1] + sortedPrices[middle];
+        const gapNumerator = BigInt(2 * sum - count * medianTwice);
+        const gapDenominator = BigInt(count * medianTwice);
+        return {
+          city,
+          state,
+          prices,
+          mean: sum / count,
+          median: medianTwice / 2,
+          gapNumerator,
+          gapDenominator,
+          gap: Number(gapNumerator) / Number(gapDenominator) * 100
+        };
+      });
+      renderQ2(q2Summaries, sales.length);
     }
 
     loadSales().catch((error) => {
