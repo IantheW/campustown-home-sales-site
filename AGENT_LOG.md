@@ -321,3 +321,31 @@ Copy this outline for each entry:
   | The University of North Carolina at Chapel Hill | $18,572,061 | $2,380,212,954 | 0.78% | 2,921 |
   | University of Virginia | $15,771,539 | $2,054,803,788 | 0.77% | 2,710 |
   | Purdue University | $8,969,536 | $1,423,523,850 | 0.63% | 4,405 |
+
+## 2026-12-04: Q7 city medians by exact bedroom count
+
+- **Asked:** Implement Q7 only: compare city median sale prices and sale counts for exactly the selected number of bedrooms, with the inclusive $10,000–$5,000,000 price rule, and leave Q1–Q6 unchanged.
+- **Agent produced:** Added an independent Q7 section with dataset-derived bedroom options (3 is the default), a lowest-price answer with tie handling, ascending horizontal bar chart with green lowest median, dollar axis and tooltips, and a table containing all 18 cities. Cities without qualifying sales show 0 and N/A; a no-sales selection shows a clear message without an empty chart.
+- **Checked or changed:** Started from latest `origin/main` (`340736a`) on `copilot/q7-city-median-by-bedroom`. Independent Python calculations from the CSV and window-ranked SQL from SQLite agreed on city counts and medians for all 19 available bedroom counts and all 18 city/state pairs. No bedroom count has a natural no-match case or a lowest-price tie. Browser checks confirmed default 3 bedrooms (Champaign, IL: $215,000; 1,106 sales), selection changes for 1, 12, and 34 bedrooms, and synthetic tie/no-match cases. The synthetic tie also confirmed that both $10,000 and $5,000,000 are included and fractional medians display cents. The synthetic no-match case showed the message and all 18 rows as 0/N/A. Q1–Q6 answer text stayed unchanged; at 1920px, 390px, and 320px there was no horizontal overflow. Browser console had no errors or warnings; JavaScript syntax and `git diff --check` passed. Dataset files were not changed.
+
+  | Bedrooms | Qualifying sales | Lowest city | Median | Sales in city |
+  |---:|---:|---|---:|---:|
+  | 1 | 200 | Urbana, IL | $82,500 | 5 |
+  | 2 | 3,101 | Urbana, IL | $135,500 | 152 |
+  | 3 | 17,028 | Champaign, IL | $215,000 | 1,106 |
+  | 4 | 11,211 | Urbana, IL | $270,000 | 263 |
+  | 5 | 3,244 | Urbana, IL | $405,000 | 57 |
+  | 6 | 486 | Urbana, IL | $310,000 | 11 |
+  | 7 | 63 | Urbana, IL | $325,000 | 3 |
+  | 8 | 17 | Urbana, IL | $297,000 | 1 |
+  | 9 | 7 | Urbana, IL | $357,000 | 1 |
+  | 10 | 2 | Ann Arbor, MI | $1,200,000 | 1 |
+  | 11 | 1 | Madison, WI | $2,050,000 | 1 |
+  | 12 | 4 | Madison, WI | $779,150 | 2 |
+  | 13 | 1 | Madison, WI | $822,500 | 1 |
+  | 14 | 1 | Madison, WI | $825,000 | 1 |
+  | 15 | 1 | Ann Arbor, MI | $2,500,000 | 1 |
+  | 16 | 1 | Lafayette, IN | $260,000 | 1 |
+  | 30 | 1 | Ann Arbor, MI | $470,000 | 1 |
+  | 31 | 1 | State College, PA | $3,500,000 | 1 |
+  | 34 | 1 | Davis, CA | $1,072,000 | 1 |

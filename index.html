@@ -1056,12 +1056,199 @@
       text-align: left;
     }
 
+    .q7-method {
+      margin: 0.75rem 0 0;
+      color: var(--muted);
+    }
+
+    .q7-controls {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-top: 1rem;
+    }
+
+    .q7-controls label {
+      font-weight: 650;
+    }
+
+    .q7-controls select {
+      min-width: 9rem;
+      padding: 0.55rem 2rem 0.55rem 0.7rem;
+      border: 1px solid #aeb9c9;
+      border-radius: 0.4rem;
+      color: var(--ink);
+      background: var(--surface);
+      font: inherit;
+    }
+
+    .q7-chart {
+      margin: 1.5rem 0 0;
+      padding: 1.25rem;
+      border: 1px solid var(--line);
+      border-radius: 0.75rem;
+      background: var(--surface);
+      box-shadow: 0 0.5rem 1.5rem rgb(23 32 51 / 6%);
+    }
+
+    .q7-chart figcaption {
+      margin-bottom: 0.25rem;
+      font-weight: 650;
+    }
+
+    .q7-description {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.875rem;
+    }
+
+    .q7-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem 1.25rem;
+      margin: 0.75rem 0 1rem;
+      color: var(--muted);
+      font-size: 0.875rem;
+    }
+
+    .q7-legend .legend-dot {
+      border-radius: 0.15rem;
+    }
+
+    .q7-legend .lowest { background: #238363; }
+    .q7-legend .other { background: var(--bar); }
+
+    .q7-heading, .q7-row, .q7-axis-row {
+      display: grid;
+      grid-template-columns: minmax(8rem, 12rem) minmax(0, 1fr) minmax(6.5rem, auto);
+      column-gap: 1rem;
+      align-items: center;
+    }
+
+    .q7-heading {
+      color: var(--muted);
+      font-size: 0.8rem;
+      font-weight: 650;
+    }
+
+    .q7-heading span:last-child {
+      text-align: right;
+    }
+
+    .q7-list {
+      margin: 0.35rem 0 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .q7-row {
+      min-height: 2.4rem;
+      padding: 0.35rem 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .q7-row:last-child {
+      border-bottom: 0;
+    }
+
+    .q7-city {
+      min-width: 0;
+      overflow-wrap: anywhere;
+    }
+
+    .q7-track {
+      display: block;
+      width: 100%;
+      height: 1rem;
+      overflow: hidden;
+      border-radius: 999px;
+      background: #e7ebf1;
+    }
+
+    .q7-track:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 3px;
+    }
+
+    .q7-fill {
+      display: block;
+      height: 100%;
+      border-radius: inherit;
+      background: var(--bar);
+    }
+
+    .q7-row.q7-lowest .q7-fill {
+      background: #238363;
+    }
+
+    .q7-value {
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+      font-weight: 650;
+      white-space: nowrap;
+    }
+
+    .q7-row.q7-lowest .q7-value {
+      color: #17684f;
+    }
+
+    .q7-axis-row {
+      margin-top: 0.55rem;
+    }
+
+    .q7-axis {
+      position: relative;
+      height: 1.35rem;
+      color: var(--muted);
+      font-size: 0.75rem;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .q7-axis-tick {
+      position: absolute;
+      transform: translateX(-50%);
+      white-space: nowrap;
+    }
+
+    .q7-axis-tick:first-child {
+      transform: none;
+    }
+
+    .q7-axis-tick:last-child {
+      transform: translateX(-100%);
+    }
+
+    .q7-axis-label {
+      margin: 0.15rem 0 0;
+      color: var(--muted);
+      font-size: 0.8rem;
+      text-align: center;
+    }
+
+    .q7-no-results {
+      margin: 1rem 0 0;
+      padding: 1rem 1.25rem;
+      border-left: 4px solid var(--accent);
+      background: #eaf1fc;
+    }
+
+    .q7-table th,
+    .q7-table td:nth-child(n + 2) {
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .q7-table thead th:first-child {
+      text-align: left;
+    }
+
     @media (max-width: 40rem) {
       main {
         padding-top: 2rem;
       }
 
-      .chart, .dumbbell-chart, .slope-chart, .q4-chart, .q5-chart {
+      .chart, .dumbbell-chart, .slope-chart, .q4-chart, .q5-chart, .q7-chart {
         padding: 1rem;
       }
 
@@ -1494,6 +1681,104 @@
       .q6-table td:nth-child(n + 2) {
         text-align: left;
       }
+
+      .q7-heading, .q7-row, .q7-axis-row {
+        grid-template-columns: minmax(0, 1fr) auto;
+        column-gap: 0.65rem;
+      }
+
+      .q7-heading span:nth-child(2) {
+        display: none;
+      }
+
+      .q7-heading span:last-child {
+        text-align: right;
+      }
+
+      .q7-row {
+        grid-template-areas:
+          "city value"
+          "track track";
+        row-gap: 0.1rem;
+        padding: 0.5rem 0;
+      }
+
+      .q7-city { grid-area: city; }
+      .q7-track { grid-area: track; }
+      .q7-value { grid-area: value; }
+
+      .q7-axis-row > span:first-child,
+      .q7-axis-row > span:last-child {
+        display: none;
+      }
+
+      .q7-axis-row {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .q7-axis {
+        grid-column: 1 / -1;
+      }
+
+      .q7-axis-tick:nth-child(2),
+      .q7-axis-tick:nth-child(4) {
+        display: none;
+      }
+
+      .q7-table thead {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        padding: 0;
+        margin: -1px;
+        overflow: hidden;
+        clip: rect(0, 0, 0, 0);
+        white-space: nowrap;
+        border: 0;
+      }
+
+      .q7-table, .q7-table tbody {
+        display: block;
+        width: 100%;
+      }
+
+      .q7-table tbody tr {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        border-bottom: 1px solid var(--line);
+      }
+
+      .q7-table tbody tr:last-child {
+        border-bottom: 0;
+      }
+
+      .q7-table tbody td {
+        display: flex;
+        flex-direction: column;
+        gap: 0.1rem;
+        min-width: 0;
+        border: 0;
+        padding: 0.55rem 0.45rem;
+        text-align: left;
+        overflow-wrap: anywhere;
+      }
+
+      .q7-table tbody td:first-child {
+        grid-column: 1 / -1;
+        font-weight: 700;
+      }
+
+      .q7-table tbody td:not(:first-child)::before {
+        content: attr(data-label);
+        color: var(--muted);
+        font-size: 0.65rem;
+        font-weight: 600;
+        line-height: 1.25;
+      }
+
+      .q7-table td:nth-child(n + 2) {
+        text-align: left;
+      }
     }
   </style>
 </head>
@@ -1600,6 +1885,27 @@
       </p>
       <p id="q6-status" class="status">Loading the full dataset for Q6…</p>
       <div id="q6-results"></div>
+    </section>
+
+    <section aria-labelledby="q7-heading">
+      <h2 id="q7-heading">Q7</h2>
+      <p class="intro">
+        For a selected number of bedrooms, which city has the lowest median sale price?
+      </p>
+      <p id="q7-answer" class="answer" aria-live="polite"></p>
+      <p class="q7-method">
+        Q7 includes homes with exactly the selected number of bedrooms and sale prices from
+        $10,000 to $5,000,000, inclusive. Results are grouped by city and state; repeated street
+        addresses are retained.
+      </p>
+      <div class="q7-controls">
+        <label for="q7-bedrooms">Number of bedrooms</label>
+        <select id="q7-bedrooms" disabled>
+          <option value="">Loading bedroom counts…</option>
+        </select>
+      </div>
+      <p id="q7-status" class="status" aria-live="polite">Loading the full dataset for Q7…</p>
+      <div id="q7-results"></div>
     </section>
 
     <footer>
@@ -2799,6 +3105,249 @@
       document.querySelector("#q5-results").replaceChildren(chart, tableHeading, tableWrap);
     }
 
+    function renderQ7(sales) {
+      const select = document.querySelector("#q7-bedrooms");
+      const bedroomCounts = new Set();
+      const citiesByKey = new Map();
+      const pricesByBedroom = new Map();
+      const q7Currency = new Intl.NumberFormat("en-US", {
+        style: "currency",
+        currency: "USD",
+        maximumFractionDigits: 2
+      });
+      const formatQ7Currency = (value) =>
+        Number.isInteger(value) ? currency.format(value) : q7Currency.format(value);
+
+      sales.forEach((sale) => {
+        const beds = Number(sale.beds);
+        if (!Number.isSafeInteger(beds)) {
+          throw new Error(`Q7 found an invalid bedroom count for ${sale.city}, ${sale.state}.`);
+        }
+        const key = `${sale.city}\u0000${sale.state}`;
+        if (!citiesByKey.has(key)) {
+          citiesByKey.set(key, { key, city: sale.city, state: sale.state });
+        }
+        bedroomCounts.add(beds);
+
+        const price = Number(sale.sale_price);
+        if (beds < 0 || price < PRICE_FLOOR || price > PRICE_CEILING) return;
+        if (!pricesByBedroom.has(beds)) pricesByBedroom.set(beds, new Map());
+        const cityPrices = pricesByBedroom.get(beds);
+        if (!cityPrices.has(key)) cityPrices.set(key, []);
+        cityPrices.get(key).push(price);
+      });
+
+      const cities = [...citiesByKey.values()].sort((a, b) =>
+        a.city.localeCompare(b.city) || a.state.localeCompare(b.state)
+      );
+      const sortedBedrooms = [...bedroomCounts].sort((a, b) => a - b);
+      if (sortedBedrooms.length === 0 || cities.length !== 18) {
+        throw new Error(`Q7 expected bedroom counts and all 18 cities, but found ${sortedBedrooms.length} bedroom counts and ${cities.length} cities.`);
+      }
+
+      select.replaceChildren(...sortedBedrooms.map((beds) => {
+        const option = document.createElement("option");
+        option.value = String(beds);
+        option.textContent = `${beds} ${beds === 1 ? "bedroom" : "bedrooms"}`;
+        return option;
+      }));
+      select.value = String(bedroomCounts.has(3) ? 3 : sortedBedrooms[0]);
+      select.disabled = false;
+
+      function updateBedroomResults() {
+        const beds = Number(select.value);
+        if (!bedroomCounts.has(beds)) {
+          throw new Error(`Q7 received an unavailable bedroom count: ${select.value}.`);
+        }
+        const cityPrices = pricesByBedroom.get(beds) || new Map();
+        const summaries = cities.map((city) => {
+          const prices = cityPrices.get(city.key) || [];
+          return {
+            ...city,
+            count: prices.length,
+            median: prices.length > 0 ? median(prices) : null
+          };
+        });
+        const byMedian = [...summaries].sort((a, b) => {
+          if (a.median === null) return b.median === null ? a.city.localeCompare(b.city) : 1;
+          if (b.median === null) return -1;
+          return a.median - b.median ||
+            a.city.localeCompare(b.city) || a.state.localeCompare(b.state);
+        });
+        const includedSales = summaries.reduce((total, summary) => total + summary.count, 0);
+        const answer = document.querySelector("#q7-answer");
+        const status = document.querySelector("#q7-status");
+        const results = document.querySelector("#q7-results");
+        const resultContent = [];
+
+        if (includedSales === 0) {
+          answer.textContent =
+            `No sales with exactly ${beds} ${beds === 1 ? "bedroom" : "bedrooms"} meet the price rule; no lowest median is available.`;
+          status.textContent =
+            `0 qualifying sales for exactly ${beds} ${beds === 1 ? "bedroom" : "bedrooms"}; all 18 cities are listed with no matching sales.`;
+          const message = document.createElement("p");
+          message.className = "q7-no-results";
+          message.textContent =
+            `No sales with exactly ${beds} ${beds === 1 ? "bedroom" : "bedrooms"} fall within the inclusive $10,000 to $5,000,000 price range.`;
+          resultContent.push(message);
+        } else {
+          const lowestMedian = Math.min(...summaries.map(({ median: value }) => value).filter((value) => value !== null));
+          const lowestCities = summaries.filter(({ median: value }) => value === lowestMedian);
+          const lowestDescription = lowestCities.map(({ city, state, median: value, count }) =>
+            `${city}, ${state} (${formatQ7Currency(value)}; ${count.toLocaleString("en-US")} ${count === 1 ? "sale" : "sales"})`
+          ).join("; ");
+          answer.textContent =
+            `Lowest median sale price for exactly ${beds} ${beds === 1 ? "bedroom" : "bedrooms"}: ${lowestDescription}.` +
+            (lowestCities.length === 1 ? " No other city ties." : " These cities tie.");
+          status.textContent =
+            `${includedSales.toLocaleString("en-US")} qualifying sales across ${summaries.filter(({ count }) => count > 0).length} cities; all 18 cities are included in the table.`;
+
+          const chart = document.createElement("figure");
+          chart.className = "q7-chart";
+          const caption = document.createElement("figcaption");
+          caption.textContent =
+            `Median sale price by city for homes with exactly ${beds} ${beds === 1 ? "bedroom" : "bedrooms"}`;
+          chart.append(caption);
+
+          const description = document.createElement("p");
+          description.className = "q7-description";
+          description.textContent =
+            "Sorted from the lowest to the highest median. Hover over or focus a bar for the city, bedroom count, median price, and sales used.";
+          chart.append(description);
+
+          const legend = document.createElement("div");
+          legend.className = "q7-legend";
+          [
+            ["lowest", "Lowest median sale price"],
+            ["other", "Other cities"]
+          ].forEach(([kind, label]) => {
+            const item = document.createElement("span");
+            item.className = "legend-item";
+            const swatch = document.createElement("span");
+            swatch.className = `legend-dot ${kind}`;
+            swatch.setAttribute("aria-hidden", "true");
+            const text = document.createElement("span");
+            text.textContent = label;
+            item.append(swatch, text);
+            legend.append(item);
+          });
+          chart.append(legend);
+
+          const heading = document.createElement("div");
+          heading.className = "q7-heading";
+          ["City, state", "Relative bar length", "Median sale price"].forEach((label) => {
+            const cell = document.createElement("span");
+            cell.textContent = label;
+            heading.append(cell);
+          });
+          chart.append(heading);
+
+          const axisMax = Math.max(...summaries.map(({ median: value }) => value ?? 0));
+          const list = document.createElement("ol");
+          list.className = "q7-list";
+          byMedian.filter(({ median: value }) => value !== null).forEach((summary) => {
+            const row = document.createElement("li");
+            const isLowest = summary.median === lowestMedian;
+            row.className = `q7-row${isLowest ? " q7-lowest" : ""}`;
+
+            const cityLabel = document.createElement("span");
+            cityLabel.className = "q7-city";
+            cityLabel.textContent = `${summary.city}, ${summary.state}`;
+
+            const track = document.createElement("span");
+            track.className = "q7-track";
+            track.tabIndex = 0;
+            track.setAttribute("role", "img");
+            const tooltip =
+              `${summary.city}, ${summary.state}; exactly ${beds} ${beds === 1 ? "bedroom" : "bedrooms"}; ` +
+              `median sale price: ${formatQ7Currency(summary.median)}; ` +
+              `number of sales: ${summary.count.toLocaleString("en-US")}.`;
+            track.title = tooltip;
+            track.setAttribute("aria-label", tooltip);
+            const fill = document.createElement("span");
+            fill.className = "q7-fill";
+            fill.setAttribute("aria-hidden", "true");
+            fill.style.width = `${summary.median / axisMax * 100}%`;
+            track.append(fill);
+
+            const value = document.createElement("span");
+            value.className = "q7-value";
+            value.textContent = formatQ7Currency(summary.median);
+            row.append(cityLabel, track, value);
+            list.append(row);
+          });
+          chart.append(list);
+
+          const axisRow = document.createElement("div");
+          axisRow.className = "q7-axis-row";
+          axisRow.append(document.createElement("span"));
+          const axis = document.createElement("div");
+          axis.className = "q7-axis";
+          axis.setAttribute("aria-label", "Median sale price in US dollars");
+          for (let index = 0; index <= 4; index += 1) {
+            const tick = document.createElement("span");
+            tick.className = "q7-axis-tick";
+            tick.style.left = `${index * 25}%`;
+            tick.textContent = currency.format(axisMax * index / 4);
+            axis.append(tick);
+          }
+          axisRow.append(axis, document.createElement("span"));
+          chart.append(axisRow);
+          const axisLabel = document.createElement("p");
+          axisLabel.className = "q7-axis-label";
+          axisLabel.textContent = "Median sale price (US dollars)";
+          chart.append(axisLabel);
+          resultContent.push(chart);
+        }
+
+        const tableHeading = document.createElement("h3");
+        tableHeading.className = "table-heading";
+        tableHeading.textContent =
+          `Median sale price and sales by city for ${beds} ${beds === 1 ? "bedroom" : "bedrooms"}`;
+        const tableWrap = document.createElement("div");
+        tableWrap.className = "table-wrap";
+        const table = document.createElement("table");
+        table.className = "q7-table";
+        const tableCaption = document.createElement("caption");
+        tableCaption.textContent =
+          `Exactly ${beds} ${beds === 1 ? "bedroom" : "bedrooms"}; includes sale prices from $10,000 to $5,000,000, inclusive.`;
+        table.append(tableCaption);
+        const tableHead = document.createElement("thead");
+        const headerRow = document.createElement("tr");
+        ["City, state", "Median sale price", "Number of sales"].forEach((label) => {
+          const header = document.createElement("th");
+          header.scope = "col";
+          header.textContent = label;
+          headerRow.append(header);
+        });
+        tableHead.append(headerRow);
+        table.append(tableHead);
+
+        const tableBody = document.createElement("tbody");
+        byMedian.forEach((summary) => {
+          const row = document.createElement("tr");
+          [
+            [`${summary.city}, ${summary.state}`, "City, state"],
+            [summary.median === null ? "N/A" : formatQ7Currency(summary.median), "Median sale price"],
+            [summary.count.toLocaleString("en-US"), "Number of sales"]
+          ].forEach(([text, label]) => {
+            const cell = document.createElement("td");
+            cell.textContent = text;
+            cell.setAttribute("data-label", label);
+            row.append(cell);
+          });
+          tableBody.append(row);
+        });
+        table.append(tableBody);
+        tableWrap.append(table);
+        resultContent.push(tableHeading, tableWrap);
+        results.replaceChildren(...resultContent);
+      }
+
+      select.addEventListener("change", updateBedroomResults);
+      updateBedroomResults();
+    }
+
     async function loadSales() {
       const response = await fetch("data/college_town_home_sales.csv");
       if (!response.ok) throw new Error(`Could not load the CSV (${response.status}).`);
@@ -2903,12 +3452,22 @@
       renderQ4(q4ByCampus);
       renderQ5(q5ByCampus);
       renderQ6(q6ByCampus);
+      try {
+        renderQ7(sales);
+      } catch (error) {
+        const status = document.querySelector("#q7-status");
+        status.className = "status error";
+        status.textContent = `Q7 could not be calculated: ${error.message}`;
+      }
     }
 
     loadSales().catch((error) => {
       const status = document.querySelector("#status");
       status.className = "status error";
       status.textContent = `The sales data could not be loaded: ${error.message}`;
+      const q7Status = document.querySelector("#q7-status");
+      q7Status.className = "status error";
+      q7Status.textContent = `The sales data could not be loaded for Q7: ${error.message}`;
     });
   </script>
 </body>
