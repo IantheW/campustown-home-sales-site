@@ -355,3 +355,46 @@ Copy this outline for each entry:
 - **Asked:** "Read AGENTS.md and docs/data_description_sheet.md first. Check the latest version of the website on the main branch. Implement Q8 only. Keep Q1 to Q7 unchanged."
 - **Agent produced:** Added two inclusive sale-price controls (default $100,000–$500,000), independently filters Q8 to the original inclusive $10,000–$5,000,000 rule, and groups dated sales by city and state without deduplicating addresses. Q8 reports every city's median days on market and sale count, all shortest-median ties, a responsive ascending bar chart, and an 18-city table; invalid and empty ranges clear prior results, and no-match ranges show N/A and 0.
 - **Checked or changed:** Started from latest `origin/main` (`fa3c6a7`) on `copilot/q8-city-days-on-market`. Independent CSV/Python and SQLite/window-function calculations agreed on medians and counts for all 18 cities for the default and alternative ranges, the full-range clamp, the $5,000,000 endpoint, and the no-match range. Default: 17,724 dated sales; Champaign, IL and Madison, WI tie at 6 days. For $200,000–$300,000, 4,742 sales produce a 5-day tie among Champaign, Savoy, and West Lafayette. The $5,000,000 endpoint yields one Charlottesville sale at 268 days; a $0–$9,000,000 input clamps to the original price limits and yields 28,028 dated sales. A synthetic browser dataset verified exact inclusion at both $10,000 and $5,000,000; the actual dataset has no dated sales at exactly $10,000. Browser checks covered alternative/tie ranges, no matches, reversed/empty/fractional inputs, and confirmed Q1–Q7 answers remain unchanged. At 1920px, 390px, and 320px there was no horizontal overflow; all 18 table rows, chart ordering, tie highlights, axis labels, legend, and tooltips were checked. An initial one-sale status had plural wording; corrected it and rechecked the upper-endpoint result. Browser console had no errors or warnings; JavaScript syntax and `git diff --check` passed. No dataset files were changed.
+
+## 2026-12-05: Q9 monthly sales by city and year
+
+- **Asked:**
+  ```
+  Read AGENTS.md and docs/data_description_sheet.md first. Check the latest version of the website on the main branch.
+
+  Implement Q9 only. Keep Q1 to Q8 unchanged.
+
+  Q9: For a selected city and year, how many sales were recorded in each month, January to December? Use all rows with a sale date. Identify the month with the most sales.
+
+  Requirements:
+
+  - Use all rows with a valid sale_date. Do not apply the $10,000 to $5,000,000 price rule.
+  - Group cities by city and state.
+  - Keep repeated street addresses.
+  - Use sale_date to get the year and month.
+  - Add two dropdown menus for visitors to select a city and a year.
+  - Include all 18 cities and all years available in the dataset.
+  - Use Champaign, IL and 2025 as the default settings if available.
+  - Count the number of sales for each month from January to December.
+  - Show all 12 months in calendar order, including months with zero sales.
+  - Show a written answer with the month that has the most sales and its sales count. Report all ties if there are any.
+  - Use a vertical bar chart to show monthly sales.
+  - Highlight the month with the most sales in blue and use a muted color for the other months. Highlight all tied months if there are ties.
+  - Add a chart title, axis labels, sales count labels, and a legend.
+  - Add tooltips showing the selected city, year, month, and number of sales.
+  - Add a simple table showing all 12 months and their sales counts.
+  - Update the answer, chart, table, and total sales when the visitor changes the city or year.
+  - If there are no sales for the selected city and year, show a clear message and display zero sales for all 12 months. Do not report a winning month.
+  - Check the results independently using both CSV and SQLite for all available city and year combinations.
+  - Test different city and year selections, zero-sale months, ties, and no-sale cases.
+  - Make sure the Q9 filters do not affect Q1 to Q8.
+  - Keep the design consistent with the previous questions. Make sure it works on desktop and mobile without horizontal scrolling.
+  - Do not change the original dataset files.
+  - Update AGENT_LOG.md.
+  - Only use localhost (127.0.0.1) for browser testing.
+  - Do not commit directly to main or merge automatically.
+
+  Only work on Q9. Do not start Q10 yet.
+  ```
+- **Agent produced:** Added Q9 after Q8 with independent city/year dropdowns (18 cities and years 2023–2026), defaulting to Champaign, IL and 2025. It counts every row with a valid sale date without a price rule or address deduplication, and updates the total, tied-month answer, vertical chart with tooltips/labels/legend, and 12-month table. Zero-sales selections show an explicit no-winner message and twelve zero counts.
+- **Checked or changed:** Confirmed the latest `origin/main` was `a5ce285` and worked on `copilot/q9-monthly-sales`. Independent Python/CSV and SQLite monthly vectors matched for all 72 city/year combinations: 18 cities × 4 years. Both methods found 35,436 dated sales, including 71 dated rows outside the existing Q1 price range; default Champaign, IL 2025 has 717 sales, with June highest at 86. Carrboro, NC 2025 ties May, August, September, and October at 10 sales each; Champaign, IL 2023 has zero January and February sales. Browser checks verified the defaults, alternate city/year selections, tie highlighting, zero-month counts, and a synthetic no-sales selection; all twelve months and totals updated correctly. Q1–Q8 answers remained unchanged. At 1920px, 390px, and 320px there was no horizontal overflow. Browser console was clean; JavaScript syntax and `git diff --check` passed. Only `index.html` and this log were changed; dataset files were untouched, and no commit or merge was made.
