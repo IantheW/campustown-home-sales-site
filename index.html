@@ -71,10 +71,73 @@
     }
 
     main {
-      width: min(100% - 2rem, 58rem);
+      width: min(100% - 2rem, 80rem);
       margin: 0 auto;
       padding: 3rem 0 4rem;
     }
+
+    :root { --nav-height: 4rem; }
+    .topbar { position:sticky; z-index:30; top:0; border-bottom:1px solid var(--line); background:color-mix(in srgb,var(--surface) 94%,transparent); backdrop-filter:blur(12px); }
+    .topbar-inner { width:min(100% - 2rem,80rem); min-height:var(--nav-height); margin:0 auto; display:flex; align-items:center; justify-content:space-between; gap:1rem; }
+    .nav-links { display:flex; align-items:center; gap:0.15rem; }
+    .nav-links a, .mobile-menu summary { display:block; padding:0.55rem 0.65rem; border-radius:0.4rem; color:var(--ink); font-size:0.875rem; text-decoration:none; }
+    .nav-links a:hover, .mobile-menu summary:hover { background:var(--wash); }
+    .mobile-menu { display:none; position:relative; }
+    .mobile-menu summary { cursor:pointer; list-style:none; }
+    .mobile-menu summary::-webkit-details-marker { display:none; }
+    .mobile-menu[open] .nav-links { position:absolute; top:calc(100% + 0.4rem); right:0; display:grid; min-width:13rem; padding:0.4rem; border:1px solid var(--line); border-radius:0.65rem; background:var(--surface); box-shadow:var(--shadow); }
+    .topbar a:focus-visible, .topbar summary:focus-visible { outline:3px solid var(--accent); outline-offset:2px; }
+
+    .hero { margin:0 0 2rem; padding:clamp(1.25rem,4vw,3rem); border:1px solid var(--line); border-radius:1rem; background:var(--surface); }
+    .hero .eyebrow { margin:0 0 0.5rem; color:var(--accent); font-size:0.8rem; font-weight:700; letter-spacing:0.08em; text-transform:uppercase; }
+    .hero h1 { max-width:52rem; }
+    .hero-stats { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:0.75rem; margin-top:1.5rem; }
+    .hero-stat { padding:0.9rem 1rem; border:1px solid var(--line); border-radius:0.65rem; }
+    .hero-stat span { display:block; color:var(--muted); font-size:0.85rem; }
+    .hero-stat strong { display:block; margin-top:0.15rem; font-size:clamp(1.25rem,3vw,1.8rem); font-variant-numeric:tabular-nums; }
+    .hero-note { margin:0.75rem 0 0; color:var(--muted); font-size:0.85rem; }
+
+    .question-section, .question-details { scroll-margin-top:5.5rem; }
+    .question-section { margin:2.25rem 0; }
+    .question-details { margin:0; }
+    .question-details > summary { display:flex; align-items:center; gap:0.65rem; cursor:pointer; list-style:none; }
+    .question-details > summary::-webkit-details-marker { display:none; }
+    .question-details > summary::before { content:"+"; width:1.55rem; height:1.55rem; display:grid; place-items:center; border:1px solid var(--line); border-radius:50%; color:var(--accent); font-weight:700; }
+    .question-details[open] > summary::before { content:"−"; }
+    .question-title { font-size:1.5rem; font-weight:700; line-height:1.2; }
+    .section-content { padding-top:0.35rem; }
+    .question-details[open] > .section-content { animation:reveal 160ms ease-out; }
+    @keyframes reveal { from { opacity:0.6; } to { opacity:1; } }
+    @media (prefers-reduced-motion:reduce) { *,*::before,*::after { scroll-behavior:auto !important; animation-duration:0.01ms !important; transition-duration:0.01ms !important; } }
+
+    .explorer-controls { display:grid; grid-template-columns:minmax(0,1.05fr) minmax(0,0.95fr); gap:1rem; align-items:stretch; margin-top:1rem; }
+    .filter-panel, .map-panel { min-width:0; padding:1rem; border:1px solid var(--line); border-radius:0.75rem; background:var(--surface); }
+    .filter-panel > summary { display:none; cursor:pointer; list-style:none; font-weight:700; }
+    .filter-panel > summary::-webkit-details-marker { display:none; }
+    .filter-panel:not([open]) > summary { display:block; }
+    .filter-panel > summary::after { content:"＋"; float:right; color:var(--accent); }
+    .filter-panel[open] > summary::after { content:"−"; }
+    .filter-panel:not([open]) .collapsed-summary { display:block; }
+    .filter-panel .dashboard-filters { margin-top:0.75rem; }
+    .filter-panel .dashboard-comparison-controls { margin:0.75rem 0 0; }
+    .filter-panel .dashboard-comparison-controls .dashboard-field { min-width:0; }
+    .filter-panel .dashboard-comparison-controls label { display:block; margin-bottom:0.35rem; font-weight:650; }
+    .filter-panel .dashboard-comparison-controls select { width:100%; min-width:0; min-height:2.75rem; padding:0.5rem 0.65rem; border:1px solid var(--control-border); border-radius:0.4rem; }
+    .map-panel .dashboard-feature { margin-top:0; }
+    .explorer-controls > .map-panel { margin-top:0; }
+    .map-panel #dashboard-map { height:26rem; min-height:18rem; }
+    .explorer-actions { grid-column:1 / -1; margin-top:0; }
+    .dashboard-results-grid { display:grid; grid-template-columns:minmax(0,1.35fr) minmax(19rem,0.85fr); gap:1rem; align-items:start; margin-top:1rem; }
+    .dashboard-results-grid > #dashboard-chart { min-width:0; margin:0; }
+    .dashboard-results-grid > .dashboard-feature { min-width:0; margin:0; padding:1rem; border:1px solid var(--line); border-radius:0.75rem; background:var(--surface); box-shadow:var(--shadow); }
+    .dashboard-results-grid > .dashboard-feature h3 { margin-top:0; }
+    .results-heading { display:flex; align-items:baseline; justify-content:space-between; gap:1rem; margin-top:1.5rem; }
+    .results-heading h3 { margin:0; font-size:1.2rem; }
+    .fixed-vs-filtered { margin:0; color:var(--muted); font-size:0.875rem; }
+    .city-summary { margin-top:1rem; }
+    .back-to-top { position:fixed; right:1rem; bottom:1rem; z-index:25; padding:0.65rem 0.9rem; border:1px solid var(--line); border-radius:999px; color:var(--ink); background:var(--surface); box-shadow:var(--shadow); text-decoration:none; opacity:0; pointer-events:none; transition:opacity 140ms ease; }
+    .back-to-top.visible { opacity:1; pointer-events:auto; }
+    .collapsed-summary { display:none; margin:0.35rem 0 0; color:var(--muted); font-size:0.82rem; font-weight:400; line-height:1.35; }
 
     header {
       margin-bottom: 2rem;
@@ -2415,6 +2478,24 @@
         padding: 0.8rem;
       }
 
+      .explorer-controls, .dashboard-results-grid { grid-template-columns:minmax(0,1fr); }
+      .filter-panel { padding:0.8rem; }
+      .filter-panel > summary { display:block; }
+      .filter-panel:not([open]) .dashboard-filters,
+      .filter-panel:not([open]) #dashboard-price-help,
+      .filter-panel:not([open]) .dashboard-comparison-controls { display:none; }
+      .filter-panel:not([open]) .collapsed-summary { display:block; }
+      .map-panel { padding:0.8rem; }
+      .results-heading { display:block; }
+      .fixed-vs-filtered { margin-top:0.25rem; }
+      .topbar-inner { width:min(100% - 1rem,80rem); }
+      .nav-links.desktop { display:none; }
+      .mobile-menu { display:block; }
+      .hero { padding:1.1rem; }
+      .hero-stats { grid-template-columns:repeat(2,minmax(0,1fr)); }
+      .hero-stat:last-child { grid-column:1 / -1; }
+      .topbar-inner { gap:0.25rem; }
+
       #dashboard-map {
         height: 48vh;
         min-height: 18rem;
@@ -3295,6 +3376,19 @@
       }
     }
 
+    @media (min-width:40.01rem) and (max-width:64rem) {
+      .topbar .nav-links.desktop a { padding-inline:0.45rem; font-size:0.8rem; }
+      .explorer-controls, .dashboard-results-grid { grid-template-columns:minmax(0,1fr); }
+      .filter-panel .dashboard-filters { grid-template-columns:repeat(3,minmax(0,1fr)); }
+    }
+
+    @media (max-width:22rem) {
+      main { width:calc(100% - 1rem); }
+      .hero-stat { padding:0.7rem; }
+      .dashboard-kpi { padding:0.65rem; }
+      .dashboard-kpi span { font-size:0.75rem; }
+    }
+
     :root[data-theme="dark"] .leaflet-container {
       background: var(--track);
       color: var(--ink);
@@ -3320,20 +3414,28 @@
   </style>
 </head>
 <body>
-  <main>
-    <div class="theme-control">
-      <button id="theme-toggle" class="theme-toggle" type="button" aria-pressed="false"
+  <div id="top"></div>
+  <nav class="topbar" aria-label="Primary navigation"><div class="topbar-inner">
+    <a href="#top" class="brand-link" aria-label="College-town home sales, top">Market brief</a>
+    <div class="nav-links desktop"><a href="#market-explorer">Market Explorer</a><a href="#q1">Q1–Q10</a><a href="#insights">Insights</a><a href="#data-methods">Data and Methods</a></div>
+    <details class="mobile-menu"><summary aria-label="Open navigation menu">Menu</summary><div class="nav-links"><a href="#market-explorer">Market Explorer</a><a href="#q1">Q1–Q10</a><a href="#insights">Insights</a><a href="#data-methods">Data and Methods</a></div></details>
+<button id="theme-toggle" class="theme-toggle" type="button" aria-pressed="false"
         aria-label="Switch to dark mode">Dark mode</button>
-    </div>
-    <header>
+  </div></nav>
+  <main>
+
+    <header class="hero">
+      <p class="eyebrow">College-town housing market · 2023–2026</p>
       <h1>What does a typical home cost in each college town?</h1>
       <p class="intro">
         Median sale prices for completed home sales in the College-town home sales dataset,
         grouped by city and state.
       </p>
+      <div class="hero-stats" aria-label="Fixed dataset statistics"><div class="hero-stat"><span>Cities</span><strong>18</strong></div><div class="hero-stat"><span>Valid sales</span><strong>35,371</strong></div><div class="hero-stat"><span>Overall median sale price</span><strong>$410,000</strong></div></div>
+      <p class="hero-note">Fixed dataset figures use sales priced $10,000–$5,000,000 inclusive. Dashboard KPIs below update with your filters.</p>
     </header>
 
-    <section aria-labelledby="dashboard-heading">
+    <section id="market-explorer" class="question-section" aria-labelledby="dashboard-heading">
       <h2 id="dashboard-heading">Interactive Market Explorer</h2>
       <p class="intro">
         Explore completed sales with a shared set of filters. The dashboard uses sale prices from
@@ -3346,6 +3448,9 @@
         is narrowed below the dataset's full observed range, only sales with known distances in
         the inclusive range qualify.
       </p>
+      <div class="explorer-controls">
+        <details class="filter-panel" id="dashboard-filter-panel" open>
+          <summary><span>Controls</span><span class="collapsed-summary" id="dashboard-filter-summary"></span></summary>
       <div class="dashboard-filters" aria-label="Market filters">
         <div class="dashboard-field">
           <label for="dashboard-city">City and state</label>
@@ -3426,12 +3531,22 @@
       <p id="dashboard-price-help" class="dashboard-distance-help">
         Enter whole-dollar limits within $10,000–$5,000,000; both limits are inclusive.
       </p>
-      <div class="dashboard-actions">
-        <button id="dashboard-reset" type="button">Reset Filters</button>
-        <button id="dashboard-copy-link" type="button">Copy Link</button>
-      </div>
-      <p id="dashboard-status" class="dashboard-status" role="status" aria-live="polite"></p>
-      <section class="dashboard-feature" aria-labelledby="dashboard-map-heading">
+        <div class="dashboard-comparison-controls">
+          <div class="dashboard-field">
+            <label for="dashboard-compare-a">City A</label>
+            <select id="dashboard-compare-a" disabled>
+              <option value="">Loading cities…</option>
+            </select>
+          </div>
+          <div class="dashboard-field">
+            <label for="dashboard-compare-b">City B</label>
+            <select id="dashboard-compare-b" disabled>
+              <option value="">Loading cities…</option>
+            </select>
+          </div>
+        </div>
+        </details>
+      <section class="dashboard-feature map-panel" aria-labelledby="dashboard-map-heading">
         <h3 id="dashboard-map-heading">Explore sales by city</h3>
         <p class="dashboard-method">
           Each marker is positioned at the median latitude and longitude of that city's recorded sales.
@@ -3446,6 +3561,13 @@
         </div>
         <p id="dashboard-map-status" class="dashboard-map-status" role="status" aria-live="polite"></p>
       </section>
+      </div>
+      <div class="dashboard-actions explorer-actions">
+        <button id="dashboard-reset" type="button">Reset Filters</button>
+        <button id="dashboard-copy-link" type="button">Copy Link</button>
+      </div>
+      <p id="dashboard-status" class="dashboard-status" role="status" aria-live="polite"></p>
+      <div class="results-heading"><h3>Results</h3><p class="fixed-vs-filtered">Filtered dashboard statistics · update automatically</p></div>
       <div class="dashboard-kpis" aria-label="Filtered market statistics">
         <div class="dashboard-kpi">
           <span>Median sale price</span>
@@ -3464,6 +3586,7 @@
           <output id="dashboard-median-distance">—</output>
         </div>
       </div>
+      <div class="dashboard-results-grid">
       <div id="dashboard-chart"></div>
       <section class="dashboard-feature" aria-labelledby="dashboard-comparison-heading">
         <h3 id="dashboard-comparison-heading">Compare two cities</h3>
@@ -3471,25 +3594,13 @@
           This comparison applies the shared year, bedroom, price, distance, garage, basement, and
           fireplace filters to both cities. It ignores the single-city filter above.
         </p>
-        <div class="dashboard-comparison-controls">
-          <div class="dashboard-field">
-            <label for="dashboard-compare-a">City A</label>
-            <select id="dashboard-compare-a" disabled>
-              <option value="">Loading cities…</option>
-            </select>
-          </div>
-          <div class="dashboard-field">
-            <label for="dashboard-compare-b">City B</label>
-            <select id="dashboard-compare-b" disabled>
-              <option value="">Loading cities…</option>
-            </select>
-          </div>
-        </div>
+
         <div id="dashboard-comparison" class="dashboard-comparison-grid"></div>
         <p id="dashboard-comparison-status" class="dashboard-comparison-status"
           role="status" aria-live="polite"></p>
       </section>
-      <section class="dashboard-feature" aria-labelledby="dashboard-summary-heading">
+      </div>
+      <section class="dashboard-feature city-summary" aria-labelledby="dashboard-summary-heading">
         <h3 id="dashboard-summary-heading">City summary</h3>
         <p class="dashboard-method">
           City summaries use the current dashboard filters, including the selected city when one is set.
@@ -3499,8 +3610,7 @@
       </section>
     </section>
 
-    <section aria-labelledby="q1-heading">
-      <h2 id="q1-heading">Q1</h2>
+    <section class="question-section" aria-labelledby="q1-heading"><details class="question-details" id="q1" open><summary><span class="question-title" id="q1-heading" role="heading" aria-level="2">Q1</span></summary><div class="section-content">
       <p id="q1-answer" class="answer" aria-live="polite"></p>
       <p class="method">
         <strong>Price rule:</strong> Only sales with prices from $10,000 to $5,000,000,
@@ -3509,10 +3619,9 @@
       </p>
       <p id="status" class="status">Loading the sales data…</p>
       <div id="results"></div>
-    </section>
+    </div></details></section>
 
-    <section aria-labelledby="q2-heading">
-      <h2 id="q2-heading">Q2</h2>
+    <section class="question-section" aria-labelledby="q2-heading"><details class="question-details" id="q2" open><summary><span class="question-title" id="q2-heading" role="heading" aria-level="2">Q2</span></summary><div class="section-content">
       <p class="intro">
         Which city’s mean sale price is furthest above its median, as a percent of the median?
       </p>
@@ -3524,10 +3633,9 @@
       </p>
       <p id="q2-status" class="status">Loading the full dataset for Q2…</p>
       <div id="q2-results"></div>
-    </section>
+    </div></details></section>
 
-    <section aria-labelledby="q3-heading">
-      <h2 id="q3-heading">Q3</h2>
+    <section class="question-section" aria-labelledby="q3-heading"><details class="question-details" id="q3" open><summary><span class="question-title" id="q3-heading" role="heading" aria-level="2">Q3</span></summary><div class="section-content">
       <p class="intro">
         Which cities change rank when the mean sale price is ranked with all rows and with valid prices?
       </p>
@@ -3543,10 +3651,9 @@
       </p>
       <p id="q3-status" class="status">Loading the full dataset for Q3…</p>
       <div id="q3-results"></div>
-    </section>
+    </div></details></section>
 
-    <section aria-labelledby="q4-heading">
-      <h2 id="q4-heading">Q4</h2>
+    <section class="question-section" aria-labelledby="q4-heading"><details class="question-details" id="q4" open><summary><span class="question-title" id="q4-heading" role="heading" aria-level="2">Q4</span></summary><div class="section-content">
       <p class="intro">
         For each campus area, what was the percent change in median sale price from 2024 to 2025?
       </p>
@@ -3558,10 +3665,9 @@
       </p>
       <p id="q4-status" class="status">Loading the full dataset for Q4…</p>
       <div id="q4-results"></div>
-    </section>
+    </div></details></section>
 
-    <section aria-labelledby="q5-heading">
-      <h2 id="q5-heading">Q5</h2>
+    <section class="question-section" aria-labelledby="q5-heading"><details class="question-details" id="q5" open><summary><span class="question-title" id="q5-heading" role="heading" aria-level="2">Q5</span></summary><div class="section-content">
       <p class="intro">
         For each campus area, what is the median days on market? Which campus area is the slowest
         (highest median), and which is the fastest (lowest median)?
@@ -3574,10 +3680,9 @@
       </p>
       <p id="q5-status" class="status">Loading the full dataset for Q5…</p>
       <div id="q5-results"></div>
-    </section>
+    </div></details></section>
 
-    <section aria-labelledby="q6-heading">
-      <h2 id="q6-heading">Q6</h2>
+    <section class="question-section" aria-labelledby="q6-heading"><details class="question-details" id="q6" open><summary><span class="question-title" id="q6-heading" role="heading" aria-level="2">Q6</span></summary><div class="section-content">
       <p class="intro">
         For each campus area, what is the total annual property tax as a percent of the total sale price?
         Which campus area has the highest tax burden, and which has the lowest?
@@ -3592,10 +3697,9 @@
       </p>
       <p id="q6-status" class="status">Loading the full dataset for Q6…</p>
       <div id="q6-results"></div>
-    </section>
+    </div></details></section>
 
-    <section aria-labelledby="q7-heading">
-      <h2 id="q7-heading">Q7</h2>
+    <section class="question-section" aria-labelledby="q7-heading"><details class="question-details" id="q7" open><summary><span class="question-title" id="q7-heading" role="heading" aria-level="2">Q7</span></summary><div class="section-content">
       <p class="intro">
         For a selected number of bedrooms, which city has the lowest median sale price?
       </p>
@@ -3613,10 +3717,9 @@
       </div>
       <p id="q7-status" class="status" aria-live="polite">Loading the full dataset for Q7…</p>
       <div id="q7-results"></div>
-    </section>
+    </div></details></section>
 
-    <section aria-labelledby="q8-heading">
-      <h2 id="q8-heading">Q8</h2>
+    <section class="question-section" aria-labelledby="q8-heading"><details class="question-details" id="q8" open><summary><span class="question-title" id="q8-heading" role="heading" aria-level="2">Q8</span></summary><div class="section-content">
       <p class="intro">
         For a selected sale-price range, which city has the shortest median days on market?
       </p>
@@ -3641,10 +3744,9 @@
       <p id="q8-price-help" class="q8-method">Enter whole-dollar amounts. Both price limits are included.</p>
       <p id="q8-status" class="status" aria-live="polite">Loading the full dataset for Q8…</p>
       <div id="q8-results"></div>
-    </section>
+    </div></details></section>
 
-    <section aria-labelledby="q9-heading">
-      <h2 id="q9-heading">Q9</h2>
+    <section class="question-section" aria-labelledby="q9-heading"><details class="question-details" id="q9" open><summary><span class="question-title" id="q9-heading" role="heading" aria-level="2">Q9</span></summary><div class="section-content">
       <p class="intro">
         For a selected city and year, how many sales were recorded in each month?
       </p>
@@ -3670,10 +3772,9 @@
       </div>
       <p id="q9-status" class="status" aria-live="polite">Loading the full dataset for Q9…</p>
       <div id="q9-results"></div>
-    </section>
+    </div></details></section>
 
-    <section aria-labelledby="q10-heading">
-      <h2 id="q10-heading">Q10</h2>
+    <section class="question-section" aria-labelledby="q10-heading"><details class="question-details" id="q10" open><summary><span class="question-title" id="q10-heading" role="heading" aria-level="2">Q10</span></summary><div class="section-content">
       <p class="intro">
         For a selected campus area, maximum budget, and minimum number of bedrooms, what is the
         median distance to campus?
@@ -3706,9 +3807,9 @@
       </div>
       <p id="q10-status" class="status" aria-live="polite">Loading the full dataset for Q10…</p>
       <div id="q10-results"></div>
-    </section>
+    </div></details></section>
 
-    <section aria-labelledby="insights-heading">
+    <section id="insights" class="question-section" aria-labelledby="insights-heading">
       <h2 id="insights-heading">Insights</h2>
       <h3 class="insights-subheading">P1. Data Quality</h3>
       <p>
@@ -3771,7 +3872,7 @@
       </p>
     </section>
 
-    <section aria-labelledby="data-methods-heading">
+    <section id="data-methods" class="question-section" aria-labelledby="data-methods-heading">
       <h2 id="data-methods-heading">Data and Methods</h2>
       <p>
         This site uses the <a href="docs/data_description_sheet.md">College-town home sales dataset,
@@ -3849,6 +3950,27 @@
       setTheme(document.documentElement.dataset.theme === "dark" ? "light" : "dark", true);
       if (typeof window.updateMapTheme === "function") window.updateMapTheme();
     });
+
+    const filterPanel = document.querySelector("#dashboard-filter-panel");
+    filterPanel.open = window.matchMedia("(min-width: 40.01rem)").matches;
+    document.querySelectorAll('.topbar a[href^="#"]').forEach((link) => {
+      link.addEventListener("click", () => {
+        const target = document.querySelector(link.getAttribute("href"));
+        const disclosure = target?.matches("details") ? target : target?.querySelector("details");
+        if (disclosure) disclosure.open = true;
+        const menu = document.querySelector(".mobile-menu");
+        if (menu) menu.open = false;
+      });
+    });
+    const backToTop = document.createElement("a");
+    backToTop.className = "back-to-top";
+    backToTop.href = "#top";
+    backToTop.textContent = "Back to Top ↑";
+    backToTop.setAttribute("aria-label", "Back to top");
+    document.body.append(backToTop);
+    const updateBackToTop = () => backToTop.classList.toggle("visible", window.scrollY > 700);
+    window.addEventListener("scroll", updateBackToTop, { passive: true });
+    updateBackToTop();
 
     const PRICE_FLOOR = 10000;
     const PRICE_CEILING = 5000000;
@@ -6789,6 +6911,20 @@
 
       const render = () => {
         const matches = filterDashboardSales(sales, state, distanceDomain);
+        const cityLabel = state.city === "all" ? "All cities" : `${cities.get(state.city).city}, ${cities.get(state.city).state}`;
+        const yearLabel = state.year === "all" ? "All years" : state.year;
+        const activeFeatures = ["garage", "basement", "fireplace"]
+          .filter((feature) => state[feature] !== "any")
+          .map((feature) => `${feature}: ${state[feature]}`);
+        const featureLabel = activeFeatures.length ? activeFeatures.join(", ") : "features any";
+        const distanceLabel = state.minDistance === distanceDomain.minimum && state.maxDistance === distanceDomain.maximum
+          ? "all distances"
+          : `${state.minDistance.toFixed(1)}–${state.maxDistance.toFixed(1)} mi`;
+        const cityA = cities.get(state.compareA).city;
+        const cityB = cities.get(state.compareB).city;
+        document.querySelector("#dashboard-filter-summary").textContent =
+          `${cityLabel} · ${yearLabel} · ${state.beds === "any" ? "Any bedrooms" : `${state.beds} bedrooms`} · ` +
+          `${currency.format(state.minPrice)}–${currency.format(state.maxPrice)} · ${featureLabel} · ${distanceLabel} · Compare ${cityA}/${cityB}`;
         const prices = matches.map((sale) => Number(sale.sale_price)).filter(Number.isFinite);
         const daysOnMarket = matches
           .filter((sale) => isDashboardDate(sale.list_date) && isDashboardDate(sale.contract_date))
