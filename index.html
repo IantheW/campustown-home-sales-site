@@ -17,6 +17,47 @@
       --background: #f4f7fb;
       --accent: #2457a6;
       --bar: #91a0b6;
+      --wash: #eaf1fc;
+      --track: #e7ebf1;
+      --control-border: #aeb9c9;
+      --shadow: 0 0.5rem 1.5rem rgb(23 32 51 / 6%);
+      --good: #17684f;
+      --bad: #9c2c2c;
+      --good-fill: #238363;
+      --bad-fill: #bd4b3b;
+      --neutral-fill: #76869d;
+      --map-boundary: #8797ad;
+      --map-fill: #f8fafc;
+      --map-marker: #8b9bb1;
+      --map-marker-line: #607089;
+      --map-selected: #c64040;
+      --map-selected-line: #8e2626;
+    }
+
+    :root[data-theme="dark"] {
+      color-scheme: dark;
+      --ink: #e8edf5;
+      --muted: #b2bfd1;
+      --line: #3b485b;
+      --surface: #1c2635;
+      --background: #111824;
+      --accent: #8db7ff;
+      --bar: #7388a5;
+      --wash: #202f45;
+      --track: #303d50;
+      --control-border: #65748a;
+      --shadow: 0 0.5rem 1.5rem rgb(0 0 0 / 24%);
+      --good: #7bd5b1;
+      --bad: #ff9e91;
+      --good-fill: #398b70;
+      --bad-fill: #a9574a;
+      --neutral-fill: #8799b2;
+      --map-boundary: #72829a;
+      --map-fill: #1c2635;
+      --map-marker: #9aabc2;
+      --map-marker-line: #d4deeb;
+      --map-selected: #ff8276;
+      --map-selected-line: #ffd0ca;
     }
 
     * { box-sizing: border-box; }
@@ -37,6 +78,38 @@
 
     header {
       margin-bottom: 2rem;
+    }
+
+    .theme-control {
+      display: flex;
+      justify-content: flex-end;
+      margin: 0 0 1rem;
+    }
+
+    .theme-toggle {
+      min-height: 2.75rem;
+      padding: 0.5rem 0.9rem;
+      border: 1px solid var(--control-border);
+      border-radius: 0.45rem;
+      color: var(--ink);
+      background: var(--surface);
+      font: inherit;
+      font-weight: 650;
+      cursor: pointer;
+    }
+
+    .theme-toggle:focus-visible {
+      outline: 3px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    .theme-toggle:hover { border-color: var(--accent); }
+
+    input, select, button { font: inherit; }
+    input[type="number"], select {
+      color: var(--ink);
+      background-color: var(--surface);
+      border-color: var(--control-border);
     }
 
     h1 {
@@ -61,7 +134,7 @@
       margin: 1.5rem 0 0;
       padding: 1rem 1.25rem;
       border-left: 4px solid var(--accent);
-      background: #eaf1fc;
+      background: var(--wash);
     }
 
     .method strong {
@@ -90,7 +163,7 @@
       border: 1px solid var(--line);
       border-radius: 0.75rem;
       background: var(--surface);
-      box-shadow: 0 0.5rem 1.5rem rgb(23 32 51 / 6%);
+      box-shadow: var(--shadow);
     }
 
     .chart figcaption {
@@ -134,7 +207,7 @@
       height: 1rem;
       overflow: hidden;
       border-radius: 999px;
-      background: #e7ebf1;
+      background: var(--track);
     }
 
     .bar-fill {
@@ -181,7 +254,7 @@
       border: 1px solid var(--line);
       border-radius: 0.75rem;
       background: var(--surface);
-      box-shadow: 0 0.5rem 1.5rem rgb(23 32 51 / 6%);
+      box-shadow: var(--shadow);
     }
 
     table {
@@ -225,7 +298,7 @@
     a { color: var(--accent); }
 
     .error {
-      color: #9c2c2c;
+      color: var(--bad);
     }
 
     .q2-method {
@@ -244,7 +317,7 @@
       border: 1px solid var(--line);
       border-radius: 0.75rem;
       background: var(--surface);
-      box-shadow: 0 0.5rem 1.5rem rgb(23 32 51 / 6%);
+      box-shadow: var(--shadow);
     }
 
     .dumbbell-chart figcaption {
@@ -284,7 +357,7 @@
     }
 
     .legend-dot.median {
-      background: #536780;
+      background: var(--neutral-fill);
     }
 
     .legend-dot.winner {
@@ -357,7 +430,7 @@
       top: 50%;
       height: 3px;
       transform: translateY(-50%);
-      background: #a7b2c2;
+      background: var(--bar);
     }
 
     .dumbbell-point {
@@ -369,7 +442,7 @@
       border: 2px solid var(--surface);
       background: var(--bar);
       transform: translate(-50%, -50%);
-      box-shadow: 0 0 0 1px #76869d;
+      box-shadow: 0 0 0 1px var(--neutral-fill);
     }
 
     .dumbbell-point.mean {
@@ -377,9 +450,9 @@
     }
 
     .dumbbell-point.median {
-      background: #536780;
+      background: var(--neutral-fill);
       border-radius: 0.1rem;
-      box-shadow: 0 0 0 1px #536780;
+      box-shadow: 0 0 0 1px var(--neutral-fill);
     }
 
     .dumbbell-row.is-highest .dumbbell-connector {
@@ -433,7 +506,7 @@
       border: 1px solid var(--line);
       border-radius: 0.75rem;
       background: var(--surface);
-      box-shadow: 0 0.5rem 1.5rem rgb(23 32 51 / 6%);
+      box-shadow: var(--shadow);
     }
 
     .slope-chart figcaption {
@@ -498,24 +571,24 @@
     }
 
     .q3-legend .move-up {
-      border-color: #238363;
+      border-color: var(--good-fill);
     }
 
     .q3-legend .move-down {
-      border-color: #bd4b3b;
+      border-color: var(--bad-fill);
     }
 
     .q3-legend .no-change {
-      border-color: #76869d;
+      border-color: var(--neutral-fill);
     }
 
     .q3-table .move-up {
-      color: #17684f;
+      color: var(--good);
       font-weight: 650;
     }
 
     .q3-table .move-down {
-      color: #9c2c2c;
+      color: var(--bad);
       font-weight: 650;
     }
 
@@ -534,7 +607,7 @@
       border: 1px solid var(--line);
       border-radius: 0.75rem;
       background: var(--surface);
-      box-shadow: 0 0.5rem 1.5rem rgb(23 32 51 / 6%);
+      box-shadow: var(--shadow);
     }
 
     .q4-chart figcaption {
@@ -558,7 +631,7 @@
     }
 
     .q4-legend .largest { background: var(--accent); }
-    .q4-legend .decrease { background: #bd4b3b; }
+    .q4-legend .decrease { background: var(--bad-fill); }
     .q4-legend .other { background: var(--bar); }
 
     .q4-heading, .q4-row, .q4-axis-row {
@@ -619,7 +692,7 @@
       bottom: 0;
       left: 50%;
       width: 1px;
-      background: #76869d;
+      background: var(--neutral-fill);
     }
 
     .q4-bar {
@@ -630,7 +703,7 @@
     }
 
     .q4-row.q4-largest .q4-bar { background: var(--accent); }
-    .q4-row.q4-decrease .q4-bar { background: #bd4b3b; }
+    .q4-row.q4-decrease .q4-bar { background: var(--bad-fill); }
     .q4-row.q4-other .q4-bar { background: var(--bar); }
 
     .q4-value {
@@ -644,7 +717,7 @@
     }
 
     .q4-row.q4-decrease .q4-value {
-      color: #9c2c2c;
+      color: var(--bad);
       font-weight: 650;
     }
 
@@ -689,7 +762,7 @@
     }
 
     .q4-table .q4-decrease {
-      color: #9c2c2c;
+      color: var(--bad);
       font-weight: 650;
     }
 
@@ -704,7 +777,7 @@
       border: 1px solid var(--line);
       border-radius: 0.75rem;
       background: var(--surface);
-      box-shadow: 0 0.5rem 1.5rem rgb(23 32 51 / 6%);
+      box-shadow: var(--shadow);
     }
 
     .q5-chart figcaption {
@@ -733,8 +806,8 @@
       border-radius: 0.15rem;
     }
 
-    .q5-legend .fastest { background: #238363; }
-    .q5-legend .slowest { background: #bd4b3b; }
+    .q5-legend .fastest { background: var(--good-fill); }
+    .q5-legend .slowest { background: var(--bad-fill); }
     .q5-legend .other { background: var(--bar); }
 
     .q5-heading, .q5-row, .q5-axis-row {
@@ -814,20 +887,20 @@
 
     .q5-row.q5-fastest .q5-mark,
     .q5-row.q5-fastest .q5-mark::after {
-      background: #238363;
+      background: var(--good-fill);
     }
 
     .q5-row.q5-fastest .q5-mark::after {
-      box-shadow: 0 0 0 1px #238363;
+      box-shadow: 0 0 0 1px var(--good-fill);
     }
 
     .q5-row.q5-slowest .q5-mark,
     .q5-row.q5-slowest .q5-mark::after {
-      background: #bd4b3b;
+      background: var(--bad-fill);
     }
 
     .q5-row.q5-slowest .q5-mark::after {
-      box-shadow: 0 0 0 1px #bd4b3b;
+      box-shadow: 0 0 0 1px var(--bad-fill);
     }
 
     .q5-value {
@@ -842,8 +915,8 @@
       transform: translateY(-50%);
     }
 
-    .q5-row.q5-fastest .q5-value { color: #17684f; }
-    .q5-row.q5-slowest .q5-value { color: #9c2c2c; }
+    .q5-row.q5-fastest .q5-value { color: var(--good); }
+    .q5-row.q5-slowest .q5-value { color: var(--bad); }
 
     .q5-axis-row {
       margin-top: 0.55rem;
@@ -900,7 +973,7 @@
       border: 1px solid var(--line);
       border-radius: 0.75rem;
       background: var(--surface);
-      box-shadow: 0 0.5rem 1.5rem rgb(23 32 51 / 6%);
+      box-shadow: var(--shadow);
     }
 
     .q6-chart figcaption {
@@ -928,7 +1001,7 @@
     }
 
     .q6-legend .highest { background: var(--accent); }
-    .q6-legend .lowest { background: #238363; }
+    .q6-legend .lowest { background: var(--good-fill); }
     .q6-legend .other { background: var(--bar); }
 
     .q6-heading, .q6-row, .q6-axis-row {
@@ -1001,8 +1074,8 @@
     }
 
     .q6-row.q6-lowest .q6-dot {
-      background: #238363;
-      box-shadow: 0 0 0 1px #238363;
+      background: var(--good-fill);
+      box-shadow: 0 0 0 1px var(--good-fill);
     }
 
     .q6-value {
@@ -1013,7 +1086,7 @@
     }
 
     .q6-row.q6-highest .q6-value { color: var(--accent); }
-    .q6-row.q6-lowest .q6-value { color: #17684f; }
+    .q6-row.q6-lowest .q6-value { color: var(--good); }
 
     .q6-axis-row {
       margin-top: 0.55rem;
@@ -1078,7 +1151,7 @@
     .q7-controls select {
       min-width: 9rem;
       padding: 0.55rem 2rem 0.55rem 0.7rem;
-      border: 1px solid #aeb9c9;
+      border: 1px solid var(--control-border);
       border-radius: 0.4rem;
       color: var(--ink);
       background: var(--surface);
@@ -1091,7 +1164,7 @@
       border: 1px solid var(--line);
       border-radius: 0.75rem;
       background: var(--surface);
-      box-shadow: 0 0.5rem 1.5rem rgb(23 32 51 / 6%);
+      box-shadow: var(--shadow);
     }
 
     .q7-chart figcaption {
@@ -1118,7 +1191,7 @@
       border-radius: 0.15rem;
     }
 
-    .q7-legend .lowest { background: #238363; }
+    .q7-legend .lowest { background: var(--good-fill); }
     .q7-legend .other { background: var(--bar); }
 
     .q7-heading, .q7-row, .q7-axis-row {
@@ -1165,7 +1238,7 @@
       height: 1rem;
       overflow: hidden;
       border-radius: 999px;
-      background: #e7ebf1;
+      background: var(--track);
     }
 
     .q7-track:focus-visible {
@@ -1181,7 +1254,7 @@
     }
 
     .q7-row.q7-lowest .q7-fill {
-      background: #238363;
+      background: var(--good-fill);
     }
 
     .q7-value {
@@ -1192,7 +1265,7 @@
     }
 
     .q7-row.q7-lowest .q7-value {
-      color: #17684f;
+      color: var(--good);
     }
 
     .q7-axis-row {
@@ -1232,7 +1305,7 @@
       margin: 1rem 0 0;
       padding: 1rem 1.25rem;
       border-left: 4px solid var(--accent);
-      background: #eaf1fc;
+      background: var(--wash);
     }
 
     .q7-table th,
@@ -1268,7 +1341,7 @@
       width: 100%;
       min-width: 0;
       padding: 0.55rem 0.65rem;
-      border: 1px solid #aeb9c9;
+      border: 1px solid var(--control-border);
       border-radius: 0.4rem;
       color: var(--ink);
       background: var(--surface);
@@ -1282,7 +1355,7 @@
       border: 1px solid var(--line);
       border-radius: 0.75rem;
       background: var(--surface);
-      box-shadow: 0 0.5rem 1.5rem rgb(23 32 51 / 6%);
+      box-shadow: var(--shadow);
     }
 
     .q8-chart figcaption {
@@ -1309,7 +1382,7 @@
       border-radius: 0.15rem;
     }
 
-    .q8-legend .shortest { background: #238363; }
+    .q8-legend .shortest { background: var(--good-fill); }
     .q8-legend .other { background: var(--bar); }
 
     .q8-heading, .q8-row, .q8-axis-row {
@@ -1356,7 +1429,7 @@
       height: 1rem;
       overflow: hidden;
       border-radius: 999px;
-      background: #e7ebf1;
+      background: var(--track);
       cursor: help;
     }
 
@@ -1373,7 +1446,7 @@
     }
 
     .q8-row.q8-shortest .q8-fill {
-      background: #238363;
+      background: var(--good-fill);
     }
 
     .q8-value {
@@ -1384,7 +1457,7 @@
     }
 
     .q8-row.q8-shortest .q8-value {
-      color: #17684f;
+      color: var(--good);
     }
 
     .q8-axis-row {
@@ -1424,7 +1497,7 @@
       margin: 1rem 0 0;
       padding: 1rem 1.25rem;
       border-left: 4px solid var(--accent);
-      background: #eaf1fc;
+      background: var(--wash);
     }
 
     .q8-table th,
@@ -1455,7 +1528,7 @@
       width: 100%;
       min-width: 0;
       padding: 0.55rem 0.65rem;
-      border: 1px solid #aeb9c9;
+      border: 1px solid var(--control-border);
       border-radius: 0.4rem;
       color: var(--ink);
       background: var(--surface);
@@ -1468,7 +1541,7 @@
       border: 1px solid var(--line);
       border-radius: 0.75rem;
       background: var(--surface);
-      box-shadow: 0 0.5rem 1.5rem rgb(23 32 51 / 6%);
+      box-shadow: var(--shadow);
     }
 
     .q9-chart figcaption {
@@ -1609,7 +1682,7 @@
       margin: 1rem 0 0;
       padding: 1rem 1.25rem;
       border-left: 4px solid var(--accent);
-      background: #eaf1fc;
+      background: var(--wash);
     }
 
     .q9-table th:last-child,
@@ -1649,7 +1722,7 @@
       width: 100%;
       min-width: 0;
       padding: 0.55rem 0.65rem;
-      border: 1px solid #aeb9c9;
+      border: 1px solid var(--control-border);
       border-radius: 0.4rem;
       color: var(--ink);
       background: var(--surface);
@@ -1662,7 +1735,7 @@
       border: 1px solid var(--line);
       border-radius: 0.75rem;
       background: var(--surface);
-      box-shadow: 0 0.5rem 1.5rem rgb(23 32 51 / 6%);
+      box-shadow: 0 0.5rem 1.5rem var(--shadow);
     }
 
     .q10-chart figcaption {
@@ -1688,7 +1761,7 @@
       padding: 0.75rem 0.9rem;
       border: 1px solid var(--line);
       border-radius: 0.5rem;
-      background: #f8fafd;
+      background: var(--map-fill);
     }
 
     .q10-summary-item span {
@@ -1833,7 +1906,7 @@
       margin: 1rem 0 0;
       padding: 1rem 1.25rem;
       border-left: 4px solid var(--accent);
-      background: #eaf1fc;
+      background: var(--wash);
     }
 
     .q10-table th,
@@ -1897,7 +1970,7 @@
       border: 1px solid var(--line);
       border-radius: 0.75rem;
       background: var(--surface);
-      box-shadow: 0 0.5rem 1.5rem rgb(23 32 51 / 6%);
+      box-shadow: 0 0.5rem 1.5rem var(--shadow);
     }
 
     #dashboard-map {
@@ -1905,7 +1978,7 @@
       height: min(55vh, 30rem);
       min-height: 22rem;
       border-radius: 0.75rem;
-      background: #e8edf2;
+      background: var(--track);
     }
 
     .dashboard-map-frame {
@@ -1938,15 +2011,15 @@
     .dashboard-map-dot {
       width: 0.75rem;
       height: 0.75rem;
-      border: 1px solid #fff;
+      border: 1px solid var(--surface);
       border-radius: 50%;
-      background: #8b9bb1;
-      box-shadow: 0 0 0 1px #607089;
+      background: var(--map-marker);
+      box-shadow: 0 0 0 1px var(--map-marker-line);
     }
 
     .dashboard-map-dot.selected {
-      background: #c64040;
-      box-shadow: 0 0 0 1px #8e2626;
+      background: var(--map-selected);
+      box-shadow: 0 0 0 1px var(--map-selected-line);
     }
 
     .dashboard-comparison-controls,
@@ -2047,7 +2120,7 @@
     .dashboard-sort-button:focus-visible,
     .dashboard-sort-button[aria-pressed="true"] {
       color: var(--accent);
-      background: #eaf1fc;
+      background: var(--wash);
     }
 
     .dashboard-sort-icon {
@@ -2072,7 +2145,7 @@
     .dashboard-actions button {
       min-height: 2.75rem;
       padding: 0.55rem 0.9rem;
-      border: 1px solid #aeb9c9;
+      border: 1px solid var(--control-border);
       border-radius: 0.4rem;
       color: var(--ink);
       background: var(--surface);
@@ -2086,7 +2159,7 @@
     .dashboard-field select:focus-visible,
     .dashboard-range-slider input:focus-visible,
     .dashboard-sort-button:focus-visible {
-      outline: 3px solid #77a6ef;
+      outline: 3px solid var(--accent);
       outline-offset: 2px;
     }
 
@@ -2122,7 +2195,7 @@
       min-width: 0;
       min-height: 2.75rem;
       padding: 0.5rem 0.65rem;
-      border: 1px solid #aeb9c9;
+      border: 1px solid var(--control-border);
       border-radius: 0.4rem;
       color: var(--ink);
       background: var(--surface);
@@ -2161,10 +2234,10 @@
       border-radius: 999px;
       background: linear-gradient(
         to right,
-        #d9e0ea var(--range-left),
+        var(--line) var(--range-left),
         var(--accent) var(--range-left),
         var(--accent) var(--range-right),
-        #d9e0ea var(--range-right)
+        var(--line) var(--range-right)
       );
       content: "";
     }
@@ -2227,7 +2300,7 @@
     }
 
     .dashboard-status.error {
-      color: #a12020;
+      color: var(--bad);
       font-weight: 650;
     }
 
@@ -2267,7 +2340,7 @@
       border: 1px solid var(--line);
       border-radius: 0.75rem;
       background: var(--surface);
-      box-shadow: 0 0.5rem 1.5rem rgb(23 32 51 / 6%);
+      box-shadow: 0 0.5rem 1.5rem var(--shadow);
     }
 
     .dashboard-chart figcaption {
@@ -2306,7 +2379,7 @@
       height: 0.9rem;
       overflow: hidden;
       border-radius: 999px;
-      background: #e7ebf1;
+      background: var(--track);
     }
 
     .dashboard-bar-fill {
@@ -2325,7 +2398,7 @@
       margin: 0.75rem 0 0;
       padding: 1rem;
       border-left: 4px solid var(--accent);
-      background: #eaf1fc;
+      background: var(--wash);
     }
 
     @media (max-width: 40rem) {
@@ -3212,10 +3285,36 @@
       }
     }
 
+    :root[data-theme="dark"] .leaflet-container {
+      background: var(--track);
+      color: var(--ink);
+    }
+
+    :root[data-theme="dark"] .leaflet-bar a,
+    :root[data-theme="dark"] .leaflet-bar a:hover,
+    :root[data-theme="dark"] .leaflet-control-attribution,
+    :root[data-theme="dark"] .leaflet-tooltip {
+      color: var(--ink);
+      background: var(--surface);
+      border-color: var(--line);
+    }
+
+    :root[data-theme="dark"] .leaflet-bar a { border-bottom-color: var(--line); }
+
+    :root[data-theme="dark"] .leaflet-tooltip-top::before { border-top-color: var(--surface); }
+
+    :root[data-theme="dark"] .dashboard-range-slider {
+      background: linear-gradient(to right, var(--track) var(--range-left), var(--accent) var(--range-left), var(--accent) var(--range-right), var(--track) var(--range-right));
+    }
+
   </style>
 </head>
 <body>
   <main>
+    <div class="theme-control">
+      <button id="theme-toggle" class="theme-toggle" type="button" aria-pressed="false"
+        aria-label="Switch to dark mode">Dark mode</button>
+    </div>
     <header>
       <h1>What does a typical home cost in each college town?</h1>
       <p class="intro">
@@ -3662,6 +3761,54 @@
       </p>
     </section>
 
+    <section aria-labelledby="data-methods-heading">
+      <h2 id="data-methods-heading">Data and Methods</h2>
+      <p>
+        This site uses the <a href="docs/data_description_sheet.md">College-town home sales dataset,
+        version 1.0 (2026)</a>, collected in March 2026 by the University of Illinois-Deloitte
+        Foundation Center for Business Emerging Technologies. The repository's data description
+        sheet is the source for the dataset description and citation; values are reported by the
+        collection source and are not independently verified against county records.
+      </p>
+      <p>
+        The dataset has <strong>35,442</strong> sale records. Price-based analyses use the inclusive
+        $10,000–$5,000,000 sale-price range, leaving <strong>35,371</strong> records and excluding
+        71. The data description sheet notes implausible prices below $10,000 and above $5,000,000;
+        the shared range excludes those extremes consistently while retaining both endpoints.
+        The dashboard's user-selected price limits are also inclusive within this range.
+      </p>
+      <p>
+        Days on market is contract date minus list date, in days, only when both dates are valid;
+        missing dates do not count as zero. Campus distance comes directly from the recorded
+        <code>miles_to_campus</code> field, a straight-line distance, rather than a newly calculated
+        distance. Each median uses records with an available value for that measure.
+      </p>
+      <p>
+        Missing home-feature values are shown as <strong>Unknown</strong>, not No. Other missing
+        values remain unavailable for measures that need them. Repeated street addresses are kept
+        as separate sales: <code>listing_id</code> identifies records, and the data description
+        sheet says addresses are not unique and may identify separate units or repeated sales.
+      </p>
+      <p>
+        City map markers use each city and state's median recorded latitude and median recorded
+        longitude. Dashboard filters apply together (AND) to sale year, exact bedroom count,
+        inclusive price and distance ranges, and garage, basement, and fireplace selections;
+        feature selections can include Yes, No, or Unknown. Days on market and distance medians use
+        available values among matching sales. The two-city comparison applies the shared filters
+        to each selected city while ignoring the single-city filter. The city summary follows the
+        current filters including the selected city, and its sortable headings change only the
+        displayed order.
+      </p>
+      <p>
+        Q1–Q10 each use their question-specific calculation and controls, independent of the
+        dashboard filters. Q1 uses a horizontal bar chart, Q2 a dumbbell chart, and Q3 a slope
+        chart; the ten questions therefore use at least three distinct chart types.
+      </p>
+      <p><strong>Dataset citation:</strong> College-town home sales dataset, version 1.0 (2026).
+        University of Illinois-Deloitte Foundation Center for Business Emerging Technologies.
+        Data collected March 2026.</p>
+    </section>
+
     <footer>
       Data: <a href="docs/data_description_sheet.md">College-town home sales dataset, version 1.0 (2026)</a>.
       Values are computed in this page from <code>data/college_town_home_sales.csv</code>.
@@ -3671,6 +3818,28 @@
   <script src="vendor/leaflet/leaflet.js"
     integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin="anonymous"></script>
   <script>
+    const themeToggle = document.querySelector("#theme-toggle");
+    const storedTheme = (() => {
+      try { return localStorage.getItem("college-town-home-sales-theme"); }
+      catch { return null; }
+    })();
+    const setTheme = (theme, persist = false) => {
+      const dark = theme === "dark";
+      document.documentElement.dataset.theme = dark ? "dark" : "light";
+      themeToggle.textContent = dark ? "Light mode" : "Dark mode";
+      themeToggle.setAttribute("aria-pressed", String(dark));
+      themeToggle.setAttribute("aria-label", `Switch to ${dark ? "light" : "dark"} mode`);
+      if (persist) {
+        try { localStorage.setItem("college-town-home-sales-theme", dark ? "dark" : "light"); }
+        catch { /* Theme still applies for this page view if storage is unavailable. */ }
+      }
+    };
+    setTheme(storedTheme === "dark" ? "dark" : "light");
+    themeToggle.addEventListener("click", () => {
+      setTheme(document.documentElement.dataset.theme === "dark" ? "light" : "dark", true);
+      if (typeof window.updateMapTheme === "function") window.updateMapTheme();
+    });
+
     const PRICE_FLOOR = 10000;
     const PRICE_CEILING = 5000000;
     const currency = new Intl.NumberFormat("en-US", {
@@ -3678,6 +3847,8 @@
       currency: "USD",
       maximumFractionDigits: 0
     });
+    const themeColor = (name) => getComputedStyle(document.documentElement)
+      .getPropertyValue(name).trim();
     const percentage = new Intl.NumberFormat("en-US", {
       minimumFractionDigits: 1,
       maximumFractionDigits: 1
@@ -4084,9 +4255,9 @@
       chart.append(plot);
 
       const movementFor = (change) => {
-        if (change > 0) return { className: "move-up", color: "#238363", label: `moved up ${change} ${change === 1 ? "position" : "positions"}` };
-        if (change < 0) return { className: "move-down", color: "#bd4b3b", label: `moved down ${Math.abs(change)} ${Math.abs(change) === 1 ? "position" : "positions"}` };
-        return { className: "no-change", color: "#76869d", label: "stayed at the same rank" };
+        if (change > 0) return { className: "move-up", color: themeColor("--good-fill"), label: `moved up ${change} ${change === 1 ? "position" : "positions"}` };
+        if (change < 0) return { className: "move-down", color: themeColor("--bad-fill"), label: `moved down ${Math.abs(change)} ${Math.abs(change) === 1 ? "position" : "positions"}` };
+        return { className: "no-change", color: themeColor("--neutral-fill"), label: "stayed at the same rank" };
       };
 
       function drawSlopeChart() {
@@ -6289,15 +6460,24 @@
       const mapStatus = document.querySelector("#dashboard-map-status");
       const mapMarkers = new Map();
       let cityMap = null;
+      let cityBoundaries = null;
+
+      window.updateMapTheme = () => {
+        if (cityBoundaries) cityBoundaries.setStyle({
+          color: themeColor("--map-boundary"),
+          fillColor: themeColor("--map-fill")
+        });
+        updateMapSelection();
+      };
 
       const updateMapSelection = () => {
         mapMarkers.forEach((marker, key) => {
           const selected = state.city === key;
           marker.setStyle({
             radius: selected ? 9 : 7,
-            color: selected ? "#8e2626" : "#607089",
+            color: selected ? themeColor("--map-selected-line") : themeColor("--map-marker-line"),
             weight: selected ? 2.5 : 1.5,
-            fillColor: selected ? "#c64040" : "#8b9bb1",
+            fillColor: selected ? themeColor("--map-selected") : themeColor("--map-marker"),
             fillOpacity: selected ? 0.95 : 0.45
           });
         });
@@ -6352,8 +6532,11 @@
           if (!locatedCities.length) throw new Error("No city coordinates are available.");
 
           cityMap = L.map("dashboard-map", { scrollWheelZoom: false, zoomControl: true });
-          L.geoJSON({ type: "FeatureCollection", features }, {
-            style: { color: "#8797ad", weight: 0.8, fillColor: "#f8fafc", fillOpacity: 1 },
+          cityBoundaries = L.geoJSON({ type: "FeatureCollection", features }, {
+            style: {
+              color: themeColor("--map-boundary"), weight: 0.8,
+              fillColor: themeColor("--map-fill"), fillOpacity: 1
+            },
             attribution: '<a href="https://github.com/topojson/us-atlas">U.S. state boundaries</a> © Mike Bostock, us-atlas'
           }).addTo(cityMap);
           cityMap.fitBounds([[24, -125], [50, -66]], { padding: [12, 12], maxZoom: 4 });
@@ -6361,9 +6544,9 @@
             const label = `${city.city}, ${city.state}`;
             const marker = L.circleMarker([city.latitude, city.longitude], {
               radius: 7,
-              color: "#607089",
+              color: themeColor("--map-marker-line"),
               weight: 1.5,
-              fillColor: "#8b9bb1",
+              fillColor: themeColor("--map-marker"),
               fillOpacity: 0.55,
               title: label
             });
