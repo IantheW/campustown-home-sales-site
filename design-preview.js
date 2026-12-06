@@ -46,7 +46,7 @@
     root.style.setProperty("--map-selected-line", values[2]);
     if (selected === "K1" || selected === "K2") {
       const chartNeutral = mode === "dark" ? "#888278" : "#827C72";
-      const positiveBar = selected === "K1" && mode === "light" ? "#E2CC91" : chartNeutral;
+      const positiveBar = selected === "K1" && mode === "light" ? "#DCCDB3" : chartNeutral;
       root.style.setProperty("--bar", positiveBar);
       root.style.setProperty("--neutral-fill", chartNeutral);
     } else {

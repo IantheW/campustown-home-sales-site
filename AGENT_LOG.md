@@ -747,3 +747,10 @@ Do not start Design Round 2B or Round 3.
 - **Asked:** “Refine K1 again. Light mode only: keep the highlighted positive bar dark bronze; keep decreases red; make non-highlighted positive bars pale yellow/soft champagne, only slightly darker than the background; make highlight separation obvious; update legend colors too. Preview only. No layout/function changes.”
 - **Agent produced:** Set K1 light-mode `--bar` to pale champagne `#E2CC91`. Q1, Q4 and Q9 non-highlighted positive bars and their matching “other” legend swatches now share the pale color. Kept neutral chart lines/points gray-stone, the leading bars dark bronze, decrease bars red, and K1 dark mode and K2 unchanged.
 - **Checked or changed:** Browser verified the K1 leader, non-highlighted bars, yearly increase/decrease colors, corresponding Q4/Q9 legend swatches, and neutral non-bar points. K1 dark mode and K2 light mode were unchanged. At 390px, no horizontal overflow; browser errors: none. Visually reviewed the Q4 yearly and Q9 monthly charts. `node --check` and `git diff --check` passed.
+
+
+## 2026-12-06: Softer K1 light-mode champagne bars
+
+- **Asked:** “Refine K1 in light mode only. Change non-highlighted chart bars to `#DCCDB3`; keep dark bronze highlights and red decreases; update corresponding legends consistently; leave dark mode, layout, and functionality unchanged. Preview only; push to the existing preview branch, without finalizing or deploying.”
+- **Agent produced:** Changed K1 light-mode positive/non-highlighted chart bars to `#DCCDB3`. Bar-chart legend swatches inherit the same shared token. K1 light highlight bronze, decrease red, K1 dark mode, K2, layout, and functionality are unchanged. No additional outline was needed after visual inspection.
+- **Checked or changed:** Browser checks verified Q1, Q4, Q7, Q9 bars and corresponding legend colors, the red decrease bars, and unchanged dark-mode/K2 tokens. Visually reviewed the yearly and monthly charts. No browser errors. `node --check` and `git diff --check` passed.
