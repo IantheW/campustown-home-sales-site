@@ -547,3 +547,119 @@ Copy this outline for each entry:
 - **Checked or changed:** Confirmed the fixed hero statistics against the CSV: 18 cities, 35,371 sales within the inclusive $10,000–$5,000,000 rule, and a $410,000 median. Focused Chromium tests on `127.0.0.1` verified the Leaflet map and 18 accessible city markers rendered over the local state boundaries; marker selection updates the city filter and highlights the marker; default comparison remains Champaign, IL vs. Urbana, IL; comparison values render; price sorting works; filters and comparison selections survive URL reload; Reset Filters restores defaults; Copy Link succeeds; theme persistence survives reload; mobile navigation opens Q sections; Q sections can collapse; Back to Top appears; all Q1–Q10 answers and Insights load; Q9 retains 12 months; and Q3–Q8 captions remain present. Initial mobile load collapses the filter panel and shows its current filter summary.
 
   Responsive checks in light and dark modes at 1440px, 768px, 390px, and 320px found no horizontal overflow. Desktop controls/map and chart/comparison are side by side; tablet/mobile stack those groups; KPIs use four columns at wider sizes and a 2×2 grid on mobile. Screenshots were visually reviewed at desktop and mobile widths. The first browser assertion queried Leaflet’s marker pane and timed out; inspection showed these markers render as SVG circles in Leaflet’s overlay pane, so I corrected the selector and reran the checks successfully. Browser console/page errors and failed requests: none. `node --check`, HTML nesting/duplicate-ID checks, and `git diff --check` passed. `git diff` confirms the Pages workflow and all `vendor/leaflet` and `vendor/us-atlas` assets are unchanged. Final working changes are only `index.html` and `AGENT_LOG.md`; no commit, push, PR, or merge was made.
+
+
+## 2026-12-06: Temporary Design Preview — palette and typography system
+
+- **Asked:** The exact request was supplied in the uploaded pasted-text file; the full text is recorded below.
+
+```text
+Run git fetch origin main before making any changes.
+Verify the remote repository, current HEAD, origin/main, and the latest merged Design Round 1 changes.
+Create a working branch based on the verified latest remote main. Do not rely on a stale local checkout.
+Confirm that the existing Leaflet map, local map assets, Stage C features, mobile caption fixes, Round 1 layout, and updated deployment workflow are present.
+Read AGENTS.md and AGENT_LOG.md.
+The selected style is Modern Minimalist + Premium Tech.
+Make the website look like a professional, modern data analytics product suitable for a portfolio.
+Preserve the current Round 1 layout and all existing functionality.
+Use a consistent visual system instead of making unrelated styling changes to individual sections.
+- Use Manrope for page titles and section headings.
+- Use Inter for body text, KPI numbers, controls, tables, and chart labels.
+- Use official open-source font files hosted locally in the repository.
+- Include the appropriate font licenses.
+- Use tabular numerals for financial and statistical values where appropriate.
+- Establish a clear typography hierarchy for titles, primary answers, KPI values, descriptions, and captions.
+- Improve long-text readability in Insights and Data and Methods.
+- Use modern, soft card corners of approximately 16–20px.
+- Use subtle borders and shadows.
+- Avoid excessive gradients, glass effects, and decorative elements.
+- Strengthen the data-focused hero and KPI hierarchy.
+- Unify the styling of navigation, buttons, dropdowns, sliders, inputs, cards, tables, and collapsible question sections.
+- Improve spacing, alignment, and consistency.
+- Add subtle hover, focus, active, and transition effects.
+- Respect reduced-motion preferences.
+- Preserve the compact desktop layout and responsive mobile stacking.
+Add a compact temporary palette selector near the existing Light/Dark Mode toggle.
+Label it "Design Preview".
+Allow instant switching between the existing palette and all 13 candidate palettes below.
+Use centralized CSS design tokens so the selected palette applies consistently across the entire website.
+Keep the palette selector independent from the existing Light/Dark Mode toggle.
+Preserve the selected palette when switching themes or refreshing the preview page. Do not modify the existing shareable dashboard filter URL behavior.
+Each palette below defines seven color tokens in this order:
+Page background, card background, primary text, secondary text, accent, accent-soft background, border.
+F. Espresso & Champagne
+- Light: #F7F5F0, #FFFDFA, #302923, #776B5F, #9A7042, #EEE5D5, #E3DCD2
+- Dark: #191715, #27231F, #F5EEE4, #C2B4A4, #D6B17D, #43392C, #423A31
+G. Ink & Terracotta
+- Light: #F5F3EF, #FFFFFF, #252525, #716C65, #B3543C, #F3E3DC, #E2DDD5
+- Dark: #171717, #252423, #F6F1EB, #BDB4AA, #E69377, #472F29, #403B36
+H. Obsidian & Lime
+- Light: #F4F5F2, #FFFFFF, #20221F, #62675D, #557622, #E6EDD9, #DFE3D9
+- Dark: #141614, #20231F, #F2F5EC, #ABB3A4, #C1E779, #35432A, #363E32
+K. Warm Stone & Bronze
+- Light: #F2F0EC, #FCFAF7, #292825, #726E65, #8C6944, #E9E1D4, #DDD8CE
+- Dark: #191917, #282825, #F1EDE5, #B8B2A6, #D2AB79, #40372C, #403F37
+L. Arctic & Cobalt
+- Light: #EDF3FA, #FFFFFF, #142238, #536780, #2458D8, #DCE8FC, #D3DDEB
+- Dark: #090F1C, #141E30, #EDF4FF, #9CAFCB, #729AFF, #1C3157, #293B55
+M. Aubergine & Rose
+- Light: #F5F1F5, #FFFCFF, #38283D, #756579, #844875, #EEDFEA, #E4D9E5
+- Dark: #1B1422, #2C2034, #FAEDF9, #C6B2CA, #E2A0CF, #472D4C, #4A3852
+N. Deep Ocean & Mint
+- Light: #ECF4F6, #FFFFFF, #103646, #52717B, #087D79, #D4EDE7, #D1E3E6
+- Dark: #081C27, #102B38, #E4F8F6, #9ABAC5, #64E1BD, #19483F, #294753
+O. Ivory & Vermilion
+- Light: #F8F6F0, #FFFDF9, #23221F, #6D685F, #CA4026, #FBE4DB, #E4DFD3
+- Dark: #171715, #252522, #F8F3E9, #BEB8AA, #FF896B, #4B2D25, #403E36
+P. Graphite & Lilac
+- Light: #F3F3F6, #FFFFFF, #24232C, #696775, #6754B8, #EBE6FA, #DEDEE7
+- Dark: #111115, #1E1D25, #F4F0FC, #B1ACBF, #C1B0FF, #332C4D, #35323F
+Q. Petrol Blue & Amber
+- Light: #EDF2F3, #FFFFFF, #17343E, #5C7077, #236476, #DFEDEF, #D3DEE1
+- Dark: #101C23, #192D36, #F0F6F7, #A4BCC5, #70C5D8, #26434E, #344B55
+- Secondary accent: #A97115 in light mode and #F2C36C in dark mode.
+R. Porcelain / Neon
+- Light: #F4F6FA, #FFFFFF, #222D41, #64748B, #345CCA, #DFE8FA, #DCE2EB
+- Dark: #101112, #202223, #F4F7EF, #ABB4A4, #C9F677, #35452A, #353B32
+S. Gallery / Midnight
+- Light: #F8F5EF, #FFFFFF, #292622, #746B60, #A34F33, #F3E3D9, #E5DED3
+- Dark: #0A1425, #17263D, #E8F1FF, #A2B4CE, #8CACF8, #263B60, #34455F
+T. Mineral / Aurora
+- Light: #F1F2F4, #FFFFFF, #24282F, #656D78, #465C70, #DFE5EA, #DCE0E5
+- Dark: #101520, #1C2636, #F0F4FC, #A6B5C9, #8CE7CE, #293B52, #344155
+- Optional dark secondary accent: #B6A3F5.
+Use these palettes as design starting points. Make small adjustments if necessary for accessible contrast, and document any adjustments.
+- Apply the selected theme tokens to existing charts, labels, axes, gridlines, tooltips, and map styling.
+- Preserve the existing chart types and calculations.
+- Preserve meaningful semantic colors for increases, decreases, warnings, and highlighted answers.
+- Ensure the Leaflet map, state boundaries, city markers, and selected-city highlighting remain readable.
+- Do not replace the existing map or local map assets.
+- Leave detailed chart geometry, distorted city labels, overlapping chart markers, and mobile chart redesign for Round 3.
+- Verify that both local fonts load correctly.
+- Verify that all 14 palette options switch correctly in light and dark modes.
+- Check readable text contrast, especially captions, buttons, chart labels, and selected controls.
+- Test representative palettes visually at 1440px, 768px, 390px, and 320px.
+- Preserve all existing filters, map interactions, comparison, sorting, navigation, collapsible sections, theme persistence, and URL state.
+- Check browser console errors, JavaScript syntax, and git diff --check.
+- Avoid unnecessary repeated full regression tests for every palette.
+Provide a usable browser preview of the actual modified website so I can switch palettes and review the design on desktop and mobile.
+If an interactive preview URL cannot be accessed from my browser or phone, explain the limitation and provide a practical alternative, such as a downloadable self-contained preview package with all required local assets and instructions for running it.
+Do not claim that a localhost URL inside your environment is accessible from my devices unless verified.
+Do not modify the production deployment workflow or publish the temporary selector to the live website without my approval.
+This is a temporary visual design preview, not the final Design Round 2 version.
+Do not choose the final palette for me.
+Do not change calculations, datasets, Q1–Q10 answers, Insights content, Data and Methods content, or the existing Round 1 layout.
+Record the design changes and validation results in AGENT_LOG.md.
+Report the verified base commit, changed files, font sources and licenses, preview access instructions, validation results, and any limitations.
+Do not commit, push, create a PR, or merge yet.
+Do not start Design Round 2B or Round 3.
+```
+- **Agent produced:** Based on verified latest `origin/main` commit `8cc5a3ab2ffb379d3189de5107312a9ad8236024` (PR #19 Round 1 merge), created branch `work-design-preview`. Added a locally hosted Manrope and Inter variable font pair with SIL Open Font License 1.1 notices; applied Manrope to page/section headings and Inter to body, controls, data and labels; added consistent card, control, focus, hover, tabular-number, long-text and reduced-motion styling while retaining the existing Round 1 layout. Added a compact **Design Preview** selector with Existing + palettes F–T (14 total). Palette and theme preferences use distinct storage keys. A shared set of seven palette tokens drives surface, text, accent, borders, chart, and Leaflet colors; palette selection calls the existing map-theme updater. Green/red semantic change colors remain intact. No data, chart type, calculation, answer, content, URL behavior or production workflow was changed.
+- **Accessibility adjustments:** Raised palette F's light accent from `#9A7042` to `#8D6237` (5.26:1 against its card surface), palette K's light secondary text from `#726E65` to `#6C685F` (4.88:1 against its page background), and palette T's light secondary text from `#656D78` to `#606873` (5.03:1 against its page background). These modest shifts bring links/captions above 4.5:1 in those cases; other supplied palette colors are unchanged.
+- **Checked or changed:** Initial browser assertions caught a 26px horizontal overflow at 390px because the new palette control crowded the mobile navigation; compacted the mobile control widths and used a two-row toolbar at 320px, then repeated the responsive sweep. Chromium checks at 1440px, 768px, 390px and 320px passed for all 14 palettes in both light and dark modes (28 combinations) with no horizontal page overflow. Both local fonts loaded. Palette persistence across reload and independent theme switching passed. Changing palette/theme after selecting Davis preserved the dashboard filter URL exactly; Q1 result remained Davis, CA; map colors refreshed via the existing map updater. Leaflet rendered; browser console/page errors: none. `node --check` passed for the new and inline scripts; `git diff --check` passed. Desktop and mobile screenshots were visually reviewed.
+
+  Font source: official Google Fonts GitHub repository files under `ofl/manrope` and `ofl/inter`; the corresponding upstream `OFL.txt` license files are included in `vendor/fonts/`.
+
+  Preview access: the environment reports no configured HTTP preview portal beyond SSH, so its local `127.0.0.1` address is not claimed as accessible from the user's devices. Created `/workspace/campustown-design-preview.zip`, a verified 24-file standalone package containing HTML, CSS/JS, the CSV, documentation, local Leaflet and US Atlas assets, local fonts and licenses, and run instructions.
+
+  Changed repository files: `index.html`, `design-preview.css`, `design-preview.js`, `PREVIEW-INSTRUCTIONS.md`, `vendor/fonts/` (2 fonts + 2 licenses), and this log. Verified `.github/workflows/pages.yml` and existing Leaflet/map assets remain unchanged. No commit, push, PR, merge, publish, Design Round 2B or Round 3 work was done.

@@ -3412,6 +3412,7 @@
     }
 
   </style>
+  <link rel="stylesheet" href="design-preview.css">
 </head>
 <body>
   <div id="top"></div>
@@ -3419,7 +3420,10 @@
     <a href="#top" class="brand-link" aria-label="College-town home sales, top">Market brief</a>
     <div class="nav-links desktop"><a href="#market-explorer">Market Explorer</a><a href="#q1">Q1–Q10</a><a href="#insights">Insights</a><a href="#data-methods">Data and Methods</a></div>
     <details class="mobile-menu"><summary aria-label="Open navigation menu">Menu</summary><div class="nav-links"><a href="#market-explorer">Market Explorer</a><a href="#q1">Q1–Q10</a><a href="#insights">Insights</a><a href="#data-methods">Data and Methods</a></div></details>
-<button id="theme-toggle" class="theme-toggle" type="button" aria-pressed="false"
+<label class="palette-control"><span>Design Preview</span>
+      <select id="palette-select" class="palette-select" aria-label="Design Preview palette"></select>
+    </label>
+    <button id="theme-toggle" class="theme-toggle" type="button" aria-pressed="false"
         aria-label="Switch to dark mode">Dark mode</button>
   </div></nav>
   <main>
@@ -7278,5 +7282,6 @@
       q10Status.textContent = `The sales data could not be loaded for Q10: ${error.message}`;
     });
   </script>
+  <script src="design-preview.js"></script>
 </body>
 </html>
