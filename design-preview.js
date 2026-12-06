@@ -45,8 +45,9 @@
     root.style.setProperty("--map-selected", dataAccent);
     root.style.setProperty("--map-selected-line", values[2]);
     if (selected === "K1" || selected === "K2") {
-      const chartNeutral = mode === "dark" ? "#888278" : selected === "K1" ? "#9C7B47" : "#827C72";
-      root.style.setProperty("--bar", chartNeutral);
+      const chartNeutral = mode === "dark" ? "#888278" : "#827C72";
+      const positiveBar = selected === "K1" && mode === "light" ? "#E2CC91" : chartNeutral;
+      root.style.setProperty("--bar", positiveBar);
       root.style.setProperty("--neutral-fill", chartNeutral);
     } else {
       root.style.removeProperty("--bar");

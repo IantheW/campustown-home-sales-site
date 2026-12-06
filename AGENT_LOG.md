@@ -740,3 +740,10 @@ Do not start Design Round 2B or Round 3.
 - **Asked:** “Refine the K1 preview in light mode: keep the dark bronze highlight; use lighter champagne or muted gold for non-highlighted bars with clear card visibility; preserve the red decrease color and leave dark mode unchanged. Preserve layout/functionality and push only to the existing preview branch.”
 - **Agent produced:** Changed only K1 light-mode neutral chart bars and neutral points from gray-stone `#827C72` to muted gold `#9C7B47`. The K1 dark-mode neutral (`#888278`), light/dark bronze highlights, decrease red, and K2 values remain unchanged.
 - **Checked or changed:** Chromium verified K1 light bar color, bronze highlight and red decrease; muted gold has 3.78:1 contrast against the card (`#FCFAF7`). Verified K1 dark-mode neutral/highlight and K2 light-mode neutral remain unchanged. Browser console errors: none. Visually reviewed the light-mode Q1 chart. `node --check` and `git diff --check` passed.
+
+
+## 2026-12-06: Pale K1 light-mode bars
+
+- **Asked:** “Refine K1 again. Light mode only: keep the highlighted positive bar dark bronze; keep decreases red; make non-highlighted positive bars pale yellow/soft champagne, only slightly darker than the background; make highlight separation obvious; update legend colors too. Preview only. No layout/function changes.”
+- **Agent produced:** Set K1 light-mode `--bar` to pale champagne `#E2CC91`. Q1, Q4 and Q9 non-highlighted positive bars and their matching “other” legend swatches now share the pale color. Kept neutral chart lines/points gray-stone, the leading bars dark bronze, decrease bars red, and K1 dark mode and K2 unchanged.
+- **Checked or changed:** Browser verified the K1 leader, non-highlighted bars, yearly increase/decrease colors, corresponding Q4/Q9 legend swatches, and neutral non-bar points. K1 dark mode and K2 light mode were unchanged. At 390px, no horizontal overflow; browser errors: none. Visually reviewed the Q4 yearly and Q9 monthly charts. `node --check` and `git diff --check` passed.

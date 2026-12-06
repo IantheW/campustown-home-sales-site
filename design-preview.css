@@ -158,3 +158,11 @@ input[type="range"] { accent-color: var(--accent); }
 :root[data-palette="K2"] .q4-legend .largest,
 :root[data-palette="K2"] .q4-row.q4-largest .q4-bar { background-color: var(--good-fill); }
 :root[data-palette="K2"] .q4-row.q4-largest .q4-value { color: var(--good); }
+:root[data-palette="K1"][data-theme="light"] .dumbbell-connector,
+:root[data-palette="K1"][data-theme="light"] .dumbbell-point.mean,
+:root[data-palette="K1"][data-theme="light"] .legend-dot.mean,
+:root[data-palette="K1"][data-theme="light"] .q5-legend .other,
+:root[data-palette="K1"][data-theme="light"] .q6-legend .other,
+:root[data-palette="K1"][data-theme="light"] .q6-row:not(.q6-highest):not(.q6-lowest) .q6-dot {
+  background-color: var(--neutral-fill);
+}
