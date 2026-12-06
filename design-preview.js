@@ -5,6 +5,8 @@
     G: { name: "G · Ink & Terracotta", light: ["#F5F3EF", "#FFFFFF", "#252525", "#716C65", "#B3543C", "#F3E3DC", "#E2DDD5"], dark: ["#171717", "#252423", "#F6F1EB", "#BDB4AA", "#E69377", "#472F29", "#403B36"] },
     H: { name: "H · Obsidian & Lime", light: ["#F4F5F2", "#FFFFFF", "#20221F", "#62675D", "#557622", "#E6EDD9", "#DFE3D9"], dark: ["#141614", "#20231F", "#F2F5EC", "#ABB3A4", "#C1E779", "#35432A", "#363E32"] },
     K: { name: "K · Warm Stone & Bronze", light: ["#F2F0EC", "#FCFAF7", "#292825", "#6C685F", "#8C6944", "#E9E1D4", "#DDD8CE"], dark: ["#191917", "#282825", "#F1EDE5", "#B8B2A6", "#D2AB79", "#40372C", "#403F37"] },
+    K1: { name: "K1 · Warm Stone & Bronze+", light: ["#F2F0EC", "#FCFAF7", "#292825", "#6C685F", "#8C6944", "#E9E1D4", "#DDD8CE"], dark: ["#191917", "#282825", "#F1EDE5", "#B8B2A6", "#D2AB79", "#40372C", "#403F37"], dataAccent: { light: "#6F4F2D", dark: "#E4C58F" }, controlAccent: { light: "#6F4F2D", dark: "#E4C58F" } },
+    K2: { name: "K2 · Warm Stone & Soft Rust", light: ["#F2F0EC", "#FCFAF7", "#292825", "#6C685F", "#8C6944", "#E9E1D4", "#DDD8CE"], dark: ["#191917", "#282825", "#F1EDE5", "#B8B2A6", "#D2AB79", "#40372C", "#403F37"], dataAccent: { light: "#A0523F", dark: "#D8917D" } },
     L: { name: "L · Arctic & Cobalt", light: ["#EDF3FA", "#FFFFFF", "#142238", "#536780", "#2458D8", "#DCE8FC", "#D3DDEB"], dark: ["#090F1C", "#141E30", "#EDF4FF", "#9CAFCB", "#729AFF", "#1C3157", "#293B55"] },
     M: { name: "M · Aubergine & Rose", light: ["#F5F1F5", "#FFFCFF", "#38283D", "#756579", "#844875", "#EEDFEA", "#E4D9E5"], dark: ["#1B1422", "#2C2034", "#FAEDF9", "#C6B2CA", "#E2A0CF", "#472D4C", "#4A3852"] },
     N: { name: "N · Deep Ocean & Mint", light: ["#ECF4F6", "#FFFFFF", "#103646", "#52717B", "#087D79", "#D4EDE7", "#D1E3E6"], dark: ["#081C27", "#102B38", "#E4F8F6", "#9ABAC5", "#64E1BD", "#19483F", "#294753"] },
@@ -34,6 +36,14 @@
     ["background", "surface", "ink", "muted", "accent", "wash", "line"].forEach((token, i) => {
       root.style.setProperty("--palette-" + token, values[i]);
     });
+    const mode = root.dataset.theme === "dark" ? "dark" : "light";
+    const palette = palettes[selected];
+    const dataAccent = palette.dataAccent?.[mode] || values[4];
+    const controlAccent = palette.controlAccent?.[mode] || values[4];
+    root.style.setProperty("--data-accent", dataAccent);
+    root.style.setProperty("--control-accent", controlAccent);
+    root.style.setProperty("--map-selected", dataAccent);
+    root.style.setProperty("--map-selected-line", values[2]);
     root.dataset.palette = selected;
     select.value = selected;
     window.updateMapTheme?.();

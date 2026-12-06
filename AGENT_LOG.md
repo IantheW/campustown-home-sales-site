@@ -663,3 +663,42 @@ Do not start Design Round 2B or Round 3.
   Preview access: the environment reports no configured HTTP preview portal beyond SSH, so its local `127.0.0.1` address is not claimed as accessible from the user's devices. Created `/workspace/campustown-design-preview.zip`, a verified 24-file standalone package containing HTML, CSS/JS, the CSV, documentation, local Leaflet and US Atlas assets, local fonts and licenses, and run instructions.
 
   Changed repository files: `index.html`, `design-preview.css`, `design-preview.js`, `PREVIEW-INSTRUCTIONS.md`, `vendor/fonts/` (2 fonts + 2 licenses), and this log. Verified `.github/workflows/pages.yml` and existing Leaflet/map assets remain unchanged. No commit, push, PR, merge, publish, Design Round 2B or Round 3 work was done.
+
+
+## 2026-12-06: Refined K palette comparison variants
+
+- **Asked:**
+  ```text
+  Use **K (Warm Stone & Bronze)** as the main direction.
+
+  I like K more overall, but the **highlight / selected / chart emphasis contrast is too weak** in both light and dark modes.
+
+  Please create **2 refined K variants on the real website**:
+
+  **K1**
+
+  - Keep K as the main palette
+  - Only strengthen contrast for:
+    - chart highlights
+    - selected city / selected state
+    - active controls
+    - important emphasis
+  - Keep the overall feeling premium, calm, and professional
+
+  **K2**
+
+  - Keep K for the overall UI
+  - Use a **muted terracotta / soft rust accent** only for data highlights and selected states
+  - I want it stronger than K, but **less jumpy than O**
+  - Do not make the whole site feel like O
+
+  **Requirements**
+
+  - Preserve current layout and functionality
+  - Do not redesign the page
+  - Only refine accent/highlight contrast
+  - Apply consistently in both light and dark modes
+  - Let me compare both variants on the real website
+  ```
+- **Agent produced:** Added K1 and K2 to the existing Design Preview palette selector without changing the K surfaces, text, secondary text, wash, border, page layout, calculations, or interactions. K1 uses a deep bronze highlight in light mode (`#6F4F2D`) and a clearer champagne highlight in dark mode (`#E4C58F`) for chart emphasis, the selected map city, and active controls. K2 keeps K's bronze for the general UI and applies muted rust only to chart highlights and selected map city states (`#A0523F` light, `#D8917D` dark). Semantic green/red data colors remain as before.
+- **Checked or changed:** Targeted Chromium checks verified the unchanged K palette tokens, distinct data and control accent tokens for both variants, highlight colors in both themes, selected map token updates, K2's bronze general link color, selector persistence and theme switching. The complete palette/theme sweep at 1440px, 768px, 390px and 320px passed for all 16 options in both modes; no page overflow or browser errors. Visually compared Q1 chart emphasis in K1 and K2, light and dark. Existing local font loads and map rendering passed. No unnecessary full regression suite was run.
