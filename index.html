@@ -1511,8 +1511,7 @@
       align-items: stretch;
     }
 
-    .q9-y-axis,
-    .q9-bars {
+    .q9-y-axis {
       display: grid;
       grid-template-rows: minmax(10rem, 14rem) auto;
     }
@@ -1533,8 +1532,16 @@
     }
 
     .q9-bars {
+      display: grid;
       grid-template-columns: repeat(12, minmax(0, 1fr));
+      grid-template-rows: minmax(10rem, 14rem) auto;
       column-gap: 0.2rem;
+      min-width: 0;
+    }
+
+    .q9-month-column {
+      display: grid;
+      grid-template-rows: minmax(10rem, 14rem) auto;
       min-width: 0;
     }
 
@@ -4316,6 +4323,9 @@
         const bars = document.createElement("div");
         bars.className = "q9-bars";
         counts.forEach((count, index) => {
+          const monthColumn = document.createElement("div");
+          monthColumn.className = "q9-month-column";
+
           const barArea = document.createElement("div");
           barArea.className = "q9-bar-area";
           barArea.tabIndex = 0;
@@ -4344,7 +4354,8 @@
           monthLabel.textContent = monthShortNames[index];
           monthLabel.setAttribute("aria-hidden", "true");
           barArea.append(bar, countLabel);
-          bars.append(barArea, monthLabel);
+          monthColumn.append(barArea, monthLabel);
+          bars.append(monthColumn);
         });
         plot.append(yAxis, bars);
         chart.append(plot);
