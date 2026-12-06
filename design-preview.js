@@ -44,6 +44,14 @@
     root.style.setProperty("--control-accent", controlAccent);
     root.style.setProperty("--map-selected", dataAccent);
     root.style.setProperty("--map-selected-line", values[2]);
+    if (selected === "K1" || selected === "K2") {
+      const chartNeutral = mode === "dark" ? "#888278" : "#827C72";
+      root.style.setProperty("--bar", chartNeutral);
+      root.style.setProperty("--neutral-fill", chartNeutral);
+    } else {
+      root.style.removeProperty("--bar");
+      root.style.removeProperty("--neutral-fill");
+    }
     root.dataset.palette = selected;
     select.value = selected;
     window.updateMapTheme?.();

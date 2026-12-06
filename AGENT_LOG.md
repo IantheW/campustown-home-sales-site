@@ -702,3 +702,34 @@ Do not start Design Round 2B or Round 3.
   ```
 - **Agent produced:** Added K1 and K2 to the existing Design Preview palette selector without changing the K surfaces, text, secondary text, wash, border, page layout, calculations, or interactions. K1 uses a deep bronze highlight in light mode (`#6F4F2D`) and a clearer champagne highlight in dark mode (`#E4C58F`) for chart emphasis, the selected map city, and active controls. K2 keeps K's bronze for the general UI and applies muted rust only to chart highlights and selected map city states (`#A0523F` light, `#D8917D` dark). Semantic green/red data colors remain as before.
 - **Checked or changed:** Targeted Chromium checks verified the unchanged K palette tokens, distinct data and control accent tokens for both variants, highlight colors in both themes, selected map token updates, K2's bronze general link color, selector persistence and theme switching. The complete palette/theme sweep at 1440px, 768px, 390px and 320px passed for all 16 options in both modes; no page overflow or browser errors. Visually compared Q1 chart emphasis in K1 and K2, light and dark. Existing local font loads and map rendering passed. No unnecessary full regression suite was run.
+
+
+## 2026-12-06: Refine K1/K2 chart contrast
+
+- **Asked:**
+  ```text
+  Refine the preview palette again.
+
+  Current feedback:
+  - I prefer K1 overall.
+  - In K2, the two red-ish highlight colors feel too similar in some charts, so the main emphasis is unclear.
+  - In K1, the contrast between highlighted data and non-highlighted data is still too weak.
+
+  Please do this:
+  1. Keep K1 as the main direction.
+  2. Make non-highlighted chart elements lighter / more muted so highlighted elements stand out more clearly.
+  3. Keep the highlighted color strong and clear, but do not make the overall UI feel too colorful.
+  4. For the K2-style approach, avoid using two similar reds in the same chart. If you keep a red/rust accent, make sure the secondary highlight is clearly different from decrease bars.
+  5. Preserve layout, functionality, and the current design system.
+
+  Focus especially on charts like:
+  - yearly median comparison
+  - monthly sales bars
+  - increase vs decrease charts
+
+  Add updated preview variants only. Do not finalize or remove the preview selector yet.
+
+  Shorter version: keep K1 as main, increase highlight separation with lighter/muted non-highlights, keep K2 rust and any secondary increase accent distinct from decrease red, preserve layout/functionality, and update preview variants only.
+  ```
+- **Agent produced:** Kept K1's strong bronze/champagne highlight and K2's rust accent. For both preview variants, changed neutral chart bars and neutral chart points to a softer gray-stone (`#827C72` light, `#888278` dark), leaving K page/surface/text/border tokens unchanged. In K2's yearly comparison, the largest increase now uses the existing semantic green; decrease bars retain semantic red and non-leading increases use the muted gray-stone. This separates positive and negative values without making the general interface rust-colored. Monthly leader bars continue to use each variant's data accent; other months use muted stone. No layout or calculation changes.
+- **Checked or changed:** Chromium checks passed for K1 and K2 in both themes at 1440, 768, 390 and 320px (16 combinations); page overflow and console errors: none. Verified the Q1 and Q9 leader bars differ visibly from muted bars, K2 keeps bronze UI accents and rust selected/data tokens, and Q4 K2 increase is green while decrease remains red. Visually reviewed Q1, Q4 and Q9 charts in both variants. The first Q4 screenshot caught a CSS rule tinting the emphasized value cell background; separated bar-fill and text-color rules, then rechecked the Q4 chart. Palette persistence, map loading, JavaScript syntax and `git diff --check` passed. No full regression suite was repeated.

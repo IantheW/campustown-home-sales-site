@@ -120,20 +120,16 @@ input[type="range"] { accent-color: var(--accent); }
 :root[data-theme] .legend-dot.winner,
 :root[data-theme] .dumbbell-row.is-highest .dumbbell-connector,
 :root[data-theme] .dumbbell-row.is-highest .dumbbell-point,
-:root[data-theme] .dumbbell-row.is-highest .dumbbell-gap,
 :root[data-theme] .q4-legend .largest,
 :root[data-theme] .q4-row.q4-largest .q4-bar,
-:root[data-theme] .q4-row.q4-largest .q4-value,
 :root[data-theme] .q6-legend .highest,
 :root[data-theme] .q6-row.q6-highest .q6-dot,
-:root[data-theme] .q6-row.q6-highest .q6-value,
 :root[data-theme] .q9-legend .leading,
 :root[data-theme] .q9-bar.q9-leading,
 :root[data-theme] .q10-median-line,
 :root[data-theme] .dashboard-bar-fill {
   background-color: var(--data-accent);
 }
-:root[data-theme] .dumbbell-row.is-highest .dumbbell-gap,
 :root[data-theme] .q4-row.q4-largest .q4-value,
 :root[data-theme] .q6-row.q6-highest .q6-value,
 :root[data-theme] .q10-median-label { color: var(--data-accent); }
@@ -159,3 +155,6 @@ input[type="range"] { accent-color: var(--accent); }
 :root[data-palette="K1"] .dashboard-range-slider::before {
   background: linear-gradient(to right, var(--line) var(--range-left), var(--control-accent) var(--range-left), var(--control-accent) var(--range-right), var(--line) var(--range-right));
 }
+:root[data-palette="K2"] .q4-legend .largest,
+:root[data-palette="K2"] .q4-row.q4-largest .q4-bar { background-color: var(--good-fill); }
+:root[data-palette="K2"] .q4-row.q4-largest .q4-value { color: var(--good); }
