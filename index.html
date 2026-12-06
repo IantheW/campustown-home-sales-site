@@ -5,6 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>College-town home sale prices</title>
   <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="vendor/leaflet/leaflet.css"
+    integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="anonymous">
   <style>
     :root {
       color-scheme: light;
@@ -1880,6 +1882,186 @@
       color: var(--muted);
     }
 
+    .dashboard-feature {
+      margin-top: 1.5rem;
+    }
+
+    .dashboard-feature h3 {
+      margin: 0 0 0.4rem;
+      font-size: 1.2rem;
+    }
+
+    .dashboard-map-frame,
+    .dashboard-comparison-card,
+    .dashboard-summary-wrap {
+      border: 1px solid var(--line);
+      border-radius: 0.75rem;
+      background: var(--surface);
+      box-shadow: 0 0.5rem 1.5rem rgb(23 32 51 / 6%);
+    }
+
+    #dashboard-map {
+      width: 100%;
+      height: min(55vh, 30rem);
+      min-height: 22rem;
+      border-radius: 0.75rem;
+      background: #e8edf2;
+    }
+
+    .dashboard-map-frame {
+      padding: 0.4rem;
+    }
+
+    .dashboard-map-status,
+    .dashboard-comparison-status {
+      min-height: 1.4rem;
+      margin: 0.5rem 0 0;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    .dashboard-map-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.9rem;
+      margin: 0.65rem 0 0;
+      color: var(--muted);
+      font-size: 0.85rem;
+    }
+
+    .dashboard-map-legend span {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .dashboard-map-dot {
+      width: 0.75rem;
+      height: 0.75rem;
+      border: 1px solid #fff;
+      border-radius: 50%;
+      background: #8b9bb1;
+      box-shadow: 0 0 0 1px #607089;
+    }
+
+    .dashboard-map-dot.selected {
+      background: #c64040;
+      box-shadow: 0 0 0 1px #8e2626;
+    }
+
+    .dashboard-comparison-controls,
+    .dashboard-comparison-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.85rem 1rem;
+    }
+
+    .dashboard-comparison-controls {
+      margin: 0.85rem 0;
+    }
+
+    .dashboard-comparison-card {
+      min-width: 0;
+      padding: 1rem;
+    }
+
+    .dashboard-comparison-card h4 {
+      margin: 0 0 0.75rem;
+      font-size: 1.05rem;
+    }
+
+    .dashboard-comparison-card dl {
+      display: grid;
+      gap: 0.7rem;
+      margin: 0;
+    }
+
+    .dashboard-comparison-card dt {
+      color: var(--muted);
+      font-size: 0.8rem;
+    }
+
+    .dashboard-comparison-card dd {
+      margin: 0.1rem 0 0;
+      font-size: clamp(0.95rem, 2vw, 1.25rem);
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      overflow-wrap: anywhere;
+    }
+
+    .dashboard-summary-wrap {
+      margin-top: 0.85rem;
+      padding: 0.25rem 0.75rem 0.75rem;
+    }
+
+    .dashboard-summary-table {
+      width: 100%;
+      border-collapse: collapse;
+      table-layout: fixed;
+    }
+
+    .dashboard-summary-table caption {
+      padding: 0.65rem 0 0.35rem;
+      color: var(--muted);
+      font-size: 0.9rem;
+      text-align: left;
+    }
+
+    .dashboard-summary-table th,
+    .dashboard-summary-table td {
+      padding: 0.65rem 0.4rem;
+      border-bottom: 1px solid var(--line);
+      overflow-wrap: anywhere;
+    }
+
+    .dashboard-summary-table th {
+      text-align: left;
+      vertical-align: bottom;
+    }
+
+    .dashboard-summary-table td:not(:first-child) {
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .dashboard-sort-button {
+      display: flex;
+      width: 100%;
+      min-height: 2.5rem;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.25rem;
+      padding: 0.25rem;
+      border: 0;
+      border-radius: 0.25rem;
+      color: var(--ink);
+      background: transparent;
+      font: inherit;
+      font-size: 0.9rem;
+      font-weight: 700;
+      text-align: left;
+      cursor: pointer;
+    }
+
+    .dashboard-sort-button:hover,
+    .dashboard-sort-button:focus-visible,
+    .dashboard-sort-button[aria-pressed="true"] {
+      color: var(--accent);
+      background: #eaf1fc;
+    }
+
+    .dashboard-sort-icon {
+      flex: 0 0 auto;
+      color: var(--accent);
+      font-size: 0.85rem;
+    }
+
+    .dashboard-summary-empty {
+      padding: 1rem !important;
+      color: var(--muted);
+      text-align: left !important;
+    }
+
     .dashboard-actions {
       display: flex;
       flex-wrap: wrap;
@@ -1902,7 +2084,8 @@
     .dashboard-actions button:focus-visible,
     .dashboard-field input:focus-visible,
     .dashboard-field select:focus-visible,
-    .dashboard-range-slider input:focus-visible {
+    .dashboard-range-slider input:focus-visible,
+    .dashboard-sort-button:focus-visible {
       outline: 3px solid #77a6ef;
       outline-offset: 2px;
     }
@@ -2157,6 +2340,105 @@
       .dashboard-filters {
         grid-template-columns: repeat(2, minmax(0, 1fr));
         padding: 0.8rem;
+      }
+
+      #dashboard-map {
+        height: 48vh;
+        min-height: 18rem;
+      }
+
+      .dashboard-comparison-controls,
+      .dashboard-comparison-grid {
+        gap: 0.55rem;
+      }
+
+      .dashboard-comparison-card {
+        padding: 0.7rem;
+      }
+
+      .dashboard-summary-wrap {
+        padding: 0.35rem;
+      }
+
+      .dashboard-summary-table caption {
+        display: block;
+        width: 100%;
+      }
+
+      .dashboard-summary-table,
+      .dashboard-summary-table thead,
+      .dashboard-summary-table tbody,
+      .dashboard-summary-table tr,
+      .dashboard-summary-table th,
+      .dashboard-summary-table td {
+        display: block;
+        width: 100%;
+      }
+
+      .dashboard-summary-table thead tr {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.2rem;
+        padding: 0.45rem 0;
+        border-bottom: 1px solid var(--line);
+      }
+
+      .dashboard-summary-table th {
+        flex: 1 1 42%;
+        width: auto;
+        padding: 0.15rem;
+      }
+
+      .dashboard-summary-table .dashboard-sort-button {
+        min-height: 2.25rem;
+        font-size: 0.78rem;
+      }
+
+      .dashboard-summary-table tbody {
+        display: grid;
+        gap: 0.6rem;
+        padding-top: 0.6rem;
+      }
+
+      .dashboard-summary-table tbody tr {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 0.35rem;
+        padding: 0.65rem;
+        border: 1px solid var(--line);
+        border-radius: 0.55rem;
+        background: var(--surface);
+      }
+
+      .dashboard-summary-table tbody td {
+        min-width: 0;
+        padding: 0.25rem 0;
+        border: 0;
+        text-align: left !important;
+        font-size: 0.85rem;
+      }
+
+      .dashboard-summary-table tbody td::before {
+        display: block;
+        margin-bottom: 0.1rem;
+        color: var(--muted);
+        content: attr(data-label);
+        font-size: 0.7rem;
+        font-weight: 600;
+      }
+
+      .dashboard-summary-table tbody td:first-child {
+        grid-column: 1 / -1;
+        font-size: 0.95rem;
+        font-weight: 700;
+      }
+
+      .dashboard-summary-table tbody td:first-child::before {
+        display: none;
+      }
+
+      .dashboard-summary-empty {
+        grid-column: 1 / -1;
       }
 
       .dashboard-distance {
@@ -3040,6 +3322,21 @@
         <button id="dashboard-copy-link" type="button">Copy Link</button>
       </div>
       <p id="dashboard-status" class="dashboard-status" role="status" aria-live="polite"></p>
+      <section class="dashboard-feature" aria-labelledby="dashboard-map-heading">
+        <h3 id="dashboard-map-heading">Explore sales by city</h3>
+        <p class="dashboard-method">
+          Each marker is positioned at the median latitude and longitude of that city's recorded sales.
+          Select a marker or use the City and state filter above.
+        </p>
+        <div class="dashboard-map-frame">
+          <div id="dashboard-map" role="application" aria-label="Map of the 18 cities in the dataset"></div>
+        </div>
+        <div class="dashboard-map-legend" aria-label="Map marker legend">
+          <span><i class="dashboard-map-dot selected" aria-hidden="true"></i>Selected city</span>
+          <span><i class="dashboard-map-dot" aria-hidden="true"></i>Other cities</span>
+        </div>
+        <p id="dashboard-map-status" class="dashboard-map-status" role="status" aria-live="polite"></p>
+      </section>
       <div class="dashboard-kpis" aria-label="Filtered market statistics">
         <div class="dashboard-kpi">
           <span>Median sale price</span>
@@ -3059,6 +3356,38 @@
         </div>
       </div>
       <div id="dashboard-chart"></div>
+      <section class="dashboard-feature" aria-labelledby="dashboard-comparison-heading">
+        <h3 id="dashboard-comparison-heading">Compare two cities</h3>
+        <p class="dashboard-method">
+          This comparison applies the shared year, bedroom, price, distance, garage, basement, and
+          fireplace filters to both cities. It ignores the single-city filter above.
+        </p>
+        <div class="dashboard-comparison-controls">
+          <div class="dashboard-field">
+            <label for="dashboard-compare-a">City A</label>
+            <select id="dashboard-compare-a" disabled>
+              <option value="">Loading cities…</option>
+            </select>
+          </div>
+          <div class="dashboard-field">
+            <label for="dashboard-compare-b">City B</label>
+            <select id="dashboard-compare-b" disabled>
+              <option value="">Loading cities…</option>
+            </select>
+          </div>
+        </div>
+        <div id="dashboard-comparison" class="dashboard-comparison-grid"></div>
+        <p id="dashboard-comparison-status" class="dashboard-comparison-status"
+          role="status" aria-live="polite"></p>
+      </section>
+      <section class="dashboard-feature" aria-labelledby="dashboard-summary-heading">
+        <h3 id="dashboard-summary-heading">City summary</h3>
+        <p class="dashboard-method">
+          City summaries use the current dashboard filters, including the selected city when one is set.
+          Select a column heading to sort; unavailable medians stay at the bottom.
+        </p>
+        <div id="dashboard-city-summary"></div>
+      </section>
     </section>
 
     <section aria-labelledby="q1-heading">
@@ -3339,6 +3668,8 @@
     </footer>
   </main>
 
+  <script src="vendor/leaflet/leaflet.js"
+    integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin="anonymous"></script>
   <script>
     const PRICE_FLOOR = 10000;
     const PRICE_CEILING = 5000000;
@@ -5771,11 +6102,18 @@
 
     function initializeDashboard(sales) {
       const cities = new Map();
+      const cityCoordinates = new Map();
       const years = new Set();
       const bedrooms = new Set();
       const distances = [];
       sales.forEach((sale) => {
-        cities.set(`${sale.city}|${sale.state}`, { city: sale.city, state: sale.state });
+        const key = `${sale.city}|${sale.state}`;
+        cities.set(key, { city: sale.city, state: sale.state });
+        if (!cityCoordinates.has(key)) cityCoordinates.set(key, { latitudes: [], longitudes: [] });
+        const latitude = sale.latitude === "" ? NaN : Number(sale.latitude);
+        const longitude = sale.longitude === "" ? NaN : Number(sale.longitude);
+        if (Number.isFinite(latitude)) cityCoordinates.get(key).latitudes.push(latitude);
+        if (Number.isFinite(longitude)) cityCoordinates.get(key).longitudes.push(longitude);
         if (isDashboardDate(sale.sale_date)) years.add(sale.sale_date.slice(0, 4));
         const beds = Number(sale.beds);
         if (Number.isInteger(beds)) bedrooms.add(beds);
@@ -5783,6 +6121,11 @@
         if (Number.isFinite(distance) && distance >= 0) distances.push(distance);
       });
       if (!distances.length) throw new Error("No valid miles_to_campus values are available.");
+      cityCoordinates.forEach((coordinates, key) => {
+        const city = cities.get(key);
+        city.latitude = coordinates.latitudes.length ? median(coordinates.latitudes) : NaN;
+        city.longitude = coordinates.longitudes.length ? median(coordinates.longitudes) : NaN;
+      });
 
       const distanceDomain = {
         minimum: Math.min(...distances),
@@ -5791,6 +6134,8 @@
       const citySelect = document.querySelector("#dashboard-city");
       const yearSelect = document.querySelector("#dashboard-year");
       const bedroomSelect = document.querySelector("#dashboard-bedrooms");
+      const compareASelect = document.querySelector("#dashboard-compare-a");
+      const compareBSelect = document.querySelector("#dashboard-compare-b");
       const cityOptions = [...cities.entries()].sort((a, b) =>
         a[1].city.localeCompare(b[1].city) || a[1].state.localeCompare(b[1].state)
       );
@@ -5804,6 +6149,13 @@
       [...bedrooms].sort((a, b) => a - b).forEach((beds) =>
         bedroomSelect.add(new Option(String(beds), String(beds)))
       );
+      [compareASelect, compareBSelect].forEach((select) => {
+        select.replaceChildren();
+        cityOptions.forEach(([key, city]) =>
+          select.add(new Option(`${city.city}, ${city.state}`, key))
+        );
+        select.disabled = false;
+      });
       citySelect.disabled = false;
       yearSelect.disabled = false;
       bedroomSelect.disabled = false;
@@ -5836,7 +6188,9 @@
         maxDistance: distanceDomain.maximum,
         garage: "any",
         basement: "any",
-        fireplace: "any"
+        fireplace: "any",
+        compareA: "Champaign|IL",
+        compareB: "Urbana|IL"
       };
       const validFeatures = new Set(["any", "yes", "no", "unknown"]);
       let state = { ...defaults };
@@ -5863,6 +6217,8 @@
           city: readChoice("city", new Set(["all", ...cities.keys()]), defaults.city),
           year: readChoice("year", new Set(["all", ...years]), defaults.year),
           beds: readChoice("beds", new Set(["any", ...[...bedrooms].map(String)]), defaults.beds),
+          compareA: readChoice("compareA", new Set(cities.keys()), defaults.compareA),
+          compareB: readChoice("compareB", new Set(cities.keys()), defaults.compareB),
           minPrice: readNumber("minPrice", defaults.minPrice,
             (value) => Number.isSafeInteger(value) && value >= PRICE_FLOOR && value <= PRICE_CEILING),
           maxPrice: readNumber("maxPrice", defaults.maxPrice,
@@ -5910,6 +6266,8 @@
         citySelect.value = state.city;
         yearSelect.value = state.year;
         bedroomSelect.value = state.beds;
+        compareASelect.value = state.compareA;
+        compareBSelect.value = state.compareB;
         document.querySelector("#dashboard-min-price").value = String(state.minPrice);
         document.querySelector("#dashboard-max-price").value = String(state.maxPrice);
         minimumDistanceInput.value = String(state.minDistance);
@@ -5926,6 +6284,314 @@
         const status = document.querySelector("#dashboard-status");
         status.textContent = message;
         status.classList.toggle("error", isError);
+      };
+
+      const mapStatus = document.querySelector("#dashboard-map-status");
+      const mapMarkers = new Map();
+      let cityMap = null;
+
+      const updateMapSelection = () => {
+        mapMarkers.forEach((marker, key) => {
+          const selected = state.city === key;
+          marker.setStyle({
+            radius: selected ? 9 : 7,
+            color: selected ? "#8e2626" : "#607089",
+            weight: selected ? 2.5 : 1.5,
+            fillColor: selected ? "#c64040" : "#8b9bb1",
+            fillOpacity: selected ? 0.95 : 0.45
+          });
+        });
+        if (cityMap) cityMap.invalidateSize({ pan: false });
+      };
+
+      const initializeCityMap = async () => {
+        try {
+          const response = await fetch("vendor/us-atlas/states-10m.json");
+          if (!response.ok) throw new Error(`Could not load map boundaries (${response.status}).`);
+          const topology = await response.json();
+          const excludedStates = new Set([
+            "Alaska", "Hawaii", "Puerto Rico", "District of Columbia", "American Samoa",
+            "Guam", "Commonwealth of the Northern Mariana Islands", "United States Virgin Islands"
+          ]);
+          const decodeArc = (reference) => {
+            const reverse = reference < 0;
+            const arcIndex = reverse ? ~reference : reference;
+            let x = 0;
+            let y = 0;
+            const coordinates = topology.arcs[arcIndex].map(([deltaX, deltaY]) => {
+              x += deltaX;
+              y += deltaY;
+              return [
+                x * topology.transform.scale[0] + topology.transform.translate[0],
+                y * topology.transform.scale[1] + topology.transform.translate[1]
+              ];
+            });
+            return reverse ? coordinates.reverse() : coordinates;
+          };
+          const decodeRing = (references) => references.flatMap((reference, index) => {
+            const arc = decodeArc(reference);
+            return index ? arc.slice(1) : arc;
+          });
+          const features = topology.objects.states.geometries
+            .filter((geometry) => !excludedStates.has(geometry.properties.name))
+            .map((geometry) => ({
+              type: "Feature",
+              id: geometry.id,
+              properties: geometry.properties,
+              geometry: {
+                type: geometry.type,
+                coordinates: geometry.type === "Polygon"
+                  ? geometry.arcs.map(decodeRing)
+                  : geometry.arcs.map((polygon) => polygon.map(decodeRing))
+              }
+            }));
+          const locatedCities = cityOptions.filter(([, city]) =>
+            Number.isFinite(city.latitude) && Number.isFinite(city.longitude)
+          );
+          if (!window.L) throw new Error("The local Leaflet library did not load.");
+          if (!locatedCities.length) throw new Error("No city coordinates are available.");
+
+          cityMap = L.map("dashboard-map", { scrollWheelZoom: false, zoomControl: true });
+          L.geoJSON({ type: "FeatureCollection", features }, {
+            style: { color: "#8797ad", weight: 0.8, fillColor: "#f8fafc", fillOpacity: 1 },
+            attribution: '<a href="https://github.com/topojson/us-atlas">U.S. state boundaries</a> © Mike Bostock, us-atlas'
+          }).addTo(cityMap);
+          cityMap.fitBounds([[24, -125], [50, -66]], { padding: [12, 12], maxZoom: 4 });
+          locatedCities.forEach(([key, city]) => {
+            const label = `${city.city}, ${city.state}`;
+            const marker = L.circleMarker([city.latitude, city.longitude], {
+              radius: 7,
+              color: "#607089",
+              weight: 1.5,
+              fillColor: "#8b9bb1",
+              fillOpacity: 0.55,
+              title: label
+            });
+            marker.bindTooltip(label, { direction: "top", offset: [0, -7] });
+            marker.on("click", () => {
+              state.city = key;
+              update();
+            });
+            marker.on("add", () => {
+              const element = marker.getElement();
+              if (!element) return;
+              element.setAttribute("role", "button");
+              element.setAttribute("aria-label", `Select ${label}`);
+              element.setAttribute("tabindex", "0");
+              element.addEventListener("keydown", (event) => {
+                if (event.key === "Enter" || event.key === " ") {
+                  event.preventDefault();
+                  marker.fire("click");
+                }
+              });
+            });
+            marker.addTo(cityMap);
+            mapMarkers.set(key, marker);
+          });
+          mapStatus.textContent = `Showing ${locatedCities.length} cities. State boundaries © Mike Bostock, us-atlas; map powered by Leaflet.`;
+          updateMapSelection();
+        } catch (error) {
+          mapStatus.textContent = `The map could not be loaded: ${error.message}`;
+        }
+      };
+
+      const renderComparison = () => {
+        const comparisonState = { ...state, city: "all" };
+        const comparisonMatches = filterDashboardSales(sales, comparisonState, distanceDomain);
+        const summaries = new Map([state.compareA, state.compareB].map((key) => [key, []]));
+        comparisonMatches.forEach((sale) => {
+          const key = `${sale.city}|${sale.state}`;
+          if (summaries.has(key)) summaries.get(key).push(sale);
+        });
+        const metrics = [
+          ["Median sale price", (rows) => {
+            const values = rows.map((sale) => Number(sale.sale_price)).filter(Number.isFinite);
+            return values.length ? currency.format(median(values)) : "Not available";
+          }],
+          ["Number of sales", (rows) => rows.length.toLocaleString("en-US")],
+          ["Median days on market", (rows) => {
+            const values = rows
+              .filter((sale) => isDashboardDate(sale.list_date) && isDashboardDate(sale.contract_date))
+              .map((sale) => daysBetweenDates(sale.list_date, sale.contract_date));
+            return values.length ? `${dashboardNumber.format(median(values))} days` : "Not available";
+          }],
+          ["Median distance to campus", (rows) => {
+            const values = rows
+              .map((sale) => sale.miles_to_campus === "" ? NaN : Number(sale.miles_to_campus))
+              .filter((distance) => Number.isFinite(distance) && distance >= 0);
+            return values.length ? `${dashboardNumber.format(median(values))} miles` : "Not available";
+          }]
+        ];
+        const cards = [state.compareA, state.compareB].map((key) => {
+          const city = cities.get(key);
+          const rows = summaries.get(key);
+          const card = document.createElement("article");
+          card.className = "dashboard-comparison-card";
+          const heading = document.createElement("h4");
+          heading.textContent = `${city.city}, ${city.state}`;
+          card.append(heading);
+          if (!rows.length) {
+            const empty = document.createElement("p");
+            empty.className = "dashboard-no-results";
+            empty.textContent = "No matching sales for this city under the shared filters.";
+            card.append(empty);
+          }
+          const list = document.createElement("dl");
+          metrics.forEach(([label, format]) => {
+            const term = document.createElement("dt");
+            term.textContent = label;
+            const value = document.createElement("dd");
+            value.textContent = format(rows);
+            list.append(term, value);
+          });
+          card.append(list);
+          return card;
+        });
+        document.querySelector("#dashboard-comparison").replaceChildren(...cards);
+        document.querySelector("#dashboard-comparison-status").textContent =
+          state.compareA === state.compareB
+            ? "Both selectors show the same city; the two result columns are identical."
+            : "";
+      };
+
+      let summarySortKey = "count";
+      let summarySortDirection = "descending";
+      const renderCitySummary = (matches) => {
+        const grouped = new Map();
+        matches.forEach((sale) => {
+          const key = `${sale.city}|${sale.state}`;
+          if (!grouped.has(key)) {
+            grouped.set(key, {
+              city: sale.city,
+              state: sale.state,
+              count: 0,
+              prices: [],
+              days: [],
+              distances: []
+            });
+          }
+          const summary = grouped.get(key);
+          summary.count += 1;
+          summary.prices.push(Number(sale.sale_price));
+          if (isDashboardDate(sale.list_date) && isDashboardDate(sale.contract_date)) {
+            summary.days.push(daysBetweenDates(sale.list_date, sale.contract_date));
+          }
+          const distance = sale.miles_to_campus === "" ? NaN : Number(sale.miles_to_campus);
+          if (Number.isFinite(distance) && distance >= 0) summary.distances.push(distance);
+        });
+        const rows = [...grouped.values()].map((summary) => ({
+          ...summary,
+          medianPrice: summary.prices.length ? median(summary.prices) : null,
+          medianDays: summary.days.length ? median(summary.days) : null,
+          medianDistance: summary.distances.length ? median(summary.distances) : null
+        }));
+        const sortValues = {
+          city: (row) => `${row.city}, ${row.state}`,
+          medianPrice: (row) => row.medianPrice,
+          count: (row) => row.count,
+          medianDays: (row) => row.medianDays,
+          medianDistance: (row) => row.medianDistance
+        };
+        const sortValue = sortValues[summarySortKey];
+        rows.sort((a, b) => {
+          const left = sortValue(a);
+          const right = sortValue(b);
+          const leftMissing = left === null || left === undefined ||
+            (typeof left === "number" && !Number.isFinite(left));
+          const rightMissing = right === null || right === undefined ||
+            (typeof right === "number" && !Number.isFinite(right));
+          if (leftMissing || rightMissing) {
+            if (leftMissing !== rightMissing) return leftMissing ? 1 : -1;
+            return `${a.city}, ${a.state}`.localeCompare(`${b.city}, ${b.state}`);
+          }
+          const order = typeof left === "string"
+            ? left.localeCompare(right, "en", { sensitivity: "base" })
+            : left - right;
+          return order
+            ? order * (summarySortDirection === "ascending" ? 1 : -1)
+            : `${a.city}, ${a.state}`.localeCompare(`${b.city}, ${b.state}`);
+        });
+
+        const table = document.createElement("table");
+        table.className = "dashboard-summary-table";
+        const caption = document.createElement("caption");
+        caption.textContent = "Filtered sales summarized by city and state.";
+        table.append(caption);
+        const columns = [
+          ["city", "City and state"],
+          ["medianPrice", "Median sale price"],
+          ["count", "Number of sales"],
+          ["medianDays", "Median days on market"],
+          ["medianDistance", "Median distance to campus"]
+        ];
+        const head = document.createElement("thead");
+        const headingRow = document.createElement("tr");
+        columns.forEach(([key, label]) => {
+          const heading = document.createElement("th");
+          heading.scope = "col";
+          const active = summarySortKey === key;
+          heading.setAttribute("aria-sort", active ? summarySortDirection : "none");
+          const button = document.createElement("button");
+          button.type = "button";
+          button.className = "dashboard-sort-button";
+          button.setAttribute("aria-pressed", String(active));
+          button.setAttribute("aria-label", `Sort by ${label}${active ? `, ${summarySortDirection}` : ""}`);
+          const title = document.createElement("span");
+          title.textContent = label;
+          const icon = document.createElement("span");
+          icon.className = "dashboard-sort-icon";
+          icon.setAttribute("aria-hidden", "true");
+          icon.textContent = active
+            ? summarySortDirection === "ascending" ? "↑" : "↓"
+            : "↕";
+          button.append(title, icon);
+          button.addEventListener("click", () => {
+            if (summarySortKey === key) {
+              summarySortDirection = summarySortDirection === "ascending" ? "descending" : "ascending";
+            } else {
+              summarySortKey = key;
+              summarySortDirection = key === "city" ? "ascending" : "descending";
+            }
+            renderCitySummary(matches);
+          });
+          heading.append(button);
+          headingRow.append(heading);
+        });
+        head.append(headingRow);
+        table.append(head);
+        const body = document.createElement("tbody");
+        if (!rows.length) {
+          const row = document.createElement("tr");
+          const cell = document.createElement("td");
+          cell.className = "dashboard-summary-empty";
+          cell.colSpan = columns.length;
+          cell.textContent = "No cities have matching sales under these filters.";
+          row.append(cell);
+          body.append(row);
+        } else {
+          rows.forEach((summary) => {
+            const row = document.createElement("tr");
+            const values = [
+              [`${summary.city}, ${summary.state}`, "City and state"],
+              [summary.medianPrice === null ? "Not available" : currency.format(summary.medianPrice), "Median sale price"],
+              [summary.count.toLocaleString("en-US"), "Number of sales"],
+              [summary.medianDays === null ? "Not available" : `${dashboardNumber.format(summary.medianDays)} days`, "Median days on market"],
+              [summary.medianDistance === null ? "Not available" : `${dashboardNumber.format(summary.medianDistance)} miles`, "Median distance to campus"]
+            ];
+            values.forEach(([value, label]) => {
+              const cell = document.createElement("td");
+              cell.textContent = value;
+              cell.setAttribute("data-label", label);
+              row.append(cell);
+            });
+            body.append(row);
+          });
+        }
+        table.append(body);
+        const wrapper = document.createElement("div");
+        wrapper.className = "dashboard-summary-wrap";
+        wrapper.append(table);
+        document.querySelector("#dashboard-city-summary").replaceChildren(wrapper);
       };
 
       const render = () => {
@@ -5997,6 +6663,9 @@
           chart.append(bars);
         }
         document.querySelector("#dashboard-chart").replaceChildren(chart);
+        updateMapSelection();
+        renderComparison();
+        renderCitySummary(matches);
       };
 
       const update = () => {
@@ -6011,6 +6680,7 @@
       syncControls();
       render();
       saveUrlState();
+      initializeCityMap();
       if (parsedUrl.invalid) {
         setStatus("Some invalid dashboard URL filters were ignored; the available defaults are shown.");
       }
@@ -6022,6 +6692,14 @@
           state[stateKey] = field.value;
           update();
         });
+      });
+      compareASelect.addEventListener("change", () => {
+        state.compareA = compareASelect.value;
+        update();
+      });
+      compareBSelect.addEventListener("change", () => {
+        state.compareB = compareBSelect.value;
+        update();
       });
 
       const updatePriceRange = () => {
@@ -6076,7 +6754,7 @@
       document.querySelector("#dashboard-reset").addEventListener("click", () => {
         state = { ...defaults };
         update();
-        setStatus("Dashboard filters reset to All Cities, All Years, any bedroom and features, full price and distance ranges.");
+        setStatus("Dashboard filters reset to All Cities, All Years, any bedroom and features, full price and distance ranges. Comparison cities reset to Champaign, IL and Urbana, IL.");
       });
       document.querySelector("#dashboard-copy-link").addEventListener("click", async () => {
         if (!navigator.clipboard?.writeText) {
