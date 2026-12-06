@@ -427,8 +427,8 @@
 
     .dumbbell-heading, .dumbbell-row, .price-axis-row {
       display: grid;
-      grid-template-columns: minmax(9rem, 1fr) minmax(0, 2fr) minmax(4.5rem, auto);
-      column-gap: 1rem;
+      grid-template-columns: minmax(8rem, 0.72fr) minmax(0, 2.8fr) minmax(3.5rem, auto);
+      column-gap: 0.65rem;
       align-items: center;
     }
 
@@ -501,8 +501,8 @@
       position: absolute;
       top: 50%;
       z-index: 1;
-      width: 0.8rem;
-      height: 0.8rem;
+      width: 0.65rem;
+      height: 0.65rem;
       border: 2px solid var(--surface);
       background: var(--bar);
       transform: translate(-50%, -50%);
@@ -4244,9 +4244,11 @@
       document.querySelector("#q2-status").textContent =
         `${totalRows.toLocaleString("en-US")} sales included; no price filter applied.`;
 
-      const maxMean = Math.max(...summaries.map(({ mean }) => mean));
-      const tickStep = Math.ceil(maxMean / 1000000) * 250000;
-      const axisMax = tickStep * 4;
+      const allPrices = summaries.flatMap(({ mean, median }) => [mean, median]);
+      const axisStep = 100000;
+      const axisMin = Math.floor(Math.min(...allPrices) / axisStep) * axisStep;
+      const axisMax = Math.ceil(Math.max(...allPrices) / axisStep) * axisStep;
+      const axisRange = axisMax - axisMin;
       const chart = document.createElement("figure");
       chart.className = "dumbbell-chart";
       const caption = document.createElement("figcaption");
@@ -4306,8 +4308,8 @@
         const tooltip = `${city}, ${state}: mean ${currency.format(mean)}; median ${currency.format(medianPrice)}; gap ${gapLabel}.`;
         track.dataset.chartTooltip = tooltip;
         track.setAttribute("aria-label", tooltip);
-        const meanPosition = mean / axisMax * 100;
-        const medianPosition = medianPrice / axisMax * 100;
+        const meanPosition = (mean - axisMin) / axisRange * 100;
+        const medianPosition = (medianPrice - axisMin) / axisRange * 100;
 
         const connector = document.createElementNS("http://www.w3.org/2000/svg", "svg");
         connector.classList.add("dumbbell-connector");
@@ -4338,19 +4340,6 @@
         list.append(row);
       });
       chart.append(list);
-      const spaceClosePoints = () => {
-        const trackWidth = list.querySelector(".dumbbell-track")?.clientWidth || 0;
-        const desktop = window.matchMedia("(min-width: 64.01rem)").matches;
-        list.querySelectorAll(".dumbbell-track").forEach((track) => {
-          const close = !desktop && Number(track.dataset.gapPercent) / 100 * trackWidth < 16;
-          track.classList.toggle("close-points", close);
-          const line = track.querySelector("line");
-          line.setAttribute("y1", close ? "8" : "14");
-          line.setAttribute("y2", close ? "20" : "14");
-        });
-      };
-      new ResizeObserver(spaceClosePoints).observe(list);
-      window.matchMedia("(min-width: 64.01rem)").addEventListener("change", spaceClosePoints);
       const axisRow = document.createElement("div");
       axisRow.className = "price-axis-row";
       axisRow.append(document.createElement("span"));
@@ -4360,8 +4349,9 @@
       for (let index = 0; index <= 4; index += 1) {
         const tick = document.createElement("span");
         tick.className = "price-tick";
-        tick.style.left = `${index * 25}%`;
-        tick.textContent = currency.format(tickStep * index);
+        const position = index / 4 * 100;
+        tick.style.left = `${position}%`;
+        tick.textContent = currency.format(axisMin + axisRange * index / 4);
         axis.append(tick);
       }
       axisRow.append(axis, document.createElement("span"));
@@ -6752,7 +6742,11 @@
             },
             attribution: '<a href="https://github.com/topojson/us-atlas">U.S. state boundaries</a> © Mike Bostock, us-atlas'
           }).addTo(cityMap);
-          cityMap.fitBounds([[24, -125], [50, -66]], { padding: [12, 12], maxZoom: 4 });
+          cityMap.fitBounds([[24.3, -125], [49.5, -66.9]], {
+            padding: [4, 4],
+            maxZoom: 5,
+            animate: false
+          });
           const selectMapCity = (key) => {
             state.city = key;
             update();

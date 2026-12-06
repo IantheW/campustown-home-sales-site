@@ -294,11 +294,11 @@ input[type="range"] { accent-color: var(--accent); }
 
 @media (min-width: 64.01rem) {
   .explorer-controls {
-    grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
   }
   .map-panel #dashboard-map {
-    height: 34rem;
-    min-height: 34rem;
+    height: 26rem;
+    min-height: 18rem;
   }
 
   .question-section:has(> .question-details) {
@@ -311,6 +311,15 @@ input[type="range"] { accent-color: var(--accent); }
     max-width: 100%;
     margin-inline: auto;
   }
+  .question-details > .section-content > p,
+  .question-details > .section-content > .method,
+  .question-details > .section-content > .status,
+  .question-details > .section-content > .answer,
+  .question-details > .section-content > .q2-explanation,
+  .question-details > .section-content > .q2-method {
+    width: 100%;
+    max-width: 100%;
+  }
   .question-details > .section-content > :is(figure, .table-heading, .table-wrap, div[id$="-results"]) {
     width: 100%;
     max-width: 100%;
@@ -320,7 +329,10 @@ input[type="range"] { accent-color: var(--accent); }
     width: min(100% - 2rem, 1100px);
     max-width: 1100px;
   }
-  #insights > p, #data-methods > p { max-width: 90ch; }
+  #insights > p, #data-methods > p {
+    width: 100%;
+    max-width: 100%;
+  }
   #insights .insights-table { max-width: 100%; }
 
   .dumbbell-track { height: 28px; }
