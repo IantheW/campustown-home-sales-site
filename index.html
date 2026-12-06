@@ -97,7 +97,7 @@
     .hero-stat strong { display:block; margin-top:0.15rem; font-size:clamp(1.25rem,3vw,1.8rem); font-variant-numeric:tabular-nums; }
     .hero-note { margin:0.75rem 0 0; color:var(--muted); font-size:0.85rem; }
 
-    .question-section, .question-details { scroll-margin-top:5.5rem; }
+    .question-section, .question-details { scroll-margin-top:calc(var(--sticky-header-height, 4rem) + 1rem); }
     .question-section { margin:2.25rem 0; }
     .question-details { margin:0; }
     .question-details > summary { display:flex; align-items:center; gap:0.65rem; cursor:pointer; list-style:none; }
@@ -106,8 +106,6 @@
     .question-details[open] > summary::before { content:"−"; }
     .question-title { font-size:1.5rem; font-weight:700; line-height:1.2; }
     .section-content { padding-top:0.35rem; }
-    .question-details[open] > .section-content { animation:reveal 160ms ease-out; }
-    @keyframes reveal { from { opacity:0.6; } to { opacity:1; } }
     @media (prefers-reduced-motion:reduce) { *,*::before,*::after { scroll-behavior:auto !important; animation-duration:0.01ms !important; transition-duration:0.01ms !important; } }
 
     .explorer-controls { display:grid; grid-template-columns:minmax(0,1.05fr) minmax(0,0.95fr); gap:1rem; align-items:stretch; margin-top:1rem; }
@@ -475,7 +473,7 @@
       position: relative;
       display: block;
       width: 100%;
-      height: 1.5rem;
+      height: 28px;
       padding: 0;
       border: 0;
       background: transparent;
@@ -490,10 +488,13 @@
 
     .dumbbell-connector {
       position: absolute;
-      top: 50%;
-      height: 3px;
-      transform: translateY(-50%);
-      background: var(--bar);
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      stroke: var(--neutral-fill);
+      stroke-width: 2;
+      overflow: visible;
+      pointer-events: none;
     }
 
     .dumbbell-point {
@@ -516,10 +517,6 @@
       background: var(--neutral-fill);
       border-radius: 0.1rem;
       box-shadow: 0 0 0 1px var(--neutral-fill);
-    }
-
-    .dumbbell-row.is-highest .dumbbell-connector {
-      background: var(--accent);
     }
 
     .dumbbell-row.is-highest .dumbbell-point {
@@ -2791,7 +2788,7 @@
       }
 
       .slope-city {
-        font-size: 10.5px;
+        font-size: 11.5px;
       }
 
       .q4-heading, .q4-row, .q4-axis-row {
@@ -3551,7 +3548,7 @@
         <h3 id="dashboard-map-heading">Explore sales by city</h3>
         <p class="dashboard-method">
           Each marker is positioned at the median latitude and longitude of that city's recorded sales.
-          Select a marker or use the City and state filter above.
+          Select a marker to filter by city. Nearby markers open a list of cities to choose from.
         </p>
         <div class="dashboard-map-frame">
           <div id="dashboard-map" role="application" aria-label="Map of the 18 cities in the dataset"></div>
@@ -3567,7 +3564,7 @@
         <button id="dashboard-reset" type="button">Reset Filters</button>
         <button id="dashboard-copy-link" type="button">Copy Link</button>
       </div>
-      <p id="dashboard-status" class="dashboard-status" role="status" aria-live="polite"></p>
+      <p id="dashboard-status" class="dashboard-status" role="status" aria-live="polite">Loading sales data…</p>
       <div class="results-heading"><h3>Results</h3><p class="fixed-vs-filtered">Filtered dashboard statistics · update automatically</p></div>
       <div class="dashboard-kpis" aria-label="Filtered market statistics">
         <div class="dashboard-kpi">
@@ -3605,7 +3602,7 @@
         <h3 id="dashboard-summary-heading">City summary</h3>
         <p class="dashboard-method">
           City summaries use the current dashboard filters, including the selected city when one is set.
-          Select a column heading to sort; unavailable medians stay at the bottom.
+          Choose a sort field and direction. Unavailable medians stay at the bottom.
         </p>
         <div id="dashboard-city-summary"></div>
       </section>
@@ -3952,6 +3949,78 @@
       if (typeof window.updateMapTheme === "function") window.updateMapTheme();
     });
 
+    const topbar = document.querySelector(".topbar");
+    new ResizeObserver(() => {
+      document.documentElement.style.setProperty("--sticky-header-height", `${topbar.offsetHeight}px`);
+    }).observe(topbar);
+
+    const chartTooltip = document.createElement("div");
+    chartTooltip.className = "chart-tooltip";
+    chartTooltip.setAttribute("aria-hidden", "true");
+    chartTooltip.hidden = true;
+    document.body.append(chartTooltip);
+    let tooltipMark;
+    function hideChartTooltip() {
+      tooltipMark = null;
+      chartTooltip.hidden = true;
+    }
+    function showChartTooltip(mark) {
+      tooltipMark = mark;
+      chartTooltip.textContent = mark.dataset.chartTooltip;
+      chartTooltip.hidden = false;
+      const anchor = mark.getBoundingClientRect();
+      const box = chartTooltip.getBoundingClientRect();
+      const left = Math.min(innerWidth - box.width - 8,
+        Math.max(8, anchor.left + (anchor.width - box.width) / 2));
+      const top = anchor.top - box.height >= topbar.offsetHeight
+        ? anchor.top - box.height
+        : Math.min(anchor.bottom, innerHeight - box.height - 8);
+      chartTooltip.style.left = `${left}px`;
+      chartTooltip.style.top = `${Math.max(8, top)}px`;
+    }
+    const findChartMark = (target) => target instanceof Element && target.closest("[data-chart-tooltip]");
+    document.addEventListener("pointerover", (event) => {
+      const mark = findChartMark(event.target);
+      if (event.pointerType === "mouse" && mark && mark !== tooltipMark) showChartTooltip(mark);
+    });
+    document.addEventListener("pointerout", (event) => {
+      if (event.pointerType === "mouse" && tooltipMark && event.target instanceof Element &&
+          (tooltipMark.contains(event.target) || chartTooltip.contains(event.target)) &&
+          !tooltipMark.contains(event.relatedTarget) && !chartTooltip.contains(event.relatedTarget) &&
+          document.activeElement !== tooltipMark) hideChartTooltip();
+    });
+    document.addEventListener("focusin", (event) => {
+      const mark = findChartMark(event.target);
+      if (mark) showChartTooltip(mark);
+      else hideChartTooltip();
+    });
+    document.addEventListener("focusout", (event) => {
+      if (event.target === tooltipMark) hideChartTooltip();
+    });
+    document.addEventListener("click", (event) => {
+      const mark = findChartMark(event.target);
+      if (mark) showChartTooltip(mark);
+      else if (!chartTooltip.contains(event.target)) hideChartTooltip();
+    });
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape") hideChartTooltip();
+      const mark = findChartMark(event.target);
+      if (mark && (event.key === "Enter" || event.key === " ")) {
+        event.preventDefault();
+        showChartTooltip(mark);
+      }
+    });
+    window.addEventListener("scroll", () => {
+      if (!tooltipMark) return;
+      const box = tooltipMark.getBoundingClientRect();
+      if (document.activeElement === tooltipMark && box.bottom > topbar.offsetHeight && box.top < innerHeight) {
+        showChartTooltip(tooltipMark);
+      } else {
+        hideChartTooltip();
+      }
+    }, { passive: true });
+    window.addEventListener("resize", hideChartTooltip);
+
     const filterPanel = document.querySelector("#dashboard-filter-panel");
     filterPanel.open = window.matchMedia("(min-width: 40.01rem)").matches;
     document.querySelectorAll('.topbar a[href^="#"]').forEach((link) => {
@@ -4235,16 +4304,20 @@
         track.setAttribute("role", "img");
         const gapLabel = percentage.format(gap) + "%";
         const tooltip = `${city}, ${state}: mean ${currency.format(mean)}; median ${currency.format(medianPrice)}; gap ${gapLabel}.`;
-        track.title = tooltip;
+        track.dataset.chartTooltip = tooltip;
         track.setAttribute("aria-label", tooltip);
         const meanPosition = mean / axisMax * 100;
         const medianPosition = medianPrice / axisMax * 100;
 
-        const connector = document.createElement("span");
-        connector.className = "dumbbell-connector";
-        connector.style.left = `${Math.min(meanPosition, medianPosition)}%`;
-        connector.style.width = `${Math.abs(meanPosition - medianPosition)}%`;
+        const connector = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+        connector.classList.add("dumbbell-connector");
         connector.setAttribute("aria-hidden", "true");
+        const line = document.createElementNS(connector.namespaceURI, "line");
+        line.setAttribute("x1", `${meanPosition}%`);
+        line.setAttribute("x2", `${medianPosition}%`);
+        line.setAttribute("y1", "14");
+        line.setAttribute("y2", "14");
+        connector.append(line);
 
         const meanPoint = document.createElement("span");
         meanPoint.className = "dumbbell-point mean";
@@ -4256,6 +4329,7 @@
         medianPoint.style.left = `${medianPosition}%`;
         medianPoint.setAttribute("aria-hidden", "true");
         track.append(connector, meanPoint, medianPoint);
+        track.dataset.gapPercent = Math.abs(meanPosition - medianPosition);
 
         const gapValue = document.createElement("span");
         gapValue.className = "dumbbell-gap";
@@ -4264,6 +4338,17 @@
         list.append(row);
       });
       chart.append(list);
+      const spaceClosePoints = () => {
+        const trackWidth = list.querySelector(".dumbbell-track")?.clientWidth || 0;
+        list.querySelectorAll(".dumbbell-track").forEach((track) => {
+          const close = Number(track.dataset.gapPercent) / 100 * trackWidth < 16;
+          track.classList.toggle("close-points", close);
+          const line = track.querySelector("line");
+          line.setAttribute("y1", close ? "8" : "14");
+          line.setAttribute("y2", close ? "20" : "14");
+        });
+      };
+      new ResizeObserver(spaceClosePoints).observe(list);
 
       const axisRow = document.createElement("div");
       axisRow.className = "price-axis-row";
@@ -4397,8 +4482,8 @@
         const width = plot.clientWidth;
         if (!width) return;
         const mobile = width < 560;
-        const leftRankX = mobile ? Math.min(108, width * 0.39) : Math.min(174, width * 0.2);
-        const rightRankX = mobile ? width - 43 : width - 174;
+        const leftRankX = mobile ? 138 : 158;
+        const rightRankX = mobile ? width - 40 : width - 158;
         const lineStartX = leftRankX + 18;
         const lineEndX = rightRankX - 18;
         const top = 43;
@@ -4420,8 +4505,8 @@
           return element;
         };
         addText(2, 18, "City", "slope-heading");
-        addText(leftRankX, 18, "All rows", "slope-heading", "middle");
-        addText(rightRankX, 18, "Valid prices", "slope-heading", "middle");
+        addText(leftRankX, 18, "All rows", "slope-heading", mobile ? "start" : "middle");
+        addText(mobile ? width - 2 : rightRankX, 18, "Valid prices", "slope-heading", mobile ? "end" : "middle");
 
         for (let rank = 1; rank <= summaries.length; rank += 1) {
           const y = top + (rank - 1) * rowGap + 4;
@@ -4443,9 +4528,7 @@
             `Mean, valid prices: ${currencyWithCents.format(summary.meanValid)} (rank ${summary.rankValid})\n` +
             `Ranking change: ${movement.label}.`;
           group.setAttribute("aria-label", tooltip.replaceAll("\n", " "));
-          const title = document.createElementNS(svgNs, "title");
-          title.textContent = tooltip;
-          group.append(title);
+          group.dataset.chartTooltip = tooltip;
 
           const line = document.createElementNS(svgNs, "line");
           line.setAttribute("x1", lineStartX);
@@ -4481,12 +4564,7 @@
           leftLabel.setAttribute("x", 2);
           leftLabel.setAttribute("y", yAll + 4);
           leftLabel.setAttribute("class", "slope-city");
-          leftLabel.setAttribute("fill", movement.color);
           leftLabel.textContent = `${summary.city}, ${summary.state}`;
-          if (mobile) {
-            leftLabel.setAttribute("textLength", Math.max(30, leftRankX - 13));
-            leftLabel.setAttribute("lengthAdjust", "spacingAndGlyphs");
-          }
           group.append(leftLabel);
 
           if (!mobile) {
@@ -4494,7 +4572,6 @@
             rightLabel.setAttribute("x", rightRankX + 14);
             rightLabel.setAttribute("y", yValid + 4);
             rightLabel.setAttribute("class", "slope-city");
-            rightLabel.setAttribute("fill", movement.color);
             rightLabel.textContent = `${summary.city}, ${summary.state}`;
             group.append(rightLabel);
           }
@@ -4555,11 +4632,12 @@
       document.querySelector("#q3-results").replaceChildren(chart, tableHeading, tableWrap);
 
       drawSlopeChart();
-      let resizeTimer;
-      window.addEventListener("resize", () => {
-        window.clearTimeout(resizeTimer);
-        resizeTimer = window.setTimeout(drawSlopeChart, 100);
-      });
+      let plotWidth = plot.clientWidth;
+      new ResizeObserver(() => {
+        if (plot.clientWidth === plotWidth) return;
+        plotWidth = plot.clientWidth;
+        drawSlopeChart();
+      }).observe(plot);
     }
 
     const q4Percentage = new Intl.NumberFormat("en-US", {
@@ -4699,7 +4777,7 @@
           `${summary.university}; 2024 median sale price: ${currencyWithCents.format(summary.median2024)}; ` +
           `2025 median sale price: ${currencyWithCents.format(summary.median2025)}; ` +
           `percentage change: ${changeLabel}.`;
-        track.title = tooltip;
+        track.dataset.chartTooltip = tooltip;
         track.setAttribute("aria-label", tooltip);
 
         const zero = document.createElement("span");
@@ -4921,7 +4999,7 @@
         dot.className = "q6-dot";
         dot.tabIndex = 0;
         dot.setAttribute("role", "img");
-        dot.title = tooltip;
+        dot.dataset.chartTooltip = tooltip;
         dot.setAttribute("aria-label", tooltip);
         track.append(dot);
 
@@ -5091,7 +5169,7 @@
         mark.className = "q5-mark";
         mark.tabIndex = 0;
         mark.setAttribute("role", "img");
-        mark.title = tooltip;
+        mark.dataset.chartTooltip = tooltip;
         mark.setAttribute("aria-label", tooltip);
         mark.setAttribute("aria-hidden", "false");
         const value = document.createElement("span");
@@ -5322,7 +5400,7 @@
               `${summary.city}, ${summary.state}; exactly ${beds} ${beds === 1 ? "bedroom" : "bedrooms"}; ` +
               `median sale price: ${formatQ7Currency(summary.median)}; ` +
               `number of sales: ${summary.count.toLocaleString("en-US")}.`;
-            track.title = tooltip;
+            track.dataset.chartTooltip = tooltip;
             track.setAttribute("aria-label", tooltip);
             const fill = document.createElement("span");
             fill.className = "q7-fill";
@@ -5579,7 +5657,7 @@
             const tooltip =
               `${summary.city}, ${summary.state}; median days on market: ${formatDays(summary.median)}; ` +
               `number of sales used: ${summary.count.toLocaleString("en-US")}.`;
-            track.title = tooltip;
+            track.dataset.chartTooltip = tooltip;
             track.setAttribute("aria-label", tooltip);
             const fill = document.createElement("span");
             fill.className = "q8-fill";
@@ -5847,7 +5925,7 @@
           const tooltip =
             `${cityLabel}; ${year}; ${monthNames[index]}; ${count.toLocaleString("en-US")} ` +
             `${count === 1 ? "sale" : "sales"}.`;
-          barArea.title = tooltip;
+          barArea.dataset.chartTooltip = tooltip;
           barArea.setAttribute("aria-label", tooltip);
 
           const bar = document.createElement("span");
@@ -6140,7 +6218,7 @@
             const tooltip =
               `${index} to less than ${index + 1} miles; ` +
               `${count.toLocaleString("en-US")} ${count === 1 ? "sale" : "sales"}.`;
-            bin.title = tooltip;
+            bin.dataset.chartTooltip = tooltip;
             bin.setAttribute("aria-label", tooltip);
 
             const bar = document.createElement("span");
@@ -6606,6 +6684,7 @@
       const updateMapSelection = () => {
         mapMarkers.forEach((marker, key) => {
           const selected = state.city === key;
+          marker.getElement()?.setAttribute("aria-pressed", String(selected));
           marker.setStyle({
             radius: selected ? 9 : 7,
             color: selected ? themeColor("--map-selected-line") : themeColor("--map-marker-line"),
@@ -6673,6 +6752,10 @@
             attribution: '<a href="https://github.com/topojson/us-atlas">U.S. state boundaries</a> © Mike Bostock, us-atlas'
           }).addTo(cityMap);
           cityMap.fitBounds([[24, -125], [50, -66]], { padding: [12, 12], maxZoom: 4 });
+          const selectMapCity = (key) => {
+            state.city = key;
+            update();
+          };
           locatedCities.forEach(([key, city]) => {
             const label = `${city.city}, ${city.state}`;
             const marker = L.circleMarker([city.latitude, city.longitude], {
@@ -6685,8 +6768,43 @@
             });
             marker.bindTooltip(label, { direction: "top", offset: [0, -7] });
             marker.on("click", () => {
-              state.city = key;
-              update();
+              const point = cityMap.latLngToContainerPoint(marker.getLatLng());
+              const nearby = [...mapMarkers].filter(([, candidate]) =>
+                point.distanceTo(cityMap.latLngToContainerPoint(candidate.getLatLng())) <= 24
+              );
+              if (nearby.length === 1) {
+                selectMapCity(key);
+                return;
+              }
+
+              const choices = document.createElement("div");
+              choices.className = "map-city-choices";
+              const heading = document.createElement("strong");
+              heading.textContent = "Choose a nearby city";
+              choices.append(heading);
+              const popup = L.popup({ maxWidth: 220, className: "map-city-popup" })
+                .setLatLng(marker.getLatLng()).setContent(choices);
+              nearby.forEach(([cityKey, candidate]) => {
+                const button = document.createElement("button");
+                button.type = "button";
+                button.textContent = candidate.getTooltip().getContent();
+                button.addEventListener("click", () => {
+                  cityMap.closePopup(popup);
+                  selectMapCity(cityKey);
+                  candidate.getElement()?.focus({ preventScroll: true });
+                });
+                choices.append(button);
+              });
+              choices.addEventListener("keydown", (event) => {
+                if (event.key === "Escape") {
+                  event.stopPropagation();
+                  cityMap.closePopup(popup);
+                  marker.getElement()?.focus({ preventScroll: true });
+                }
+              });
+              marker.closeTooltip();
+              popup.openOn(cityMap);
+              choices.querySelector("button").focus({ preventScroll: true });
             });
             marker.on("add", () => {
               const element = marker.getElement();
@@ -6694,10 +6812,12 @@
               element.setAttribute("role", "button");
               element.setAttribute("aria-label", `Select ${label}`);
               element.setAttribute("tabindex", "0");
+              element.addEventListener("focus", () => marker.openTooltip());
+              element.addEventListener("blur", () => marker.closeTooltip());
               element.addEventListener("keydown", (event) => {
                 if (event.key === "Enter" || event.key === " ") {
                   event.preventDefault();
-                  marker.fire("click");
+                  selectMapCity(key);
                 }
               });
             });
@@ -6840,9 +6960,51 @@
           ["medianDays", "Median days on market"],
           ["medianDistance", "Median distance to campus"]
         ];
+        const sortIcon = (direction) => {
+          const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+          svg.setAttribute("viewBox", "0 0 16 16");
+          svg.setAttribute("class", "dashboard-sort-icon");
+          svg.setAttribute("aria-hidden", "true");
+          const path = document.createElementNS(svg.namespaceURI, "path");
+          const up = "M4 6l4-4 4 4";
+          const down = "M4 10l4 4 4-4";
+          path.setAttribute("d", direction === "ascending" ? up : direction === "descending" ? down : up + down);
+          svg.append(path);
+          return svg;
+        };
+        const sortControls = document.createElement("div");
+        sortControls.className = "dashboard-summary-sort";
+        const sortLabel = document.createElement("label");
+        sortLabel.htmlFor = "dashboard-summary-sort-by";
+        sortLabel.textContent = "Sort by";
+        const sortSelect = document.createElement("select");
+        sortSelect.id = sortLabel.htmlFor;
+        const directionButton = document.createElement("button");
+        directionButton.type = "button";
+        directionButton.id = "dashboard-summary-direction";
+        directionButton.append(sortIcon(summarySortDirection), summarySortDirection === "ascending" ? "Ascending" : "Descending");
+        const changeSort = (key) => {
+          if (summarySortKey === key) {
+            summarySortDirection = summarySortDirection === "ascending" ? "descending" : "ascending";
+          } else {
+            summarySortKey = key;
+            summarySortDirection = key === "city" ? "ascending" : "descending";
+          }
+          renderCitySummary(matches);
+        };
+        sortSelect.addEventListener("change", () => {
+          changeSort(sortSelect.value);
+          document.getElementById(sortSelect.id).focus();
+        });
+        directionButton.addEventListener("click", () => {
+          changeSort(summarySortKey);
+          document.getElementById(directionButton.id).focus();
+        });
+        sortControls.append(sortLabel, sortSelect, directionButton);
         const head = document.createElement("thead");
         const headingRow = document.createElement("tr");
         columns.forEach(([key, label]) => {
+          sortSelect.add(new Option(label, key, false, key === summarySortKey));
           const heading = document.createElement("th");
           heading.scope = "col";
           const active = summarySortKey === key;
@@ -6854,21 +7016,11 @@
           button.setAttribute("aria-label", `Sort by ${label}${active ? `, ${summarySortDirection}` : ""}`);
           const title = document.createElement("span");
           title.textContent = label;
-          const icon = document.createElement("span");
-          icon.className = "dashboard-sort-icon";
-          icon.setAttribute("aria-hidden", "true");
-          icon.textContent = active
-            ? summarySortDirection === "ascending" ? "↑" : "↓"
-            : "↕";
-          button.append(title, icon);
+          button.id = `summary-sort-${key}`;
+          button.append(title, sortIcon(active ? summarySortDirection : "none"));
           button.addEventListener("click", () => {
-            if (summarySortKey === key) {
-              summarySortDirection = summarySortDirection === "ascending" ? "descending" : "ascending";
-            } else {
-              summarySortKey = key;
-              summarySortDirection = key === "city" ? "ascending" : "descending";
-            }
-            renderCitySummary(matches);
+            changeSort(key);
+            document.getElementById(button.id).focus();
           });
           heading.append(button);
           headingRow.append(heading);
@@ -6906,7 +7058,7 @@
         table.append(body);
         const wrapper = document.createElement("div");
         wrapper.className = "dashboard-summary-wrap";
-        wrapper.append(table);
+        wrapper.append(sortControls, table);
         document.querySelector("#dashboard-city-summary").replaceChildren(wrapper);
       };
 
@@ -7011,6 +7163,7 @@
       render();
       saveUrlState();
       initializeCityMap();
+      setStatus();
       if (parsedUrl.invalid) {
         setStatus("Some invalid dashboard URL filters were ignored; the available defaults are shown.");
       }
@@ -7265,6 +7418,9 @@
       const status = document.querySelector("#status");
       status.className = "status error";
       status.textContent = `The sales data could not be loaded: ${error.message}`;
+      const dashboardStatus = document.querySelector("#dashboard-status");
+      dashboardStatus.classList.add("error");
+      dashboardStatus.textContent = status.textContent;
       const q7Status = document.querySelector("#q7-status");
       q7Status.className = "status error";
       q7Status.textContent = `The sales data could not be loaded for Q7: ${error.message}`;
