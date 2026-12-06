@@ -1875,13 +1875,318 @@
       font-size: 1.2rem;
     }
 
+    .dashboard-method {
+      margin: 0.75rem 0 0;
+      color: var(--muted);
+    }
+
+    .dashboard-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.65rem;
+      margin-top: 1rem;
+    }
+
+    .dashboard-actions button {
+      min-height: 2.75rem;
+      padding: 0.55rem 0.9rem;
+      border: 1px solid #aeb9c9;
+      border-radius: 0.4rem;
+      color: var(--ink);
+      background: var(--surface);
+      font: inherit;
+      font-weight: 650;
+      cursor: pointer;
+    }
+
+    .dashboard-actions button:focus-visible,
+    .dashboard-field input:focus-visible,
+    .dashboard-field select:focus-visible,
+    .dashboard-range-slider input:focus-visible {
+      outline: 3px solid #77a6ef;
+      outline-offset: 2px;
+    }
+
+    .dashboard-actions button:hover {
+      border-color: var(--accent);
+    }
+
+    .dashboard-filters {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0.85rem 1rem;
+      margin: 1rem 0 0;
+      padding: 1rem;
+      border: 1px solid var(--line);
+      border-radius: 0.75rem;
+      background: var(--surface);
+    }
+
+    .dashboard-field {
+      min-width: 0;
+    }
+
+    .dashboard-field label,
+    .dashboard-distance-label {
+      display: block;
+      margin-bottom: 0.35rem;
+      font-weight: 650;
+    }
+
+    .dashboard-field input,
+    .dashboard-field select {
+      width: 100%;
+      min-width: 0;
+      min-height: 2.75rem;
+      padding: 0.5rem 0.65rem;
+      border: 1px solid #aeb9c9;
+      border-radius: 0.4rem;
+      color: var(--ink);
+      background: var(--surface);
+      font: inherit;
+    }
+
+    .dashboard-distance {
+      grid-column: 1 / -1;
+    }
+
+    .dashboard-distance-label {
+      margin-bottom: 0;
+    }
+
+    .dashboard-range-inputs {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.75rem 1rem;
+      margin-top: 0.3rem;
+    }
+
+    .dashboard-range-slider {
+      --range-left: 0%;
+      --range-right: 100%;
+      position: relative;
+      height: 2.5rem;
+      margin: 0 0.25rem;
+    }
+
+    .dashboard-range-slider::before {
+      position: absolute;
+      top: 1.08rem;
+      right: 0;
+      left: 0;
+      height: 0.35rem;
+      border-radius: 999px;
+      background: linear-gradient(
+        to right,
+        #d9e0ea var(--range-left),
+        var(--accent) var(--range-left),
+        var(--accent) var(--range-right),
+        #d9e0ea var(--range-right)
+      );
+      content: "";
+    }
+
+    .dashboard-range-slider input[type="range"] {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 2.5rem;
+      margin: 0;
+      appearance: none;
+      background: transparent;
+      pointer-events: none;
+    }
+
+    .dashboard-range-slider input[type="range"]::-webkit-slider-runnable-track {
+      height: 0.35rem;
+      background: transparent;
+    }
+
+    .dashboard-range-slider input[type="range"]::-moz-range-track {
+      height: 0.35rem;
+      background: transparent;
+    }
+
+    .dashboard-range-slider input[type="range"]::-webkit-slider-thumb {
+      width: 1.15rem;
+      height: 1.15rem;
+      margin-top: -0.4rem;
+      appearance: none;
+      border: 2px solid var(--surface);
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 0 1px var(--accent);
+      cursor: grab;
+      pointer-events: auto;
+    }
+
+    .dashboard-range-slider input[type="range"]::-moz-range-thumb {
+      width: 0.9rem;
+      height: 0.9rem;
+      border: 2px solid var(--surface);
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 0 1px var(--accent);
+      cursor: grab;
+      pointer-events: auto;
+    }
+
+    .dashboard-distance-help {
+      margin: 0.35rem 0 0;
+      color: var(--muted);
+      font-size: 0.875rem;
+    }
+
+    .dashboard-status {
+      min-height: 1.5rem;
+      margin: 0.65rem 0 0;
+      color: var(--muted);
+    }
+
+    .dashboard-status.error {
+      color: #a12020;
+      font-weight: 650;
+    }
+
+    .dashboard-kpis {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 0.75rem;
+      margin-top: 1rem;
+    }
+
+    .dashboard-kpi {
+      min-width: 0;
+      padding: 0.9rem;
+      border: 1px solid var(--line);
+      border-radius: 0.65rem;
+      background: var(--surface);
+    }
+
+    .dashboard-kpi span {
+      display: block;
+      color: var(--muted);
+      font-size: 0.85rem;
+    }
+
+    .dashboard-kpi output {
+      display: block;
+      margin-top: 0.25rem;
+      font-size: clamp(1.05rem, 2.5vw, 1.45rem);
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      overflow-wrap: anywhere;
+    }
+
+    .dashboard-chart {
+      margin: 1rem 0 0;
+      padding: 1.25rem;
+      border: 1px solid var(--line);
+      border-radius: 0.75rem;
+      background: var(--surface);
+      box-shadow: 0 0.5rem 1.5rem rgb(23 32 51 / 6%);
+    }
+
+    .dashboard-chart figcaption {
+      margin-bottom: 0.4rem;
+      font-weight: 650;
+    }
+
+    .dashboard-chart-axis-label {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.8rem;
+    }
+
+    .dashboard-bars {
+      display: grid;
+      gap: 0.35rem;
+      margin: 0.65rem 0 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .dashboard-bar-row {
+      display: grid;
+      grid-template-columns: minmax(6rem, 1fr) minmax(2rem, 2fr) minmax(3rem, auto);
+      gap: 0.75rem;
+      align-items: center;
+      min-width: 0;
+    }
+
+    .dashboard-bar-city {
+      min-width: 0;
+      overflow-wrap: anywhere;
+    }
+
+    .dashboard-bar-track {
+      height: 0.9rem;
+      overflow: hidden;
+      border-radius: 999px;
+      background: #e7ebf1;
+    }
+
+    .dashboard-bar-fill {
+      display: block;
+      height: 100%;
+      border-radius: inherit;
+      background: var(--accent);
+    }
+
+    .dashboard-bar-count {
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .dashboard-no-results {
+      margin: 0.75rem 0 0;
+      padding: 1rem;
+      border-left: 4px solid var(--accent);
+      background: #eaf1fc;
+    }
+
     @media (max-width: 40rem) {
       main {
         padding-top: 2rem;
       }
 
-      .chart, .dumbbell-chart, .slope-chart, .q4-chart, .q5-chart, .q7-chart, .q8-chart, .q9-chart, .q10-chart {
+      .chart, .dumbbell-chart, .slope-chart, .q4-chart, .q5-chart, .q7-chart, .q8-chart, .q9-chart, .q10-chart, .dashboard-chart {
         padding: 1rem;
+      }
+
+      .dashboard-filters {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        padding: 0.8rem;
+      }
+
+      .dashboard-distance {
+        grid-column: 1 / -1;
+      }
+
+      .dashboard-kpis {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .dashboard-bar-row {
+        grid-template-columns: minmax(0, 1fr) auto;
+        grid-template-rows: auto auto;
+        gap: 0.15rem 0.5rem;
+        font-size: 0.8rem;
+      }
+
+      .dashboard-bar-city {
+        grid-column: 1;
+        grid-row: 1;
+      }
+
+      .dashboard-bar-track {
+        grid-column: 1;
+        grid-row: 2;
+      }
+
+      .dashboard-bar-count {
+        grid-column: 2;
+        grid-row: 1 / 3;
       }
 
       .q6-chart {
@@ -2528,6 +2833,18 @@
         grid-template-columns: minmax(0, 1fr);
       }
 
+      .dashboard-filters {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .dashboard-distance {
+        grid-column: auto;
+      }
+
+      .dashboard-range-inputs {
+        gap: 0.65rem;
+      }
+
       .q10-field:first-child {
         grid-column: auto;
       }
@@ -2624,6 +2941,125 @@
         grouped by city and state.
       </p>
     </header>
+
+    <section aria-labelledby="dashboard-heading">
+      <h2 id="dashboard-heading">Interactive Market Explorer</h2>
+      <p class="intro">
+        Explore completed sales with a shared set of filters. The dashboard uses sale prices from
+        $10,000 to $5,000,000, inclusive; these filters do not change Q1–Q10 or Insights.
+      </p>
+      <p class="dashboard-method">
+        Bedrooms are an exact count. Days on market is contract date minus list date when both dates
+        are valid. Distance uses <code>miles_to_campus</code>. Blank feature values are Unknown,
+        not No. By default, sales with missing distances remain included; when the distance range
+        is narrowed below the dataset's full observed range, only sales with known distances in
+        the inclusive range qualify.
+      </p>
+      <div class="dashboard-filters" aria-label="Market filters">
+        <div class="dashboard-field">
+          <label for="dashboard-city">City and state</label>
+          <select id="dashboard-city" disabled>
+            <option value="all">Loading cities…</option>
+          </select>
+        </div>
+        <div class="dashboard-field">
+          <label for="dashboard-year">Sale year</label>
+          <select id="dashboard-year" disabled>
+            <option value="all">Loading years…</option>
+          </select>
+        </div>
+        <div class="dashboard-field">
+          <label for="dashboard-bedrooms">Number of bedrooms (exact count)</label>
+          <select id="dashboard-bedrooms" disabled>
+            <option value="any">Loading bedroom counts…</option>
+          </select>
+        </div>
+        <div class="dashboard-field">
+          <label for="dashboard-min-price">Minimum sale price</label>
+          <input id="dashboard-min-price" type="number" min="10000" max="5000000" step="1"
+            inputmode="numeric" aria-describedby="dashboard-price-help">
+        </div>
+        <div class="dashboard-field">
+          <label for="dashboard-max-price">Maximum sale price</label>
+          <input id="dashboard-max-price" type="number" min="10000" max="5000000" step="1"
+            inputmode="numeric" aria-describedby="dashboard-price-help">
+        </div>
+        <div class="dashboard-field">
+          <label for="dashboard-garage">Garage</label>
+          <select id="dashboard-garage">
+            <option value="any">Any</option>
+            <option value="yes">Yes</option>
+            <option value="no">No</option>
+            <option value="unknown">Unknown</option>
+          </select>
+        </div>
+        <div class="dashboard-field">
+          <label for="dashboard-basement">Basement</label>
+          <select id="dashboard-basement">
+            <option value="any">Any</option>
+            <option value="yes">Yes</option>
+            <option value="no">No</option>
+            <option value="unknown">Unknown</option>
+          </select>
+        </div>
+        <div class="dashboard-field">
+          <label for="dashboard-fireplace">Fireplace</label>
+          <select id="dashboard-fireplace">
+            <option value="any">Any</option>
+            <option value="yes">Yes</option>
+            <option value="no">No</option>
+            <option value="unknown">Unknown</option>
+          </select>
+        </div>
+        <div class="dashboard-distance">
+          <span class="dashboard-distance-label">Distance to campus (miles)</span>
+          <div class="dashboard-range-slider" id="dashboard-distance-slider">
+            <input id="dashboard-min-distance-slider" type="range" aria-label="Minimum distance to campus">
+            <input id="dashboard-max-distance-slider" type="range" aria-label="Maximum distance to campus">
+          </div>
+          <div class="dashboard-range-inputs">
+            <div class="dashboard-field">
+              <label for="dashboard-min-distance">Minimum distance (miles)</label>
+              <input id="dashboard-min-distance" type="number" step="0.1" inputmode="decimal"
+                aria-describedby="dashboard-distance-help">
+            </div>
+            <div class="dashboard-field">
+              <label for="dashboard-max-distance">Maximum distance (miles)</label>
+              <input id="dashboard-max-distance" type="number" step="0.1" inputmode="decimal"
+                aria-describedby="dashboard-distance-help">
+            </div>
+          </div>
+          <p id="dashboard-distance-help" class="dashboard-distance-help"></p>
+        </div>
+      </div>
+      <p id="dashboard-price-help" class="dashboard-distance-help">
+        Enter whole-dollar limits within $10,000–$5,000,000; both limits are inclusive.
+      </p>
+      <div class="dashboard-actions">
+        <button id="dashboard-reset" type="button">Reset Filters</button>
+        <button id="dashboard-copy-link" type="button">Copy Link</button>
+      </div>
+      <p id="dashboard-status" class="dashboard-status" role="status" aria-live="polite"></p>
+      <div class="dashboard-kpis" aria-label="Filtered market statistics">
+        <div class="dashboard-kpi">
+          <span>Median sale price</span>
+          <output id="dashboard-median-price">—</output>
+        </div>
+        <div class="dashboard-kpi">
+          <span>Number of sales</span>
+          <output id="dashboard-sales-count">—</output>
+        </div>
+        <div class="dashboard-kpi">
+          <span>Median days on market</span>
+          <output id="dashboard-median-days">—</output>
+        </div>
+        <div class="dashboard-kpi">
+          <span>Median distance to campus</span>
+          <output id="dashboard-median-distance">—</output>
+        </div>
+      </div>
+      <div id="dashboard-chart"></div>
+    </section>
 
     <section aria-labelledby="q1-heading">
       <h2 id="q1-heading">Q1</h2>
@@ -5289,11 +5725,398 @@
         "excluded from both calculations.";
     }
 
+    function isDashboardDate(value) {
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(value)) return false;
+      const [year, month, day] = value.split("-").map(Number);
+      const timestamp = Date.UTC(year, month - 1, day);
+      return new Date(timestamp).toISOString().slice(0, 10) === value;
+    }
+
+    function dashboardFlag(value) {
+      if (value === "1") return "yes";
+      if (value === "0") return "no";
+      return "unknown";
+    }
+
+    function isDashboardDistanceStep(value) {
+      return Math.abs(value * 10 - Math.round(value * 10)) < 1e-8;
+    }
+
+    function filterDashboardSales(sales, state, distanceDomain) {
+      const distanceIsRestricted =
+        state.minDistance > distanceDomain.minimum || state.maxDistance < distanceDomain.maximum;
+
+      return sales.filter((sale) => {
+        const price = sale.sale_price === "" ? NaN : Number(sale.sale_price);
+        const distance = sale.miles_to_campus === "" ? NaN : Number(sale.miles_to_campus);
+        if (!Number.isSafeInteger(price) || price < state.minPrice || price > state.maxPrice) {
+          return false;
+        }
+        if (state.city !== "all" && `${sale.city}|${sale.state}` !== state.city) return false;
+        if (state.year !== "all" && sale.sale_date.slice(0, 4) !== state.year) return false;
+        if (state.beds !== "any" && Number(sale.beds) !== Number(state.beds)) return false;
+        if (distanceIsRestricted &&
+            (!Number.isFinite(distance) || distance < state.minDistance || distance > state.maxDistance)) {
+          return false;
+        }
+        if (Number.isFinite(distance) &&
+            (distance < state.minDistance || distance > state.maxDistance)) {
+          return false;
+        }
+        return ["garage", "basement", "fireplace"].every((feature) =>
+          state[feature] === "any" || dashboardFlag(sale[`has_${feature}`]) === state[feature]
+        );
+      });
+    }
+
+    function initializeDashboard(sales) {
+      const cities = new Map();
+      const years = new Set();
+      const bedrooms = new Set();
+      const distances = [];
+      sales.forEach((sale) => {
+        cities.set(`${sale.city}|${sale.state}`, { city: sale.city, state: sale.state });
+        if (isDashboardDate(sale.sale_date)) years.add(sale.sale_date.slice(0, 4));
+        const beds = Number(sale.beds);
+        if (Number.isInteger(beds)) bedrooms.add(beds);
+        const distance = sale.miles_to_campus === "" ? NaN : Number(sale.miles_to_campus);
+        if (Number.isFinite(distance) && distance >= 0) distances.push(distance);
+      });
+      if (!distances.length) throw new Error("No valid miles_to_campus values are available.");
+
+      const distanceDomain = {
+        minimum: Math.min(...distances),
+        maximum: Math.max(...distances)
+      };
+      const citySelect = document.querySelector("#dashboard-city");
+      const yearSelect = document.querySelector("#dashboard-year");
+      const bedroomSelect = document.querySelector("#dashboard-bedrooms");
+      const cityOptions = [...cities.entries()].sort((a, b) =>
+        a[1].city.localeCompare(b[1].city) || a[1].state.localeCompare(b[1].state)
+      );
+      citySelect.replaceChildren(new Option("All Cities", "all"));
+      cityOptions.forEach(([key, city]) =>
+        citySelect.add(new Option(`${city.city}, ${city.state}`, key))
+      );
+      yearSelect.replaceChildren(new Option("All Years", "all"));
+      [...years].sort().forEach((year) => yearSelect.add(new Option(year, year)));
+      bedroomSelect.replaceChildren(new Option("Any", "any"));
+      [...bedrooms].sort((a, b) => a - b).forEach((beds) =>
+        bedroomSelect.add(new Option(String(beds), String(beds)))
+      );
+      citySelect.disabled = false;
+      yearSelect.disabled = false;
+      bedroomSelect.disabled = false;
+
+      const minimumDistanceSlider = document.querySelector("#dashboard-min-distance-slider");
+      const maximumDistanceSlider = document.querySelector("#dashboard-max-distance-slider");
+      [minimumDistanceSlider, maximumDistanceSlider].forEach((slider) => {
+        slider.min = String(distanceDomain.minimum);
+        slider.max = String(distanceDomain.maximum);
+        slider.step = "0.1";
+      });
+      const minimumDistanceInput = document.querySelector("#dashboard-min-distance");
+      const maximumDistanceInput = document.querySelector("#dashboard-max-distance");
+      [minimumDistanceInput, maximumDistanceInput].forEach((input) => {
+        input.min = String(distanceDomain.minimum);
+        input.max = String(distanceDomain.maximum);
+        input.step = "0.1";
+      });
+      document.querySelector("#dashboard-distance-help").textContent =
+        `Available range: ${distanceDomain.minimum.toFixed(1)}–${distanceDomain.maximum.toFixed(1)} miles. ` +
+        "The default range includes sales with missing distances; narrowing it excludes sales without a known distance.";
+
+      const defaults = {
+        city: "all",
+        year: "all",
+        beds: "any",
+        minPrice: PRICE_FLOOR,
+        maxPrice: PRICE_CEILING,
+        minDistance: distanceDomain.minimum,
+        maxDistance: distanceDomain.maximum,
+        garage: "any",
+        basement: "any",
+        fireplace: "any"
+      };
+      const validFeatures = new Set(["any", "yes", "no", "unknown"]);
+      let state = { ...defaults };
+
+      const loadUrlState = () => {
+        const params = new URLSearchParams(window.location.search);
+        let invalid = false;
+        const readChoice = (key, allowed, fallback) => {
+          const value = params.get(key);
+          if (value === null) return fallback;
+          if (allowed.has(value)) return value;
+          invalid = true;
+          return fallback;
+        };
+        const readNumber = (key, fallback, isValid) => {
+          const raw = params.get(key);
+          if (raw === null) return fallback;
+          const value = Number(raw);
+          if (raw.trim() !== "" && Number.isFinite(value) && isValid(value)) return value;
+          invalid = true;
+          return fallback;
+        };
+        const next = {
+          city: readChoice("city", new Set(["all", ...cities.keys()]), defaults.city),
+          year: readChoice("year", new Set(["all", ...years]), defaults.year),
+          beds: readChoice("beds", new Set(["any", ...[...bedrooms].map(String)]), defaults.beds),
+          minPrice: readNumber("minPrice", defaults.minPrice,
+            (value) => Number.isSafeInteger(value) && value >= PRICE_FLOOR && value <= PRICE_CEILING),
+          maxPrice: readNumber("maxPrice", defaults.maxPrice,
+            (value) => Number.isSafeInteger(value) && value >= PRICE_FLOOR && value <= PRICE_CEILING),
+          minDistance: readNumber("minDistance", defaults.minDistance,
+            (value) => value >= distanceDomain.minimum && value <= distanceDomain.maximum &&
+              isDashboardDistanceStep(value)),
+          maxDistance: readNumber("maxDistance", defaults.maxDistance,
+            (value) => value >= distanceDomain.minimum && value <= distanceDomain.maximum &&
+              isDashboardDistanceStep(value)),
+          garage: readChoice("garage", validFeatures, defaults.garage),
+          basement: readChoice("basement", validFeatures, defaults.basement),
+          fireplace: readChoice("fireplace", validFeatures, defaults.fireplace)
+        };
+        if (next.minPrice > next.maxPrice) {
+          next.minPrice = defaults.minPrice;
+          next.maxPrice = defaults.maxPrice;
+          invalid = true;
+        }
+        if (next.minDistance > next.maxDistance) {
+          next.minDistance = defaults.minDistance;
+          next.maxDistance = defaults.maxDistance;
+          invalid = true;
+        }
+        return { state: next, invalid };
+      };
+
+      const saveUrlState = () => {
+        const url = new URL(window.location.href);
+        Object.entries(state).forEach(([key, value]) => url.searchParams.set(key, String(value)));
+        window.history.replaceState(window.history.state, "", url);
+      };
+
+      const updateSliderTrack = () => {
+        const span = distanceDomain.maximum - distanceDomain.minimum || 1;
+        const left = (state.minDistance - distanceDomain.minimum) / span * 100;
+        const right = (state.maxDistance - distanceDomain.minimum) / span * 100;
+        document.querySelector("#dashboard-distance-slider")
+          .style.setProperty("--range-left", `${left}%`);
+        document.querySelector("#dashboard-distance-slider")
+          .style.setProperty("--range-right", `${right}%`);
+      };
+
+      const syncControls = () => {
+        citySelect.value = state.city;
+        yearSelect.value = state.year;
+        bedroomSelect.value = state.beds;
+        document.querySelector("#dashboard-min-price").value = String(state.minPrice);
+        document.querySelector("#dashboard-max-price").value = String(state.maxPrice);
+        minimumDistanceInput.value = String(state.minDistance);
+        maximumDistanceInput.value = String(state.maxDistance);
+        minimumDistanceSlider.value = String(state.minDistance);
+        maximumDistanceSlider.value = String(state.maxDistance);
+        ["garage", "basement", "fireplace"].forEach((feature) => {
+          document.querySelector(`#dashboard-${feature}`).value = state[feature];
+        });
+        updateSliderTrack();
+      };
+
+      const setStatus = (message = "", isError = false) => {
+        const status = document.querySelector("#dashboard-status");
+        status.textContent = message;
+        status.classList.toggle("error", isError);
+      };
+
+      const render = () => {
+        const matches = filterDashboardSales(sales, state, distanceDomain);
+        const prices = matches.map((sale) => Number(sale.sale_price)).filter(Number.isFinite);
+        const daysOnMarket = matches
+          .filter((sale) => isDashboardDate(sale.list_date) && isDashboardDate(sale.contract_date))
+          .map((sale) => daysBetweenDates(sale.list_date, sale.contract_date));
+        const validDistances = matches
+          .map((sale) => sale.miles_to_campus === "" ? NaN : Number(sale.miles_to_campus))
+          .filter((distance) => Number.isFinite(distance) && distance >= 0);
+
+        document.querySelector("#dashboard-sales-count").textContent =
+          matches.length.toLocaleString("en-US");
+        document.querySelector("#dashboard-median-price").textContent =
+          prices.length ? currency.format(median(prices)) : "—";
+        document.querySelector("#dashboard-median-days").textContent =
+          daysOnMarket.length ? `${dashboardNumber.format(median(daysOnMarket))} days` : "—";
+        document.querySelector("#dashboard-median-distance").textContent =
+          validDistances.length ? `${dashboardNumber.format(median(validDistances))} miles` : "—";
+
+        const chart = document.createElement("figure");
+        chart.className = "dashboard-chart";
+        const caption = document.createElement("figcaption");
+        caption.textContent = "Matching sales by city";
+        chart.append(caption);
+        const axisLabel = document.createElement("p");
+        axisLabel.className = "dashboard-chart-axis-label";
+        axisLabel.textContent = "Number of matching sales";
+        chart.append(axisLabel);
+        if (!matches.length) {
+          const empty = document.createElement("p");
+          empty.className = "dashboard-no-results";
+          empty.textContent = "No sales match these filters. Try broadening one or more selections.";
+          chart.append(empty);
+        } else {
+          const byCity = new Map();
+          matches.forEach((sale) => {
+            const key = `${sale.city}|${sale.state}`;
+            byCity.set(key, (byCity.get(key) || 0) + 1);
+          });
+          const summaries = [...byCity.entries()].map(([key, count]) => {
+            const city = cities.get(key);
+            return { ...city, count };
+          }).sort((a, b) => b.count - a.count ||
+            a.city.localeCompare(b.city) || a.state.localeCompare(b.state));
+          const maximum = Math.max(...summaries.map(({ count }) => count));
+          const bars = document.createElement("ol");
+          bars.className = "dashboard-bars";
+          summaries.forEach(({ city, state: cityState, count }) => {
+            const row = document.createElement("li");
+            row.className = "dashboard-bar-row";
+            row.title = `${city}, ${cityState}: ${count.toLocaleString("en-US")} matching sales`;
+            const label = document.createElement("span");
+            label.className = "dashboard-bar-city";
+            label.textContent = `${city}, ${cityState}`;
+            const track = document.createElement("span");
+            track.className = "dashboard-bar-track";
+            const fill = document.createElement("span");
+            fill.className = "dashboard-bar-fill";
+            fill.style.width = `${count / maximum * 100}%`;
+            track.append(fill);
+            const value = document.createElement("span");
+            value.className = "dashboard-bar-count";
+            value.textContent = count.toLocaleString("en-US");
+            row.append(label, track, value);
+            bars.append(row);
+          });
+          chart.append(bars);
+        }
+        document.querySelector("#dashboard-chart").replaceChildren(chart);
+      };
+
+      const update = () => {
+        syncControls();
+        render();
+        saveUrlState();
+        setStatus();
+      };
+
+      const parsedUrl = loadUrlState();
+      state = parsedUrl.state;
+      syncControls();
+      render();
+      saveUrlState();
+      if (parsedUrl.invalid) {
+        setStatus("Some invalid dashboard URL filters were ignored; the available defaults are shown.");
+      }
+
+      ["city", "year", "bedrooms", "garage", "basement", "fireplace"].forEach((control) => {
+        const field = document.querySelector(`#dashboard-${control}`);
+        const stateKey = control === "bedrooms" ? "beds" : control;
+        field.addEventListener("change", () => {
+          state[stateKey] = field.value;
+          update();
+        });
+      });
+
+      const updatePriceRange = () => {
+        const minimum = Number(document.querySelector("#dashboard-min-price").value);
+        const maximum = Number(document.querySelector("#dashboard-max-price").value);
+        if (!Number.isSafeInteger(minimum) || !Number.isSafeInteger(maximum) ||
+            minimum < PRICE_FLOOR || minimum > PRICE_CEILING ||
+            maximum < PRICE_FLOOR || maximum > PRICE_CEILING || minimum > maximum) {
+          setStatus("Enter whole-dollar prices from $10,000 to $5,000,000, with the minimum no greater than the maximum.", true);
+          return;
+        }
+        state.minPrice = minimum;
+        state.maxPrice = maximum;
+        update();
+      };
+      ["dashboard-min-price", "dashboard-max-price"].forEach((id) =>
+        document.querySelector(`#${id}`).addEventListener("input", updatePriceRange)
+      );
+
+      const updateDistanceRange = () => {
+        const minimum = Number(minimumDistanceInput.value);
+        const maximum = Number(maximumDistanceInput.value);
+        if (minimumDistanceInput.value.trim() === "" || maximumDistanceInput.value.trim() === "" ||
+            !Number.isFinite(minimum) || !Number.isFinite(maximum) ||
+            minimum < distanceDomain.minimum || minimum > distanceDomain.maximum ||
+            maximum < distanceDomain.minimum || maximum > distanceDomain.maximum ||
+            !isDashboardDistanceStep(minimum) || !isDashboardDistanceStep(maximum) ||
+            minimum > maximum) {
+          setStatus(
+            `Enter distances from ${distanceDomain.minimum.toFixed(1)} to ${distanceDomain.maximum.toFixed(1)} miles in 0.1-mile increments, with the minimum no greater than the maximum.`,
+            true
+          );
+          return;
+        }
+        state.minDistance = minimum;
+        state.maxDistance = maximum;
+        update();
+      };
+      [minimumDistanceInput, maximumDistanceInput].forEach((input) =>
+        input.addEventListener("input", updateDistanceRange)
+      );
+
+      minimumDistanceSlider.addEventListener("input", () => {
+        state.minDistance = Math.min(Number(minimumDistanceSlider.value), state.maxDistance);
+        update();
+      });
+      maximumDistanceSlider.addEventListener("input", () => {
+        state.maxDistance = Math.max(Number(maximumDistanceSlider.value), state.minDistance);
+        update();
+      });
+
+      document.querySelector("#dashboard-reset").addEventListener("click", () => {
+        state = { ...defaults };
+        update();
+        setStatus("Dashboard filters reset to All Cities, All Years, any bedroom and features, full price and distance ranges.");
+      });
+      document.querySelector("#dashboard-copy-link").addEventListener("click", async () => {
+        if (!navigator.clipboard?.writeText) {
+          setStatus("Clipboard access is unavailable. Copy the dashboard URL from the address bar.", true);
+          return;
+        }
+        try {
+          await navigator.clipboard.writeText(window.location.href);
+          setStatus("Dashboard link copied.");
+        } catch (error) {
+          setStatus(`The dashboard link could not be copied: ${error.message}`, true);
+        }
+      });
+      window.addEventListener("popstate", () => {
+        const restored = loadUrlState();
+        state = restored.state;
+        syncControls();
+        render();
+        setStatus(restored.invalid
+          ? "Some invalid dashboard URL filters were ignored; the available defaults are shown."
+          : "");
+      });
+    }
+
+    const dashboardNumber = new Intl.NumberFormat("en-US", {
+      maximumFractionDigits: 2
+    });
+
     async function loadSales() {
       const response = await fetch("data/college_town_home_sales.csv");
       if (!response.ok) throw new Error(`Could not load the CSV (${response.status}).`);
 
       const sales = parseCsv(await response.text());
+      try {
+        initializeDashboard(sales);
+      } catch (error) {
+        const status = document.querySelector("#dashboard-status");
+        status.className = "dashboard-status error";
+        status.textContent = `The market dashboard could not be calculated: ${error.message}`;
+      }
       try {
         renderInsights(sales);
       } catch (error) {
