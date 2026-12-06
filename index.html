@@ -4340,8 +4340,9 @@
       chart.append(list);
       const spaceClosePoints = () => {
         const trackWidth = list.querySelector(".dumbbell-track")?.clientWidth || 0;
+        const desktop = window.matchMedia("(min-width: 64.01rem)").matches;
         list.querySelectorAll(".dumbbell-track").forEach((track) => {
-          const close = Number(track.dataset.gapPercent) / 100 * trackWidth < 16;
+          const close = !desktop && Number(track.dataset.gapPercent) / 100 * trackWidth < 16;
           track.classList.toggle("close-points", close);
           const line = track.querySelector("line");
           line.setAttribute("y1", close ? "8" : "14");
@@ -4349,7 +4350,7 @@
         });
       };
       new ResizeObserver(spaceClosePoints).observe(list);
-
+      window.matchMedia("(min-width: 64.01rem)").addEventListener("change", spaceClosePoints);
       const axisRow = document.createElement("div");
       axisRow.className = "price-axis-row";
       axisRow.append(document.createElement("span"));

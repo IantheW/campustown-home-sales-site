@@ -290,3 +290,45 @@ input[type="range"] { accent-color: var(--accent); }
   .q9-chart { padding-inline: 0.5rem; }
   .q9-plot { grid-template-columns: 1.45rem minmax(0, 1fr); }
 }
+
+
+@media (min-width: 64.01rem) {
+  .explorer-controls {
+    grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+  }
+  .map-panel #dashboard-map {
+    height: 34rem;
+    min-height: 34rem;
+  }
+
+  .question-section:has(> .question-details) {
+    width: min(100% - 2rem, 1100px);
+    max-width: 1100px;
+  }
+  .question-details > summary,
+  .question-details > .section-content {
+    width: 100%;
+    max-width: 100%;
+    margin-inline: auto;
+  }
+  .question-details > .section-content > :is(figure, .table-heading, .table-wrap, div[id$="-results"]) {
+    width: 100%;
+    max-width: 100%;
+  }
+
+  #insights, #data-methods {
+    width: min(100% - 2rem, 1100px);
+    max-width: 1100px;
+  }
+  #insights > p, #data-methods > p { max-width: 90ch; }
+  #insights .insights-table { max-width: 100%; }
+
+  .dumbbell-track { height: 28px; }
+  .dumbbell-point.mean,
+  .dumbbell-point.median { top: 50%; }
+  .dumbbell-connector line { vector-effect: non-scaling-stroke; }
+}
+
+@media (min-width: 40.01rem) and (max-width: 64rem) {
+  .question-details > .section-content { max-width: 100%; }
+}
