@@ -404,3 +404,89 @@ Copy this outline for each entry:
 - **Asked:** "I checked Q9 on the live website. The answers, dropdowns, and tables look correct, but there is a problem with the bar chart. January to June and July to December are shown in two separate rows, and the bars for the last six months are compressed. Please fix the Q9 chart only. Show all 12 months in one row, with the same y-axis scale and zero baseline, month labels below each bar, counts above, blue leaders and gray other months, tooltips, and working dropdowns. Keep Q9 calculations, answers, and table unchanged; keep Q1–Q8 unchanged; verify the actual chart appearance on localhost at desktop and mobile widths; update this log; do not modify datasets, commit to main, merge, or start Q10."
 - **Agent produced:** Fixed the chart layout by placing each bar and its month label in a single month column. The twelve equal columns share one plot row and the existing common y-axis and baseline; all Q9 calculations, text, table, and controls are untouched.
 - **Checked or changed:** Confirmed the merged Q9 release was on current `main` (`c2e7ce4`) and created `copilot/q9-chart-layout` from it. Inspected before-and-after browser screenshots served only from `127.0.0.1`: the original showed two rows, while the corrected chart shows January–December in one row at 1440px, 390px, and 320px. Desktop and mobile screenshots confirmed aligned month labels, a shared zero baseline and scale, counts above bars, and blue highlights; the Carrboro, NC 2025 tie case visibly highlighted May, August, September, and October. Browser checks confirmed the total, answer, and 12 table rows remain correct, city selection still updates the chart, tooltips remain available, and the document has no horizontal overflow. Q1–Q8 answer text remained unchanged. No dataset files were changed.
+
+## 2026-12-06: Q10 campus-area distance to campus
+
+- **Asked:**
+  ```
+  Read AGENTS.md and docs/data_description_sheet.md first. Check the latest version of the website on origin/main, including the corrected Q9 chart layout, and review AGENT_LOG.md before making any changes.
+
+  Implement Q10 only.
+
+  **Question:**
+
+  For a selected campus area, maximum budget, and minimum number of bedrooms, what is the median distance to campus (miles_to_campus), and how many sales meet the conditions?
+
+  **Calculation requirements:**
+
+  - Group and filter campus areas using the university field, not city or state.
+  - Apply the original valid-price rule: sale_price from $10,000 to $5,000,000, inclusive.
+  - Include only sales with sale_price less than or equal to the selected maximum budget.
+  - Include only homes with bedrooms greater than or equal to the selected minimum number of bedrooms, not exactly equal.
+  - The original $5,000,000 upper limit must still apply even if the user enters a higher budget.
+  - Use miles_to_campus directly from the dataset. Do not calculate a new geographic distance.
+  - Follow the data description sheet for missing or invalid distance and bedroom values. Do not invent additional exclusion rules.
+  - Calculate the median distance to campus using qualifying sales with valid distance values.
+  - Report the number of sales meeting the selected conditions. If some qualifying sales have missing distance values, distinguish the total matching sales from the number of sales used to calculate the median.
+  - Retain repeated street addresses. Do not deduplicate sales.
+  - Use the full dataset without applying any unrelated filters from Q1–Q9.
+  - Calculate using unrounded values and round only for display.
+
+  **Interactive controls:**
+
+  - Campus area dropdown containing all 11 university campus areas, derived from the dataset.
+  - Maximum budget numeric input.
+  - Minimum number of bedrooms selector with appropriate options derived from the dataset.
+  - Default campus area: University of Illinois Urbana-Champaign.
+  - Default maximum budget: $300,000.
+  - Default minimum bedrooms: 3.
+  - Clearly label the bedroom condition as "at least" the selected number.
+  - Automatically update the written answer, summary values, chart, and results table whenever any selection changes.
+  - Handle invalid inputs, empty inputs, no matching sales, and missing distance values gracefully.
+  - When no sales qualify, display 0 matching sales and N/A for the median distance. Do not report a median of zero unless zero is the actual calculated median.
+
+  **Visualization:**
+
+  - Create a responsive histogram showing the distribution of miles_to_campus among qualifying sales with valid distance values.
+  - Use muted gray-blue bars consistent with the existing website.
+  - Highlight the median distance with a blue vertical reference line and a clear numeric label.
+  - Use meaningful, non-overlapping distance bins that cover all qualifying distance values without dropping observations.
+  - Label the x-axis "Distance to campus (miles)" and the y-axis "Number of sales."
+  - Include tooltips showing the distance interval and number of sales in each bin.
+  - Ensure histogram counts sum to the number of sales used for the median calculation.
+  - Display the median distance and total matching sales prominently above the chart.
+  - Include a compact results table summarizing the selected campus area, maximum budget, minimum bedrooms, median distance, total matching sales, and sales used for the median if different.
+  - Provide a clear empty-chart state when no valid distances are available.
+  - Keep the visual style consistent with Q1–Q9.
+
+  **Validation requirements:**
+
+  - Independently calculate and compare Q10 results using the original CSV and SQLite datasets.
+  - Report the verified median distance and matching sales count for the default settings.
+  - Test multiple campus areas, budgets, and minimum-bedroom selections.
+  - Test inclusive price boundaries, budgets above $5,000,000, and the minimum-bedroom condition.
+  - Test missing values, invalid inputs, zero-distance values, single-sale results, and no-match results where applicable.
+  - Verify that the written answer, chart, histogram counts, median reference line, and table update consistently.
+  - Visually inspect actual browser screenshots at desktop, 390px, and 320px widths. Do not rely only on DOM checks or the absence of horizontal overflow.
+  - Verify that chart bars, axis labels, and the median reference line are correctly positioned and readable.
+  - Check JavaScript syntax and browser console errors.
+  - Confirm that Q1–Q9 remain unchanged, including the corrected Q9 monthly chart.
+
+  **Repository requirements:**
+
+  - Create or use a separate Q10 feature branch based on the latest origin/main.
+  - Add Q10 after Q9 and before the existing data-source footer.
+  - Keep all Q1–Q9 calculations, answers, charts, tables, controls, and layouts unchanged.
+  - Do not redesign or refactor unrelated parts of the website.
+  - Do not change the original dataset files.
+  - Update AGENT_LOG.md with the request, implementation, independent calculations, and validation results.
+  - Only use localhost (127.0.0.1) for browser testing.
+  - Do not commit directly to main or merge automatically.
+  - Leave the changes available for review before creating a pull request.
+
+  Only work on Q10. Do not start Part 2 Insights or make any other website changes yet.
+  ```
+- **Agent produced:** Started from latest `origin/main` (`2240703`, the merge containing the corrected Q9 chart) on `copilot/q10-campus-distance`. Added Q10 after Q9 and before the data-source footer, with campus and bedroom options derived from all 35,442 CSV rows, a $300,000 default budget, inclusive valid-price filtering, an at-least bedroom comparison, and direct `miles_to_campus` medians. Added a responsive 1-mile-bin histogram with accessible interval/count tooltips and median reference, live answer/summary/table, and distinct total-match versus median-sample counts when distances are missing. Changes are additive to Q10; no dataset files were edited.
+- **Checked or changed:** Independent Python/CSV and SQLite/window-median calculations agreed. The default is **1,913 matching sales and a 2.7-mile median**; all 1,913 distances are valid in the source dataset. Additional matching CSV/SQLite results: Purdue, $500,000, at least 4 bedrooms = 1,196 sales / 4.0 miles; Florida, $1,000,000, at least 2 = 5,460 / 4.4 miles; Virginia, $5,000,000, at least 6 = 80 / 3.6 miles; Florida at the $10,000 budget boundary with at least 3 = 2 / 4.8 miles. Virginia's $5,000,000 result is 80 versus 79 if the exact-ceiling sale is excluded; a $9,000,000 budget returns the same 80 as $5,000,000. For Purdue at $500,000, at least 3 bedrooms yields 3,742 sales, compared with 2,546 for exactly 3 and 1,196 for at least 4. The dataset has no missing/invalid bedroom or distance values, so browser-only synthetic rows tested a missing distance, zero-distance median, single-sale result, repeated address, and empty/no-match/invalid controls; totals, median inputs, bins, written answer, and table stayed consistent. A first synthetic single-sale run exposed singular grammar and an invalid-input recovery state that retained error styling; both were fixed and retested.
+
+  Browser screenshots served only from `127.0.0.1` were visually inspected at 1440px, 390px, and 320px. The mobile screenshots exposed clipped controls/table caption on the first pass; Q10's mobile controls, caption, and campus text sizing were adjusted, then rechecked. The charts show readable axis labels and bars, with the median reference line correctly positioned, including a synthetic zero-distance case. Q10 histogram bin counts sum to the number of valid distances used for the median. Q1–Q9 answer text stayed unchanged; the corrected Q9 chart still shows all 12 months in one row at 320px. No horizontal overflow or browser console errors were found. `node --check` and `git diff --check` passed; the only pre-existing line changed in `index.html` adds Q10 to the responsive chart padding selector. No commit or merge was made.
