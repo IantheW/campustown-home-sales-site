@@ -1849,6 +1849,32 @@
       text-align: right;
     }
 
+    .insights-table th,
+    .insights-table td {
+      font-variant-numeric: tabular-nums;
+    }
+
+    .insights-table th:first-child,
+    .insights-table td:first-child {
+      text-align: left;
+    }
+
+    .insights-table th:not(:first-child),
+    .insights-table td:not(:first-child) {
+      text-align: right;
+    }
+
+    .insights-change {
+      margin: 1rem 0 0;
+      font-weight: 650;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .insights-subheading {
+      margin: 1.5rem 0 0.5rem;
+      font-size: 1.2rem;
+    }
+
     @media (max-width: 40rem) {
       main {
         padding-top: 2rem;
@@ -2806,6 +2832,69 @@
       </div>
       <p id="q10-status" class="status" aria-live="polite">Loading the full dataset for Q10…</p>
       <div id="q10-results"></div>
+    </section>
+
+    <section aria-labelledby="insights-heading">
+      <h2 id="insights-heading">Insights</h2>
+      <h3 class="insights-subheading">P1. Data Quality</h3>
+      <p>
+        Some sale prices are unrealistic, so they can distort a summary of home values. The data
+        description sheet warns about impossible prices and asks analysts to choose a rule and
+        apply it consistently. This comparison follows that guidance by using all rows with a
+        valid numeric sale price before filtering, then keeping prices from $10,000 through
+        $5,000,000, including both endpoints. Missing or nonnumeric prices are excluded from both
+        groups because a price-based statistic cannot be calculated for them; this dataset
+        contains <span id="insights-invalid-count">—</span> such rows. No other rows are filtered
+        or deduplicated.
+      </p>
+      <p>
+        The rule reduced the count from <span id="insights-before-count">—</span> sales to
+        <span id="insights-after-count">—</span>. The mean changed by
+        <span id="insights-mean-change">—</span>, from
+        <span id="insights-before-mean">—</span> to
+        <span id="insights-after-mean">—</span>, while the median changed by
+        <span id="insights-median-change">—</span>, from
+        <span id="insights-before-median">—</span> to
+        <span id="insights-after-median">—</span>. The minimum moved from
+        <span id="insights-before-min">—</span> to
+        <span id="insights-after-min">—</span>, and the maximum moved from
+        <span id="insights-before-max">—</span> to
+        <span id="insights-after-max">—</span>. This shows that the extreme prices pulled the
+        mean upward, while the median, the middle value, did not change. For these sales, the
+        median is less affected by a small number of extreme prices. This comparison shows why it
+        is important to state the price rule, especially when looking at the mean.
+      </p>
+      <p id="insights-status" class="status" aria-live="polite">
+        Calculating the price comparison…
+      </p>
+      <div id="insights-results"></div>
+      <p id="insights-change" class="insights-change"></p>
+
+      <h3 class="insights-subheading">P2. Working with a Coding Agent</h3>
+      <p>
+        Compared with doing the analysis myself using pandas or SQL in a Jupyter notebook, using
+        GitHub Copilot saved me a lot of time. When I write code myself, I often spend a long time
+        figuring out the syntax, debugging errors, and checking the results. Even after spending
+        so much time, my results may still be incorrect. With Copilot, I can let the agent write
+        the initial code and spend more time reviewing the results and improving the website.
+      </p>
+      <p>
+        However, I learned that I cannot completely rely on the agent. For example, in Q9, Copilot
+        reported that the browser tests passed. When I checked the live website, I noticed that
+        the monthly bar chart was displayed in two rows instead of one, and the last six bars were
+        compressed. I asked Copilot to fix the layout and checked the updated website again.
+      </p>
+      <p>
+        Another useful part of this project was comparing calculations from CSV and SQLite to
+        verify the results. This helped me understand the importance of checking the output
+        rather than simply trusting the generated code.
+      </p>
+      <p>
+        Overall, I prefer using a coding agent because it is more efficient, especially for
+        projects that involve data analysis, interactive charts, and website development.
+        However, I still think it is important to understand the calculation logic, verify the
+        results, and make my own decisions about the final product.
+      </p>
     </section>
 
     <footer>
@@ -5091,11 +5180,127 @@
       updateResults();
     }
 
+    function renderInsights(sales) {
+      const prices = sales.flatMap(({ sale_price }) => {
+        const value = sale_price.trim();
+        if (value === "") return [];
+        const price = Number(value);
+        return Number.isSafeInteger(price) ? [price] : [];
+      });
+      const afterPrices = prices.filter((price) =>
+        price >= PRICE_FLOOR && price <= PRICE_CEILING
+      );
+      if (prices.length === 0 || afterPrices.length === 0) {
+        throw new Error("No numeric sale prices are available for the comparison.");
+      }
+
+      const summarize = (values) => {
+        const sorted = [...values].sort((a, b) => a - b);
+        return {
+          count: sorted.length,
+          mean: sorted.reduce((total, price) => total + price, 0) / sorted.length,
+          median: median(sorted),
+          minimum: sorted[0],
+          maximum: sorted[sorted.length - 1]
+        };
+      };
+      const before = summarize(prices);
+      const after = summarize(afterPrices);
+      const invalidCount = sales.length - prices.length;
+      const formatChange = (beforeValue, afterValue) => {
+        const change = (afterValue - beforeValue) / beforeValue * 100;
+        return `${change > 0 ? "+" : ""}${percentage.format(change)}%`;
+      };
+
+      document.querySelector("#insights-invalid-count").textContent =
+        invalidCount.toLocaleString("en-US");
+      document.querySelector("#insights-before-count").textContent =
+        before.count.toLocaleString("en-US");
+      document.querySelector("#insights-after-count").textContent =
+        after.count.toLocaleString("en-US");
+      document.querySelector("#insights-mean-change").textContent =
+        formatChange(before.mean, after.mean);
+      document.querySelector("#insights-before-mean").textContent = currency.format(before.mean);
+      document.querySelector("#insights-after-mean").textContent = currency.format(after.mean);
+      document.querySelector("#insights-median-change").textContent =
+        formatChange(before.median, after.median);
+      document.querySelector("#insights-before-median").textContent =
+        currency.format(before.median);
+      document.querySelector("#insights-after-median").textContent =
+        currency.format(after.median);
+      document.querySelector("#insights-before-min").textContent =
+        currency.format(before.minimum);
+      document.querySelector("#insights-after-min").textContent =
+        currency.format(after.minimum);
+      document.querySelector("#insights-before-max").textContent =
+        currency.format(before.maximum);
+      document.querySelector("#insights-after-max").textContent =
+        currency.format(after.maximum);
+      document.querySelector("#insights-change").textContent =
+        `Percentage change: mean ${formatChange(before.mean, after.mean)}; ` +
+        `median ${formatChange(before.median, after.median)}.`;
+
+      const table = document.createElement("table");
+      table.className = "insights-table";
+      const caption = document.createElement("caption");
+      caption.textContent =
+        "Before uses every numeric sale price; after applies the inclusive $10,000 to $5,000,000 rule.";
+      table.append(caption);
+
+      const thead = document.createElement("thead");
+      const headingRow = document.createElement("tr");
+      ["Measure", "Before rule", "After rule"].forEach((label) => {
+        const heading = document.createElement("th");
+        heading.scope = "col";
+        heading.textContent = label;
+        headingRow.append(heading);
+      });
+      thead.append(headingRow);
+      table.append(thead);
+
+      const tbody = document.createElement("tbody");
+      [
+        [
+          "Number of sales",
+          before.count.toLocaleString("en-US"),
+          after.count.toLocaleString("en-US")
+        ],
+        ["Mean sale price", currency.format(before.mean), currency.format(after.mean)],
+        ["Median sale price", currency.format(before.median), currency.format(after.median)],
+        ["Minimum sale price", currency.format(before.minimum), currency.format(after.minimum)],
+        ["Maximum sale price", currency.format(before.maximum), currency.format(after.maximum)]
+      ].forEach((values) => {
+        const row = document.createElement("tr");
+        values.forEach((value) => {
+          const cell = document.createElement("td");
+          cell.textContent = value;
+          row.append(cell);
+        });
+        tbody.append(row);
+      });
+      table.append(tbody);
+
+      const tableWrap = document.createElement("div");
+      tableWrap.className = "table-wrap";
+      tableWrap.append(table);
+      document.querySelector("#insights-results").replaceChildren(tableWrap);
+      document.querySelector("#insights-status").textContent =
+        `${invalidCount.toLocaleString("en-US")} missing or nonnumeric sale prices ` +
+        "excluded from both calculations.";
+    }
+
     async function loadSales() {
       const response = await fetch("data/college_town_home_sales.csv");
       if (!response.ok) throw new Error(`Could not load the CSV (${response.status}).`);
 
       const sales = parseCsv(await response.text());
+      try {
+        renderInsights(sales);
+      } catch (error) {
+        const status = document.querySelector("#insights-status");
+        status.className = "status error";
+        status.textContent = `Insights could not be calculated: ${error.message}`;
+      }
       const byCity = new Map();
       const allByCity = new Map();
       const q4ByCampus = new Map();
