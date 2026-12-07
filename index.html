@@ -135,6 +135,7 @@
     .city-summary { margin-top:1rem; }
     .back-to-top { position:fixed; right:1rem; bottom:1rem; z-index:25; padding:0.65rem 0.9rem; border:1px solid var(--line); border-radius:999px; color:var(--ink); background:var(--surface); box-shadow:var(--shadow); text-decoration:none; opacity:0; pointer-events:none; transition:opacity 140ms ease; }
     .back-to-top.visible { opacity:1; pointer-events:auto; }
+    .back-to-top-icon { display:none; }
     .collapsed-summary { display:none; margin:0.35rem 0 0; color:var(--muted); font-size:0.82rem; font-weight:400; line-height:1.35; }
 
     header {
@@ -372,7 +373,7 @@
       color: var(--muted);
     }
 
-    .dumbbell-chart {
+    .q2-chart {
       margin: 1.5rem 0 0;
       padding: 1.25rem;
       border: 1px solid var(--line);
@@ -381,7 +382,7 @@
       box-shadow: var(--shadow);
     }
 
-    .dumbbell-chart figcaption {
+    .q2-chart figcaption {
       margin-bottom: 0.25rem;
       font-weight: 650;
     }
@@ -392,10 +393,10 @@
       font-size: 0.875rem;
     }
 
-    .dumbbell-legend {
+    .q2-legend {
       display: flex;
       flex-wrap: wrap;
-      gap: 0.75rem 1.25rem;
+      gap: 0.55rem 1.25rem;
       margin: 1rem 0;
       color: var(--muted);
       font-size: 0.875rem;
@@ -413,146 +414,142 @@
       background: var(--bar);
     }
 
-    .legend-dot.mean {
-      border-radius: 50%;
-    }
+    .q2-legend .winner { background: var(--data-accent); border-radius:50%; }
+    .q2-legend .other { background: var(--neutral-fill); border-radius:50%; }
 
-    .legend-dot.median {
-      background: var(--neutral-fill);
-    }
-
-    .legend-dot.winner {
-      background: var(--accent);
-    }
-
-    .dumbbell-heading, .dumbbell-row, .price-axis-row {
+    .q2-heading, .q2-row, .q2-axis-row {
       display: grid;
-      grid-template-columns: minmax(8rem, 0.72fr) minmax(0, 2.8fr) minmax(3.5rem, auto);
-      column-gap: 0.65rem;
+      grid-template-columns: minmax(10rem, 13rem) minmax(0, 1fr) minmax(3.5rem, auto);
+      column-gap: 0.85rem;
       align-items: center;
     }
 
-    .dumbbell-heading {
+    .q2-heading {
       color: var(--muted);
       font-size: 0.8rem;
       font-weight: 650;
     }
 
-    .dumbbell-heading span:last-child {
+    .q2-heading span:last-child {
       text-align: right;
     }
 
-    .dumbbell-list {
-      margin: 0.35rem 0 0;
-      padding: 0;
-      list-style: none;
+    .q2-axis-row {
+      margin: 0.25rem 0 0.15rem;
     }
 
-    .dumbbell-row {
-      min-height: 2.45rem;
-      padding: 0.35rem 0;
-      border-bottom: 1px solid var(--line);
+    .q2-axis-row.bottom {
+      margin: 0.25rem 0 0;
     }
 
-    .dumbbell-row:last-child {
-      border-bottom: 0;
-    }
-
-    .dumbbell-city {
-      min-width: 0;
-      overflow-wrap: anywhere;
-    }
-
-    .dumbbell-gap {
-      text-align: right;
-      font-variant-numeric: tabular-nums;
-      white-space: nowrap;
-    }
-
-    .dumbbell-track {
+    .q2-axis {
       position: relative;
-      display: block;
-      width: 100%;
-      height: 28px;
-      padding: 0;
-      border: 0;
-      background: transparent;
-      cursor: help;
-    }
-
-    .dumbbell-track:focus-visible {
-      outline: 2px solid var(--accent);
-      outline-offset: 2px;
-      border-radius: 0.2rem;
-    }
-
-    .dumbbell-connector {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      stroke: var(--neutral-fill);
-      stroke-width: 2;
-      overflow: visible;
-      pointer-events: none;
-    }
-
-    .dumbbell-point {
-      position: absolute;
-      top: 50%;
-      z-index: 1;
-      width: 0.65rem;
-      height: 0.65rem;
-      border: 2px solid var(--surface);
-      background: var(--bar);
-      transform: translate(-50%, -50%);
-      box-shadow: 0 0 0 1px var(--neutral-fill);
-    }
-
-    .dumbbell-point.mean {
-      border-radius: 50%;
-    }
-
-    .dumbbell-point.median {
-      background: var(--neutral-fill);
-      border-radius: 0.1rem;
-      box-shadow: 0 0 0 1px var(--neutral-fill);
-    }
-
-    .dumbbell-row.is-highest .dumbbell-point {
-      background: var(--accent);
-      box-shadow: 0 0 0 1px var(--accent);
-    }
-
-    .dumbbell-row.is-highest .dumbbell-gap {
-      color: var(--accent);
-      font-weight: 700;
-    }
-
-    .price-axis-row {
-      margin-top: 0.5rem;
-    }
-
-    .price-axis {
-      position: relative;
-      height: 1.5rem;
+      height: 1.15rem;
       color: var(--muted);
-      font-size: 0.75rem;
+      font-size: 0.72rem;
       font-variant-numeric: tabular-nums;
     }
 
-    .price-tick {
+    .q2-axis-tick {
       position: absolute;
       transform: translateX(-50%);
       white-space: nowrap;
     }
 
-    .price-tick:first-child {
-      transform: none;
+    .q2-axis-tick:first-child { transform:none; }
+    .q2-axis-tick:last-child { transform:translateX(-100%); }
+
+    .q2-list {
+      margin: 0;
+      padding: 0;
+      list-style: none;
     }
 
-    .price-tick:last-child {
-      transform: translateX(-100%);
+    .q2-row {
+      min-height: 2.15rem;
+      padding: 0.3rem 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .q2-row:last-child {
+      border-bottom: 0;
+    }
+
+    .q2-city {
+      min-width: 0;
+      overflow-wrap: anywhere;
+    }
+
+    .q2-gap {
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+      font-weight: 650;
+    }
+
+    .q2-track {
+      position: relative;
+      display: block;
+      width: 100%;
+      height: 1.6rem;
+      padding: 0;
+      border: 0;
+      background: transparent;
+      cursor: pointer;
+    }
+
+    .q2-track::before {
+      position: absolute;
+      inset: 0 auto 0 0;
+      width: 1px;
+      background: var(--line);
+      content: "";
+      pointer-events: none;
+    }
+
+    .q2-track:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+      border-radius: 0.2rem;
+    }
+
+    .q2-stem {
+      position: absolute;
+      top: 50%;
+      left: 0;
+      width: var(--q2-position);
+      height: 2px;
+      background: var(--neutral-fill);
+      transform: translateY(-50%);
+      pointer-events: none;
+    }
+
+    .q2-point {
+      position: absolute;
+      top: 50%;
+      left: var(--q2-position);
+      width: 0.72rem;
+      height: 0.72rem;
+      border: 2px solid var(--surface);
+      border-radius: 50%;
+      background: var(--neutral-fill);
+      transform: translate(-50%, -50%);
+      box-shadow: 0 0 0 1px var(--neutral-fill);
+      pointer-events: none;
+    }
+
+    .q2-row.is-largest .q2-stem {
+      background: var(--data-accent);
+    }
+
+    .q2-row.is-largest .q2-point {
+      background: var(--data-accent);
+      box-shadow: 0 0 0 1px var(--data-accent);
+    }
+
+    .q2-row.is-largest .q2-gap {
+      color: var(--data-accent);
+      font-weight: 700;
     }
 
     .q3-method, .q3-explanation {
@@ -915,6 +912,18 @@
       height: 1.6rem;
     }
 
+    .q5-plot::before {
+      position: absolute;
+      inset: 0;
+      background-image: linear-gradient(var(--line), var(--line)), linear-gradient(var(--line), var(--line)), linear-gradient(var(--line), var(--line));
+      background-position: 25% 0, 50% 0, 75% 0;
+      background-repeat: no-repeat;
+      background-size: 1px 100%;
+      content: "";
+      opacity: 0.7;
+      pointer-events: none;
+    }
+
     .q5-mark {
       position: absolute;
       top: 50%;
@@ -924,6 +933,7 @@
       transform: translateY(-50%);
       background: var(--bar);
       cursor: help;
+      z-index: 1;
     }
 
     .q5-mark:focus-visible {
@@ -973,14 +983,14 @@
       font-weight: 650;
       white-space: nowrap;
       transform: translateY(-50%);
+      z-index: 2;
     }
 
     .q5-row.q5-fastest .q5-value { color: var(--good); }
     .q5-row.q5-slowest .q5-value { color: var(--bad); }
 
-    .q5-axis-row {
-      margin-top: 0.55rem;
-    }
+    .q5-axis-row { margin: 0.25rem 0 0.15rem; }
+    .q5-axis-row.bottom { margin: 0.25rem 0 0; }
 
     .q5-axis {
       position: relative;
@@ -1109,6 +1119,18 @@
       height: 1.6rem;
     }
 
+    .q6-track::before {
+      position: absolute;
+      inset: 0;
+      background-image: linear-gradient(var(--line), var(--line)), linear-gradient(var(--line), var(--line)), linear-gradient(var(--line), var(--line));
+      background-position: 25% 0, 50% 0, 75% 0;
+      background-repeat: no-repeat;
+      background-size: 1px 100%;
+      content: "";
+      opacity: 0.7;
+      pointer-events: none;
+    }
+
     .q6-dot {
       position: absolute;
       top: 50%;
@@ -1121,6 +1143,7 @@
       box-shadow: 0 0 0 1px var(--bar);
       cursor: help;
       transform: translate(-50%, -50%);
+      z-index: 1;
     }
 
     .q6-dot:focus-visible {
@@ -1148,9 +1171,8 @@
     .q6-row.q6-highest .q6-value { color: var(--accent); }
     .q6-row.q6-lowest .q6-value { color: var(--good); }
 
-    .q6-axis-row {
-      margin-top: 0.55rem;
-    }
+    .q6-axis-row { margin: 0.25rem 0 0.15rem; }
+    .q6-axis-row.bottom { margin: 0.25rem 0 0; }
 
     .q6-axis {
       position: relative;
@@ -2466,7 +2488,7 @@
         padding-top: 2rem;
       }
 
-      .chart, .dumbbell-chart, .slope-chart, .q4-chart, .q5-chart, .q7-chart, .q8-chart, .q9-chart, .q10-chart, .dashboard-chart {
+      .chart, .q2-chart, .slope-chart, .q4-chart, .q5-chart, .q7-chart, .q8-chart, .q9-chart, .q10-chart, .dashboard-chart {
         padding: 1rem;
       }
 
@@ -2686,47 +2708,72 @@
         grid-area: price;
       }
 
-      .dumbbell-heading, .dumbbell-row, .price-axis-row {
+      .q2-heading, .q2-row, .q2-axis-row {
         grid-template-columns: minmax(0, 1fr) auto;
-        column-gap: 0.75rem;
+        column-gap: 0.55rem;
       }
 
-      .dumbbell-heading span:nth-child(2) {
+      .q2-heading span:nth-child(2) {
         display: none;
       }
 
-      .dumbbell-row {
+      .q2-row {
         grid-template-areas:
           "city gap"
           "track track";
-        row-gap: 0.1rem;
-        padding: 0.45rem 0;
+        row-gap: 0;
+        padding: 0.28rem 0;
       }
 
-      .dumbbell-city {
+      .q2-city {
         grid-area: city;
       }
 
-      .dumbbell-gap {
+      .q2-gap {
         grid-area: gap;
       }
 
-      .dumbbell-track {
+      .q2-track {
         grid-area: track;
+        height: 1.35rem;
       }
 
-      .price-axis-row > span:first-child,
-      .price-axis-row > span:last-child {
+      .q2-axis-row {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .q2-axis-row > span:first-child,
+      .q2-axis-row > span:last-child {
         display: none;
       }
 
-      .price-axis {
+      .q2-axis {
         grid-column: 1 / -1;
+        height: 1rem;
       }
 
-      .price-tick:nth-child(2),
-      .price-tick:nth-child(4) {
-        display: none;
+      .back-to-top {
+        display: grid;
+        width: 3rem;
+        height: 3rem;
+        padding: 0;
+        place-items: center;
+        border-radius: 50%;
+      }
+
+      .back-to-top-label { display:none; }
+      .back-to-top-icon {
+        display: block;
+        width: 1.25rem;
+        height: 1.25rem;
+      }
+
+      .back-to-top-icon path {
+        fill: none;
+        stroke: currentColor;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+        stroke-width: 2;
       }
 
       .q3-table thead {
@@ -3918,7 +3965,7 @@
       </p>
       <p>
         Q1–Q10 each use their question-specific calculation and controls, independent of the
-        dashboard filters. Q1 uses a horizontal bar chart, Q2 a dumbbell chart, and Q3 a slope
+        dashboard filters. Q1 uses a horizontal bar chart, Q2 a lollipop chart, and Q3 a slope
         chart; the ten questions therefore use at least three distinct chart types.
       </p>
       <p><strong>Dataset citation:</strong> College-town home sales dataset, version 1.0 (2026).
@@ -4043,7 +4090,7 @@
     const backToTop = document.createElement("a");
     backToTop.className = "back-to-top";
     backToTop.href = "#top";
-    backToTop.textContent = "Back to Top ↑";
+    backToTop.innerHTML = '<span class="back-to-top-label">Back to Top ↑</span><svg class="back-to-top-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 19V5M6 11l6-6 6 6"/></svg>';
     backToTop.setAttribute("aria-label", "Back to top");
     document.body.append(backToTop);
     const updateBackToTop = () => backToTop.classList.toggle("visible", window.scrollY > 700);
@@ -4252,28 +4299,23 @@
       document.querySelector("#q2-status").textContent =
         `${totalRows.toLocaleString("en-US")} sales included; no price filter applied.`;
 
-      const allPrices = summaries.flatMap(({ mean, median }) => [mean, median]);
-      const axisStep = window.matchMedia("(max-width: 40rem)").matches ? 10000 : 100000;
-      const axisMin = Math.floor(Math.min(...allPrices) / axisStep) * axisStep;
-      const axisMax = Math.ceil(Math.max(...allPrices) / axisStep) * axisStep;
-      const axisRange = axisMax - axisMin;
+      const axisMax = Math.ceil(Math.max(...summaries.map(({ gap }) => gap)) / 10) * 10;
       const chart = document.createElement("figure");
-      chart.className = "dumbbell-chart";
+      chart.className = "q2-chart";
       const caption = document.createElement("figcaption");
-      caption.textContent = "Mean and median sale price by city and state";
+      caption.textContent = "Mean-to-median sale price gap by city";
       chart.append(caption);
 
       const description = document.createElement("p");
       description.className = "chart-description";
-      description.textContent = "Sorted by percentage gap, largest to smallest. Hover or focus a row to compare its values.";
+      description.textContent = "Ranked from the largest to smallest percentage gap. Hover, focus, or tap a point for the mean, median, and gap.";
       chart.append(description);
 
       const legend = document.createElement("div");
-      legend.className = "dumbbell-legend";
+      legend.className = "q2-legend";
       [
-        ["mean", "Mean sale price"],
-        ["median", "Median sale price"],
-        ["winner", "Largest percentage gap"]
+        ["winner", "Largest gap"],
+        ["other", "Other cities"]
       ].forEach(([kind, label]) => {
         const item = document.createElement("span");
         item.className = "legend-item";
@@ -4288,82 +4330,70 @@
       chart.append(legend);
 
       const heading = document.createElement("div");
-      heading.className = "dumbbell-heading";
-      ["City, state", "Sale price", "Gap"].forEach((label) => {
+      heading.className = "q2-heading";
+      ["City, state", "Mean-to-median gap", "Gap"].forEach((label) => {
         const cell = document.createElement("span");
         cell.textContent = label;
         heading.append(cell);
       });
       chart.append(heading);
 
+      const makeAxisRow = (placement) => {
+        const axisRow = document.createElement("div");
+        axisRow.className = `q2-axis-row ${placement}`;
+        axisRow.append(document.createElement("span"));
+        const axis = document.createElement("div");
+        axis.className = "q2-axis";
+        axis.setAttribute("aria-label", "Mean-to-median percentage gap axis");
+        for (let index = 0; index <= 4; index += 1) {
+          const tick = document.createElement("span");
+          tick.className = "q2-axis-tick";
+          tick.style.left = `${index * 25}%`;
+          tick.textContent = `${axisMax * index / 4}%`;
+          axis.append(tick);
+        }
+        axisRow.append(axis, document.createElement("span"));
+        return axisRow;
+      };
+      chart.append(makeAxisRow("top"));
+
       const list = document.createElement("ol");
-      list.className = "dumbbell-list";
+      list.className = "q2-list";
       summaries.forEach((summary) => {
         const { city, state, mean, median: medianPrice, gap } = summary;
         const row = document.createElement("li");
-        row.className = "dumbbell-row";
-        if (compareGaps(summary, highest) === 0) row.classList.add("is-highest");
+        row.className = "q2-row";
+        if (compareGaps(summary, highest) === 0) row.classList.add("is-largest");
 
         const cityLabel = document.createElement("span");
-        cityLabel.className = "dumbbell-city";
+        cityLabel.className = "q2-city";
         cityLabel.textContent = `${city}, ${state}`;
 
         const track = document.createElement("span");
-        track.className = "dumbbell-track";
+        track.className = "q2-track";
         track.tabIndex = 0;
         track.setAttribute("role", "img");
         const gapLabel = percentage.format(gap) + "%";
-        const tooltip = `${city}, ${state}: mean ${currency.format(mean)}; median ${currency.format(medianPrice)}; gap ${gapLabel}.`;
+        const tooltip = `${city}, ${state}: mean ${currency.format(mean)}; median ${currency.format(medianPrice)}; mean-to-median gap ${gapLabel}.`;
         track.dataset.chartTooltip = tooltip;
         track.setAttribute("aria-label", tooltip);
-        const meanPosition = (mean - axisMin) / axisRange * 100;
-        const medianPosition = (medianPrice - axisMin) / axisRange * 100;
-
-        const connector = document.createElementNS("http://www.w3.org/2000/svg", "svg");
-        connector.classList.add("dumbbell-connector");
-        connector.setAttribute("aria-hidden", "true");
-        const line = document.createElementNS(connector.namespaceURI, "line");
-        line.setAttribute("x1", `${meanPosition}%`);
-        line.setAttribute("x2", `${medianPosition}%`);
-        line.setAttribute("y1", "14");
-        line.setAttribute("y2", "14");
-        connector.append(line);
-
-        const meanPoint = document.createElement("span");
-        meanPoint.className = "dumbbell-point mean";
-        meanPoint.style.left = `${meanPosition}%`;
-        meanPoint.setAttribute("aria-hidden", "true");
-
-        const medianPoint = document.createElement("span");
-        medianPoint.className = "dumbbell-point median";
-        medianPoint.style.left = `${medianPosition}%`;
-        medianPoint.setAttribute("aria-hidden", "true");
-        track.append(connector, meanPoint, medianPoint);
-        track.dataset.gapPercent = Math.abs(meanPosition - medianPosition);
+        const gapPosition = gap / axisMax * 100;
+        track.style.setProperty("--q2-position", `${gapPosition}%`);
+        const stem = document.createElement("span");
+        stem.className = "q2-stem";
+        stem.setAttribute("aria-hidden", "true");
+        const point = document.createElement("span");
+        point.className = "q2-point";
+        point.setAttribute("aria-hidden", "true");
+        track.append(stem, point);
 
         const gapValue = document.createElement("span");
-        gapValue.className = "dumbbell-gap";
+        gapValue.className = "q2-gap";
         gapValue.textContent = gapLabel;
         row.append(cityLabel, track, gapValue);
         list.append(row);
       });
-      chart.append(list);
-      const axisRow = document.createElement("div");
-      axisRow.className = "price-axis-row";
-      axisRow.append(document.createElement("span"));
-      const axis = document.createElement("div");
-      axis.className = "price-axis";
-      axis.setAttribute("aria-label", "Sale price axis");
-      for (let index = 0; index <= 4; index += 1) {
-        const tick = document.createElement("span");
-        tick.className = "price-tick";
-        const position = index / 4 * 100;
-        tick.style.left = `${position}%`;
-        tick.textContent = currency.format(axisMin + axisRange * index / 4);
-        axis.append(tick);
-      }
-      axisRow.append(axis, document.createElement("span"));
-      chart.append(axisRow);
+      chart.append(list, makeAxisRow("bottom"));
       document.querySelector("#q2-results").replaceChildren(chart);
     }
 
@@ -4972,6 +5002,27 @@
       chart.append(heading);
 
       const axisMax = Math.ceil(highest.burden * 2) / 2;
+      const makeAxisRow = (placement) => {
+        const axisRow = document.createElement("div");
+        axisRow.className = `q6-axis-row ${placement}`;
+        axisRow.append(document.createElement("span"));
+        const axis = document.createElement("div");
+        axis.className = "q6-axis";
+        axis.setAttribute("aria-label", "Tax burden percentage axis");
+        for (let index = 0; index <= 4; index += 1) {
+          const tick = document.createElement("span");
+          tick.className = "q6-axis-tick";
+          tick.style.left = `${index * 25}%`;
+          tick.textContent = `${(axisMax * index / 4).toLocaleString("en-US", {
+            maximumFractionDigits: 2
+          })}%`;
+          axis.append(tick);
+        }
+        axisRow.append(axis, document.createElement("span"));
+        return axisRow;
+      };
+      chart.append(makeAxisRow("top"));
+
       const list = document.createElement("ol");
       list.className = "q6-list";
       summaries.forEach((summary) => {
@@ -5008,25 +5059,7 @@
         row.append(university, track, value);
         list.append(row);
       });
-      chart.append(list);
-
-      const axisRow = document.createElement("div");
-      axisRow.className = "q6-axis-row";
-      axisRow.append(document.createElement("span"));
-      const axis = document.createElement("div");
-      axis.className = "q6-axis";
-      axis.setAttribute("aria-label", "Tax burden percentage axis");
-      for (let index = 0; index <= 4; index += 1) {
-        const tick = document.createElement("span");
-        tick.className = "q6-axis-tick";
-        tick.style.left = `${index * 25}%`;
-        tick.textContent = `${(axisMax * index / 4).toLocaleString("en-US", {
-          maximumFractionDigits: 2
-        })}%`;
-        axis.append(tick);
-      }
-      axisRow.append(axis, document.createElement("span"));
-      chart.append(axisRow);
+      chart.append(list, makeAxisRow("bottom"));
       const axisLabel = document.createElement("p");
       axisLabel.className = "q6-axis-label";
       axisLabel.textContent = "Tax burden (total annual property tax / total sale price, %)";
@@ -5145,6 +5178,25 @@
       chart.append(heading);
 
       const axisMax = Math.max(20, Math.ceil(summaries[summaries.length - 1].median / 20) * 20);
+      const makeAxisRow = (placement) => {
+        const axisRow = document.createElement("div");
+        axisRow.className = `q5-axis-row ${placement}`;
+        axisRow.append(document.createElement("span"));
+        const axis = document.createElement("div");
+        axis.className = "q5-axis";
+        axis.setAttribute("aria-label", "Median days on market axis");
+        for (let index = 0; index <= 4; index += 1) {
+          const tick = document.createElement("span");
+          tick.className = "q5-axis-tick";
+          tick.style.left = `${index * 25}%`;
+          tick.textContent = `${axisMax * index / 4}`;
+          axis.append(tick);
+        }
+        axisRow.append(axis);
+        return axisRow;
+      };
+      chart.append(makeAxisRow("top"));
+
       const list = document.createElement("ol");
       list.className = "q5-list";
       summaries.forEach((summary) => {
@@ -5179,23 +5231,7 @@
         row.append(university, plot);
         list.append(row);
       });
-      chart.append(list);
-
-      const axisRow = document.createElement("div");
-      axisRow.className = "q5-axis-row";
-      axisRow.append(document.createElement("span"));
-      const axis = document.createElement("div");
-      axis.className = "q5-axis";
-      axis.setAttribute("aria-label", "Median days on market axis");
-      for (let index = 0; index <= 4; index += 1) {
-        const tick = document.createElement("span");
-        tick.className = "q5-axis-tick";
-        tick.style.left = `${index * 25}%`;
-        tick.textContent = `${axisMax * index / 4}`;
-        axis.append(tick);
-      }
-      axisRow.append(axis);
-      chart.append(axisRow);
+      chart.append(list, makeAxisRow("bottom"));
       const axisLabel = document.createElement("p");
       axisLabel.className = "q5-axis-label";
       axisLabel.textContent = "Median days on market (days)";
@@ -6742,7 +6778,13 @@
           if (!window.L) throw new Error("The local Leaflet library did not load.");
           if (!locatedCities.length) throw new Error("No city coordinates are available.");
 
-          cityMap = L.map("dashboard-map", { scrollWheelZoom: false, zoomControl: true });
+          const isDesktopMap = window.matchMedia("(min-width: 64.01rem)").matches;
+          const isMobileMap = window.matchMedia("(max-width: 40rem)").matches;
+          cityMap = L.map("dashboard-map", {
+            scrollWheelZoom: false,
+            zoomControl: true,
+            zoomSnap: 1
+          });
           cityBoundaries = L.geoJSON({ type: "FeatureCollection", features }, {
             style: {
               color: themeColor("--map-boundary"), weight: 0.8,
@@ -6750,7 +6792,6 @@
             },
             attribution: '<a href="https://github.com/topojson/us-atlas">U.S. state boundaries</a> © Mike Bostock, us-atlas'
           }).addTo(cityMap);
-          const isMobileMap = window.matchMedia("(max-width: 40rem)").matches;
           const initialMapBounds = isMobileMap
             ? L.latLngBounds(locatedCities.map(([, city]) => [city.latitude, city.longitude])).pad(0.08)
             : [[24.3, -125], [49.5, -66.9]];
@@ -6759,6 +6800,10 @@
             maxZoom: 5,
             animate: false
           });
+          if (isDesktopMap && state.city === "all") {
+            cityMap.options.zoomSnap = 0.5;
+            cityMap.setZoom(cityMap.getZoom() + 0.5, { animate: false });
+          }
           const selectMapCity = (key) => {
             state.city = key;
             update();
