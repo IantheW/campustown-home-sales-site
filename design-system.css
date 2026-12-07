@@ -16,8 +16,6 @@
 :root[data-theme] {
   --control-border: color-mix(in srgb, var(--line) 72%, var(--ink));
   --track: color-mix(in srgb, var(--line) 68%, var(--background));
-  --map-boundary: color-mix(in srgb, var(--muted) 72%, var(--line));
-  --map-fill: var(--surface);
   --map-marker: color-mix(in srgb, var(--muted) 72%, var(--surface));
   --map-marker-line: var(--muted);
   --map-selected-line: var(--ink);
@@ -46,6 +44,8 @@
   --bad-fill: #BD4B3B;
   --control-accent: #6F4F2D;
   --map-selected: #6F4F2D;
+  --map-boundary: #827C72;
+  --map-fill: #E9E1D4;
   --shadow: 0 8px 24px color-mix(in srgb, var(--ink) 8%, transparent);
 }
 :root[data-theme="dark"] {
@@ -69,6 +69,8 @@
   --bad-fill: #A9574A;
   --control-accent: #E4C58F;
   --map-selected: #E4C58F;
+  --map-boundary: #B8B2A6;
+  --map-fill: #514B40;
   --shadow: 0 10px 28px rgb(0 0 0 / 22%);
 }
 :root[data-theme="light"] .hero { color:#fffaf2; background:#6F4F2D; border-color:#5c4025; border-top-color:#DCCDB3; }
