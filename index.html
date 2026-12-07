@@ -1251,7 +1251,7 @@
       border-radius: 0.15rem;
     }
 
-    .q7-legend .lowest { background: var(--good-fill); }
+    .q7-legend .lowest { background: var(--data-accent); }
     .q7-legend .other { background: var(--bar); }
 
     .q7-heading, .q7-row, .q7-axis-row {
@@ -1314,7 +1314,7 @@
     }
 
     .q7-row.q7-lowest .q7-fill {
-      background: var(--good-fill);
+      background: var(--data-accent);
     }
 
     .q7-value {
@@ -1325,7 +1325,7 @@
     }
 
     .q7-row.q7-lowest .q7-value {
-      color: var(--good);
+      color: var(--data-accent);
     }
 
     .q7-axis-row {
@@ -1442,7 +1442,7 @@
       border-radius: 0.15rem;
     }
 
-    .q8-legend .shortest { background: var(--good-fill); }
+    .q8-legend .shortest { background: var(--data-accent); }
     .q8-legend .other { background: var(--bar); }
 
     .q8-heading, .q8-row, .q8-axis-row {
@@ -1506,7 +1506,7 @@
     }
 
     .q8-row.q8-shortest .q8-fill {
-      background: var(--good-fill);
+      background: var(--data-accent);
     }
 
     .q8-value {
@@ -1517,7 +1517,7 @@
     }
 
     .q8-row.q8-shortest .q8-value {
-      color: var(--good);
+      color: var(--data-accent);
     }
 
     .q8-axis-row {
@@ -2498,6 +2498,11 @@
         min-height: 18rem;
       }
 
+      .map-panel #dashboard-map {
+        height: 18rem;
+        min-height: 18rem;
+      }
+
       .dashboard-comparison-controls,
       .dashboard-comparison-grid {
         gap: 0.55rem;
@@ -2789,6 +2794,9 @@
 
       .slope-city {
         font-size: 11.5px;
+        font-family: Inter, sans-serif;
+        font-weight: 600;
+        fill: var(--ink);
       }
 
       .q4-heading, .q4-row, .q4-axis-row {
@@ -4245,7 +4253,7 @@
         `${totalRows.toLocaleString("en-US")} sales included; no price filter applied.`;
 
       const allPrices = summaries.flatMap(({ mean, median }) => [mean, median]);
-      const axisStep = 100000;
+      const axisStep = window.matchMedia("(max-width: 40rem)").matches ? 10000 : 100000;
       const axisMin = Math.floor(Math.min(...allPrices) / axisStep) * axisStep;
       const axisMax = Math.ceil(Math.max(...allPrices) / axisStep) * axisStep;
       const axisRange = axisMax - axisMin;
@@ -6742,8 +6750,12 @@
             },
             attribution: '<a href="https://github.com/topojson/us-atlas">U.S. state boundaries</a> © Mike Bostock, us-atlas'
           }).addTo(cityMap);
-          cityMap.fitBounds([[24.3, -125], [49.5, -66.9]], {
-            padding: [4, 4],
+          const isMobileMap = window.matchMedia("(max-width: 40rem)").matches;
+          const initialMapBounds = isMobileMap
+            ? L.latLngBounds(locatedCities.map(([, city]) => [city.latitude, city.longitude])).pad(0.08)
+            : [[24.3, -125], [49.5, -66.9]];
+          cityMap.fitBounds(initialMapBounds, {
+            padding: isMobileMap ? [12, 12] : [4, 4],
             maxZoom: 5,
             animate: false
           });

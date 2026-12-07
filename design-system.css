@@ -68,6 +68,7 @@ h3 { letter-spacing: -0.015em; }
 .table-wrap, .comparison-card, .dashboard-kpi, .insights-change { border-radius: 18px; }
 .hero-stat { background: color-mix(in srgb, var(--surface) 76%, var(--wash)); }
 .filter-panel, .map-panel, .dashboard-results-grid > .dashboard-feature { border-radius: 18px; box-shadow: var(--shadow); }
+.map-panel { position: relative; isolation: isolate; }
 .question-details > summary { min-height: 3.25rem; padding: 0.5rem 0.75rem; border: 1px solid var(--line); border-radius: 16px; background: var(--surface); transition: border-color 150ms ease, background-color 150ms ease; }
 .question-details > summary:hover { border-color: var(--accent); background: var(--wash); }
 @media (min-width: 40.01rem) {
