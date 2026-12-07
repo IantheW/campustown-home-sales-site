@@ -25,6 +25,10 @@
       --bad: #9c2c2c;
       --good-fill: #238363;
       --bad-fill: #bd4b3b;
+      --data-accent: #6F4F2D;
+      --secondary-highlight: #55758A;
+      --negative-highlight: #BD4B3B;
+      --supporting-highlight: #DCCDB3;
       --neutral-fill: #827C72;
       --map-boundary: #6C685F;
       --map-fill: #FCFAF7;
@@ -51,6 +55,10 @@
       --bad: #ff9e91;
       --good-fill: #398b70;
       --bad-fill: #a9574a;
+      --data-accent: #E4C58F;
+      --secondary-highlight: #8BAFC4;
+      --negative-highlight: #A9574A;
+      --supporting-highlight: #888278;
       --neutral-fill: #888278;
       --map-boundary: #B8B2A6;
       --map-fill: #282825;
@@ -3994,7 +4002,8 @@
     }
     function showChartTooltip(mark) {
       tooltipMark = mark;
-      chartTooltip.textContent = mark.dataset.chartTooltip;
+      const highlights = JSON.parse(mark.dataset.chartTooltipHighlights || "[]");
+      renderMarkedText(chartTooltip, mark.dataset.chartTooltip, highlights, "tooltip");
       chartTooltip.hidden = false;
       const anchor = mark.getBoundingClientRect();
       const box = chartTooltip.getBoundingClientRect();
@@ -4005,6 +4014,41 @@
         : Math.min(anchor.bottom, innerHeight - box.height - 8);
       chartTooltip.style.left = `${left}px`;
       chartTooltip.style.top = `${Math.max(8, top)}px`;
+    }
+
+    function renderMarkedText(container, text, marks, prefix) {
+      const remaining = marks.filter(({ text: phrase }) => phrase && text.includes(phrase));
+      const fragment = document.createDocumentFragment();
+      let cursor = 0;
+      while (cursor < text.length) {
+        let found = null;
+        for (const mark of remaining) {
+          const index = text.indexOf(mark.text, cursor);
+          if (index >= 0 && (!found || index < found.index ||
+              (index === found.index && mark.text.length > found.mark.text.length))) {
+            found = { index, mark };
+          }
+        }
+        if (!found) {
+          fragment.append(document.createTextNode(text.slice(cursor)));
+          break;
+        }
+        if (found.index > cursor) fragment.append(document.createTextNode(text.slice(cursor, found.index)));
+        const strong = document.createElement("strong");
+        strong.className = `${prefix}-${found.mark.tone}`;
+        strong.textContent = found.mark.text;
+        fragment.append(strong);
+        cursor = found.index + found.mark.text.length;
+      }
+      container.replaceChildren(fragment);
+    }
+
+    function setAnswerText(element, text, marks = []) {
+      renderMarkedText(element, text, marks, "answer");
+    }
+
+    function setTooltipHighlights(element, marks) {
+      element.dataset.chartTooltipHighlights = JSON.stringify(marks);
     }
     const findChartMark = (target) => target instanceof Element && target.closest("[data-chart-tooltip]");
     document.addEventListener("pointerover", (event) => {
@@ -4152,6 +4196,10 @@
       answer.textContent = highestCities.length === 1
         ? `${leaders} has the highest median sale price at ${currency.format(highestMedian)}. No other city ties.`
         : `${leaders} tie for the highest median sale price at ${currency.format(highestMedian)}.`;
+      setAnswerText(answer, answer.textContent, [
+        { text: leaders, tone: "primary" },
+        { text: currency.format(highestMedian), tone: "primary" }
+      ]);
 
       document.querySelector("#status").textContent =
         `${totalRows.toLocaleString("en-US")} sales loaded; ${excludedRows.toLocaleString("en-US")} outside the inclusive price range excluded.`;
@@ -4261,6 +4309,10 @@
       answer.textContent = leaders.length === 1
         ? `${leaderNames} has the largest mean-to-median gap: mean ${currency.format(highest.mean)}, median ${currency.format(highest.median)}, a gap of ${leaderGap}. No other city ties.`
         : `${leaderNames} tie for the largest mean-to-median gap at ${leaderGap}.`;
+      setAnswerText(answer, answer.textContent, [
+        { text: leaderNames, tone: "primary" },
+        { text: leaderGap, tone: "primary" }
+      ]);
 
       const causes = leaders.map(({ city, state, prices }) => {
         const upperTailCount = prices.filter((price) => price > 5000000).length;
@@ -4350,6 +4402,7 @@
         const tooltip = `${city}, ${state}: mean ${currency.format(mean)}; median ${currency.format(medianPrice)}; mean-to-median gap ${gapLabel}.`;
         track.dataset.chartTooltip = tooltip;
         track.setAttribute("aria-label", tooltip);
+        if (row.classList.contains("is-largest")) setTooltipHighlights(track, [{ text: `mean-to-median gap ${gapLabel}`, tone: "primary" }]);
         const gapPosition = gap / axisMax * 100;
         track.style.setProperty("--q2-position", `${gapPosition}%`);
         const stem = document.createElement("span");
@@ -4430,8 +4483,13 @@
         return `${city}, ${state} moved ${direction} ${positions} ${positions === 1 ? "position" : "positions"} (from rank ${rankAll} to ${rankValid})`;
       });
       const unchanged = summaries.length - changed.length;
-      document.querySelector("#q3-answer").textContent =
+      const answer = document.querySelector("#q3-answer");
+      answer.textContent =
         `${changeDescriptions.join("; ")}. The other ${unchanged} cities stay at the same rank. No ties in either ranking.`;
+      setAnswerText(answer, answer.textContent, changed.map(({ city, state, rankAll, rankValid, change }) => ({
+        text: `${city}, ${state} moved ${change > 0 ? "up" : "down"} ${Math.abs(change)} ${Math.abs(change) === 1 ? "position" : "positions"} (from rank ${rankAll} to rank ${rankValid})`,
+        tone: change > 0 ? "up" : "down"
+      })));
       document.querySelector("#q3-status").textContent =
         `${totalRows.toLocaleString("en-US")} sales across ${summaries.length} cities ranked with all rows; ${validRows.toLocaleString("en-US")} sales included under the valid-price rule.`;
 
@@ -4531,6 +4589,7 @@
             `Ranking change: ${movement.label}.`;
           group.setAttribute("aria-label", tooltip.replaceAll("\n", " "));
           group.dataset.chartTooltip = tooltip;
+          setTooltipHighlights(group, [{ text: `Ranking change: ${movement.label}.`, tone: summary.change > 0 ? "up" : summary.change < 0 ? "down" : "supporting" }]);
 
           const line = document.createElementNS(svgNs, "line");
           line.setAttribute("x1", lineStartX);
@@ -4708,6 +4767,11 @@
         : "none";
       document.querySelector("#q4-answer").textContent =
         `${leaders.length === 1 ? "The largest increase was" : "The largest increase was tied by"} ${leaderDescription}${leaders.length === 1 ? ". No other campus area ties." : "."} Campus areas with a decrease: ${decreaseDescription}.`;
+      const q4Answer = document.querySelector("#q4-answer");
+      setAnswerText(q4Answer, q4Answer.textContent, [
+        { text: leaderDescription, tone: "primary" },
+        ...(decreaseDescription === "none" ? [] : [{ text: decreaseDescription, tone: "negative" }])
+      ]);
 
       const includedRows = summaries.reduce((total, summary) =>
         total + summary.count2024 + summary.count2025, 0
@@ -4781,6 +4845,8 @@
           `percentage change: ${changeLabel}.`;
         track.dataset.chartTooltip = tooltip;
         track.setAttribute("aria-label", tooltip);
+        if (isLargest) setTooltipHighlights(track, [{ text: `percentage change: ${changeLabel}`, tone: "primary" }]);
+        else if (isDecrease) setTooltipHighlights(track, [{ text: `percentage change: ${changeLabel}`, tone: "negative" }]);
 
         const zero = document.createElement("span");
         zero.className = "q4-zero";
@@ -4929,6 +4995,11 @@
         (highestTies.length === 1 && lowestTies.length === 1
           ? "Neither result is tied."
           : "Ties are reported for each result.");
+      const q6Answer = document.querySelector("#q6-answer");
+      setAnswerText(q6Answer, q6Answer.textContent, [
+        { text: highestDescription, tone: "primary" },
+        { text: lowestDescription, tone: "secondary" }
+      ]);
 
       const includedRows = summaries.reduce((total, { count }) => total + count, 0);
       document.querySelector("#q6-status").textContent =
@@ -5024,6 +5095,8 @@
         dot.setAttribute("role", "img");
         dot.dataset.chartTooltip = tooltip;
         dot.setAttribute("aria-label", tooltip);
+        if (isHighest) setTooltipHighlights(dot, [{ text: `tax burden: ${q6Percentage.format(summary.burden)}%`, tone: "primary" }]);
+        else if (isLowest) setTooltipHighlights(dot, [{ text: `tax burden: ${q6Percentage.format(summary.burden)}%`, tone: "secondary" }]);
         track.append(dot);
 
         const value = document.createElement("span");
@@ -5106,6 +5179,11 @@
       const slowestDescription = slowest.map(describe).join("; ");
       document.querySelector("#q5-answer").textContent =
         `Fastest (lowest median): ${fastestDescription}. Slowest (highest median): ${slowestDescription}${slowest.length === 1 ? ". No other campus area ties." : "."}`;
+      const q5Answer = document.querySelector("#q5-answer");
+      setAnswerText(q5Answer, q5Answer.textContent, [
+        { text: fastestDescription, tone: "primary" },
+        { text: slowestDescription, tone: "secondary" }
+      ]);
 
       const includedRows = summaries.reduce((total, { count }) => total + count, 0);
       document.querySelector("#q5-status").textContent =
@@ -5195,6 +5273,8 @@
         mark.setAttribute("role", "img");
         mark.dataset.chartTooltip = tooltip;
         mark.setAttribute("aria-label", tooltip);
+        if (isFastest) setTooltipHighlights(mark, [{ text: `median days on market: ${summary.median} ${summary.median === 1 ? "day" : "days"}`, tone: "primary" }]);
+        else if (isSlowest) setTooltipHighlights(mark, [{ text: `median days on market: ${summary.median} ${summary.median === 1 ? "day" : "days"}`, tone: "secondary" }]);
         mark.setAttribute("aria-hidden", "false");
         const value = document.createElement("span");
         value.className = "q5-value";
@@ -5345,6 +5425,7 @@
           answer.textContent =
             `Lowest median sale price for exactly ${beds} ${beds === 1 ? "bedroom" : "bedrooms"}: ${lowestDescription}.` +
             (lowestCities.length === 1 ? " No other city ties." : " These cities tie.");
+          setAnswerText(answer, answer.textContent, [{ text: lowestDescription, tone: "secondary" }]);
           status.textContent =
             `${includedSales.toLocaleString("en-US")} qualifying sales across ${summaries.filter(({ count }) => count > 0).length} cities; all 18 cities are included in the table.`;
 
@@ -5410,6 +5491,7 @@
               `number of sales: ${summary.count.toLocaleString("en-US")}.`;
             track.dataset.chartTooltip = tooltip;
             track.setAttribute("aria-label", tooltip);
+            if (isLowest) setTooltipHighlights(track, [{ text: `median sale price: ${formatQ7Currency(summary.median)}`, tone: "secondary" }]);
             const fill = document.createElement("span");
             fill.className = "q7-fill";
             fill.setAttribute("aria-hidden", "true");
@@ -5602,6 +5684,7 @@
           answer.textContent =
             `Shortest median days on market for sales from ${selectedRange}: ${leaders}.` +
             (shortestCities.length === 1 ? " No other city ties." : " These cities tie.");
+          setAnswerText(answer, answer.textContent, [{ text: leaders, tone: "primary" }]);
           status.textContent =
             `${includedSales.toLocaleString("en-US")} qualifying ${includedSales === 1 ? "sale" : "sales"} across ${activeCities.length} ${activeCities.length === 1 ? "city" : "cities"}; all 18 cities are shown in the table.`;
 
@@ -5667,6 +5750,7 @@
               `number of sales used: ${summary.count.toLocaleString("en-US")}.`;
             track.dataset.chartTooltip = tooltip;
             track.setAttribute("aria-label", tooltip);
+            if (isShortest) setTooltipHighlights(track, [{ text: `median days on market: ${formatDays(summary.median)}`, tone: "primary" }]);
             const fill = document.createElement("span");
             fill.className = "q8-fill";
             fill.setAttribute("aria-hidden", "true");
@@ -5853,6 +5937,10 @@
             `${totalSales.toLocaleString("en-US")} sales were recorded for ${cityLabel} in ${year}. ` +
             `${leaders.length === 1 ? "The month with the most sales was" : "The months with the most sales were"} ` +
             `${monthList} (${maximumSales.toLocaleString("en-US")} ${maximumSales === 1 ? "sale" : "sales"}${leaders.length > 1 ? " each" : ""}).`;
+          setAnswerText(answer, answer.textContent, [
+            { text: monthList, tone: "primary" },
+            { text: `(${maximumSales.toLocaleString("en-US")} ${maximumSales === 1 ? "sale" : "sales"}${leaders.length > 1 ? " each" : ""})`, tone: "primary" }
+          ]);
           status.textContent =
             `${totalSales.toLocaleString("en-US")} total sales for ${cityLabel} in ${year}.`;
         }
@@ -5939,6 +6027,7 @@
           const bar = document.createElement("span");
           const isLeader = totalSales > 0 && count === maximumSales;
           bar.className = `q9-bar${isLeader ? " q9-leading" : ""}`;
+          if (isLeader) setTooltipHighlights(barArea, [{ text: `${count.toLocaleString("en-US")} ${count === 1 ? "sale" : "sales"}.`, tone: "primary" }]);
           bar.setAttribute("aria-hidden", "true");
           const barHeight = count / axisMaximum * 100;
           bar.style.height = `${barHeight}%`;
@@ -6150,6 +6239,7 @@
               ? `; ${missingDistanceCount.toLocaleString("en-US")} matching ` +
                 `${missingDistanceCount === 1 ? "sale has" : "sales have"} no valid distance.`
               : ".");
+          setAnswerText(answer, answer.textContent, [{ text: medianLabel, tone: "primary" }]);
           status.textContent =
             `${matchingCount.toLocaleString("en-US")} matching ${matchingNoun}; ` +
             `${distanceCount.toLocaleString("en-US")} used to calculate the median.` +
@@ -6168,7 +6258,7 @@
           "Each bar covers a 1-mile interval; hover over or focus a bar to see its interval and count.";
         const summary = document.createElement("div");
         summary.className = "q10-summary";
-        addSummaryItem(summary, "Median distance to campus", medianLabel);
+        addSummaryItem(summary, "Median distance to campus", medianLabel, "q10-summary-median");
         addSummaryItem(summary, "Total matching sales", matchingCount.toLocaleString("en-US"));
         if (missingDistanceCount > 0) {
           addSummaryItem(
