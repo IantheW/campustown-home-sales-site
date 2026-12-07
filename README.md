@@ -1,51 +1,42 @@
-# College-town home sales
+# College-Town Housing Market Analysis
 
-## Start here (delete this section before you submit)
-
-This repository is your starting point for the Home Sales case. It already holds the dataset, its description sheet, project instructions for your AI coding agent, and outlines of the README and agent log that the case asks for.
-
-1. **Turn on GitHub Pages.** In this repository, open **Settings**, then **Pages**. Under "Build and deployment," set **Source** to **GitHub Actions**. GitHub may suggest workflows to add. Skip them: this repository already has one, `.github/workflows/pages.yml`.
-2. **Publish for the first time.** Open the **Actions** tab, choose **Publish site to GitHub Pages** in the sidebar, click **Run workflow**, then click **Run workflow** again to confirm. If the tab already shows a failed run from when you created the repository, that's expected: Pages wasn't turned on yet. When the new run shows a green check, your site is at `https://your-username.github.io/your-repo-name/`. It shows a placeholder page until you replace `index.html`.
-
-    From then on, every push to the main branch publishes the site within a few minutes. If the live site doesn't show a change, open the **Actions** tab. A red X means the publish failed, and the run's log says why.
-3. **Open the repository in your AI coding agent.** Its project instructions are in `AGENTS.md`. If your agent reads its instructions from a file with a different name, check its documentation and copy `AGENTS.md` to that name. Add to the instructions as you learn what your agent needs.
-4. **Read `docs/data_description_sheet.md`** before you ask the agent for any analysis.
-5. **Build in small steps,** as the setup guide describes. Add an entry to `AGENT_LOG.md` each time you work with the agent.
-6. **Fill in every section below** before you submit.
-
-| Path | What it is |
-|---|---|
-| `index.html` | A placeholder page. Replace it with your site. |
-| `data/college_town_home_sales.csv` | The dataset, version 1.0: 35,442 rows. Your site reads this file. |
-| `data/college_town_home_sales.xlsx`, `.sqlite`, `.duckdb`, `.parquet` | The same data in Excel, SQLite, DuckDB and Parquet formats, with identical values |
-| `docs/data_description_sheet.md` | What every column means, and five problems in the data |
-| `AGENTS.md` | Project instructions for your AI coding agent |
-| `AGENT_LOG.md` | Your agent log |
-| `scripts/` | Scripts that make smaller data files for the site |
-| `.github/workflows/pages.yml` | Publishes the site to GitHub Pages each time you push to main. It publishes your files as they are. If you switch to a framework that needs a build step, have your agent update it. |
-
-Don't edit any of the five dataset files. Your site needs only the CSV file. The other formats make it easier to check numbers a second way, for example with a pivot table in Excel or a SQL query on the SQLite file. In SQLite and DuckDB, the table is named `home_sales`.
-
-## What this site is for
-
-This site will present completed home sales around 11 university campuses. The dataset contains 35,442 sales in 18 cities and towns across 11 states, collected in March 2026.
+An interactive analysis of completed home sales around 11 university campuses, covering 35,442 records in 18 cities and towns across 11 states. The site calculates its results from the included CSV dataset in the browser.
 
 ## Live site
 
-https://your-username.github.io/your-repo-name/
+https://ianthew.github.io/campustown-home-sales-site/
 
-## Data notes
+## What the site covers
 
-Each row represents one completed sale. Values are reported by the collection source and were not verified against county records. `listing_id`, rather than street address, is the row key; street addresses can repeat for distinct units or sales. Dates may be missing, and days on market should be calculated as `contract_date - list_date` only where both dates are present—not as `sale_date - list_date`. Sale prices include implausible values, `home_type` is unreliable, and some property values are impossible (including zero living area). Missing values are empty in CSV and Excel, and `NULL` in SQLite, DuckDB, and Parquet. No site-specific analysis or figures have been created yet.
+The analysis answers ten questions: which city has the highest median sale price; where mean prices diverge most from medians; how price rules change city rankings; how campus-area medians changed from 2024 to 2025; campus-area days on market and property-tax burden; city prices by bedroom count; days on market across a selected budget; monthly sales by city and year; and sale counts and campus distance for a selected campus, budget, and bedroom minimum.
 
-## Tools we used
+The Market Explorer adds a U.S. city map, combined filters, four summary metrics, city-to-city comparisons, a sortable city summary, and shareable filter URLs. Questions include charts, tables, and responsive controls. Light and dark themes, question navigation, and chart tooltips are included. An Insights section compares price distributions before and after the common price rule and reflects on coding-agent use.
 
-_Replace this line with your AI coding agent or agents, and any libraries and other tools you used._
+## Data and methods
+
+The dataset is version 1.0, collected in March 2026. Values are reported by the collection source and are not independently verified against county records. Price-based questions and the dashboard use the inclusive $10,000–$5,000,000 range (35,371 sales); Q2 uses every row to show the effect of outliers, Q3 compares all rows with the valid-price range, and Insights compares both populations. Q9 counts dated sales without a price rule. Q10 applies its selected budget and bedroom minimum within the common price range.
+
+Other question-specific rules: Q4 groups by campus and closing year (2024/2025); Q5 calculates days on market as contract date minus list date and requires both dates; Q6 includes valid-price sales only when annual property tax is greater than $0 and strictly less than 10% of sale price, using the same qualifying sales in numerator and denominator; Q8 applies its selected price range within the common range and also requires both listing and contract dates. Missing values are not treated as zero. Repeated addresses remain separate sales; `listing_id` identifies records. Recorded campus distances are straight-line distances, and missing feature values are treated as Unknown in the dashboard. See [the data description sheet](docs/data_description_sheet.md) and the site's Data and Methods section for details.
+
+## Tools
+
+GitHub Copilot and OpenAI Codex assisted development. The site uses HTML, CSS, and vanilla JavaScript, with local Leaflet assets for the map and Manrope/Inter fonts. GitHub Pages publishes the repository files directly through GitHub Actions. Validation recorded in [AGENT_LOG.md](AGENT_LOG.md) includes independent CSV and SQLite calculations, Python checks, Chromium/Playwright responsive and interaction checks, JavaScript syntax checks with Node.js, and `git diff --check`.
+
+## Design rounds
+
+Four design rounds used human feedback to refine the finished site: Round 1 established page layout and navigation; Round 2 added the K1 visual identity, typography, and licensed local fonts; Round 3 improved chart clarity, layout balance, map behavior, and mobile use; Round 4 strengthened visual hierarchy, shortened explanatory text, and unified chart highlights across light and dark themes. Later follow-ups refined the Market Explorer layout, charts, mobile map, and question navigation.
+
+## Repository structure and local setup
+
+- `index.html`, `design-system.css` — site markup, calculations, interactions, and styling
+- `data/` — source data in CSV, Excel, SQLite, DuckDB, and Parquet formats; the site reads the CSV
+- `docs/data_description_sheet.md` — dataset fields, limitations, and guidance
+- `vendor/` — local Leaflet, map boundaries, fonts, and their license files
+- `AGENTS.md`, `AGENT_LOG.md` — project instructions and development/validation history
+- `.github/workflows/pages.yml` — static GitHub Pages deployment
+
+To run locally, clone the repository and serve its root with any static HTTP server, then open its local URL. For example, with Python installed, run `python -m http.server 8000` from the repository root and visit `http://localhost:8000`. The CSV is loaded using a relative URL, so opening `index.html` directly as a file is not supported. No dependency install or build step is required.
 
 ## Citation
 
 College-town home sales dataset, version 1.0 (2026). University of Illinois-Deloitte Foundation Center for Business Emerging Technologies. Data collected March 2026.
-
-## Who did what
-
-_For teams: replace this line with each member's name and what they did. If you worked alone, delete this section._
