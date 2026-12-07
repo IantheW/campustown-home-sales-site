@@ -394,11 +394,11 @@ input[type="range"] { accent-color: var(--accent); }
 
 @media (min-width: 64.01rem) {
   .explorer-controls {
-    grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
   .map-panel #dashboard-map {
-    height: 26rem;
-    min-height: 18rem;
+    height: clamp(24rem, 42vw, 34rem);
+    min-height: 24rem;
   }
 
   .question-section:has(> .question-details) {

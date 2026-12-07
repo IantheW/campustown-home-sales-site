@@ -116,27 +116,25 @@
     .section-content { padding-top:0.35rem; }
     @media (prefers-reduced-motion:reduce) { *,*::before,*::after { scroll-behavior:auto !important; animation-duration:0.01ms !important; transition-duration:0.01ms !important; } }
 
-    .explorer-controls { display:grid; grid-template-columns:minmax(0,1.05fr) minmax(0,0.95fr); gap:1rem; align-items:stretch; margin-top:1rem; }
+    .explorer-controls { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1rem; align-items:start; margin-top:1rem; }
     .filter-panel, .map-panel { min-width:0; padding:1rem; border:1px solid var(--line); border-radius:0.75rem; background:var(--surface); }
-    .filter-panel > summary { display:none; cursor:pointer; list-style:none; font-weight:700; }
+    .filter-panel > summary { display:block; cursor:pointer; list-style:none; font-weight:700; }
     .filter-panel > summary::-webkit-details-marker { display:none; }
     .filter-panel:not([open]) > summary { display:block; }
     .filter-panel > summary::after { content:"＋"; float:right; color:var(--accent); }
     .filter-panel[open] > summary::after { content:"−"; }
     .filter-panel:not([open]) .collapsed-summary { display:block; }
     .filter-panel .dashboard-filters { margin-top:0.75rem; }
-    .filter-panel .dashboard-comparison-controls { margin:0.75rem 0 0; }
-    .filter-panel .dashboard-comparison-controls .dashboard-field { min-width:0; }
-    .filter-panel .dashboard-comparison-controls label { display:block; margin-bottom:0.35rem; font-weight:650; }
-    .filter-panel .dashboard-comparison-controls select { width:100%; min-width:0; min-height:2.75rem; padding:0.5rem 0.65rem; border:1px solid var(--control-border); border-radius:0.4rem; }
-    .map-panel .dashboard-feature { margin-top:0; }
-    .explorer-controls > .map-panel { margin-top:0; }
-    .map-panel #dashboard-map { height:26rem; min-height:18rem; }
-    .explorer-actions { grid-column:1 / -1; margin-top:0; }
-    .dashboard-results-grid { display:grid; grid-template-columns:minmax(0,1.35fr) minmax(19rem,0.85fr); gap:1rem; align-items:start; margin-top:1rem; }
-    .dashboard-results-grid > #dashboard-chart { min-width:0; margin:0; }
-    .dashboard-results-grid > .dashboard-feature { min-width:0; margin:0; padding:1rem; border:1px solid var(--line); border-radius:0.75rem; background:var(--surface); box-shadow:var(--shadow); }
-    .dashboard-results-grid > .dashboard-feature h3 { margin-top:0; }
+    .comparison-panel { min-width:0; margin:0; padding:1rem; border:1px solid var(--line); border-radius:0.75rem; background:var(--surface); box-shadow:var(--shadow); }
+    .comparison-panel h3 { margin:0 0 0.4rem; font-size:1.2rem; }
+    .comparison-panel .dashboard-comparison-controls { margin:0.75rem 0; }
+    .comparison-panel .dashboard-comparison-controls .dashboard-field { min-width:0; }
+    .comparison-panel .dashboard-comparison-controls label { display:block; margin-bottom:0.35rem; font-weight:650; }
+    .comparison-panel .dashboard-comparison-controls select { width:100%; min-width:0; min-height:2.75rem; padding:0.5rem 0.65rem; border:1px solid var(--control-border); border-radius:0.4rem; }
+    .map-panel.dashboard-feature { margin:1rem 0 0; padding:1rem; }
+    .explorer-controls > .comparison-panel { margin:0; }
+    .map-panel #dashboard-map { height:clamp(24rem,42vw,34rem); min-height:24rem; }
+    .explorer-actions { margin-top:0.75rem; }
     .results-heading { display:flex; align-items:baseline; justify-content:space-between; gap:1rem; margin-top:1.5rem; }
     .results-heading h3 { margin:0; font-size:1.2rem; }
     .fixed-vs-filtered { margin:0; color:var(--muted); font-size:0.875rem; }
@@ -2518,12 +2516,10 @@
         padding: 0.8rem;
       }
 
-      .explorer-controls, .dashboard-results-grid { grid-template-columns:minmax(0,1fr); }
+      .explorer-controls { grid-template-columns:minmax(0,1fr); }
       .filter-panel { padding:0.8rem; }
-      .filter-panel > summary { display:block; }
       .filter-panel:not([open]) .dashboard-filters,
-      .filter-panel:not([open]) #dashboard-price-help,
-      .filter-panel:not([open]) .dashboard-comparison-controls { display:none; }
+      .filter-panel:not([open]) #dashboard-price-help { display:none; }
       .filter-panel:not([open]) .collapsed-summary { display:block; }
       .map-panel { padding:0.8rem; }
       .results-heading { display:block; }
@@ -2536,14 +2532,9 @@
       .hero-stat:last-child { grid-column:1 / -1; }
       .topbar-inner { gap:0.25rem; }
 
-      #dashboard-map {
-        height: 48vh;
-        min-height: 18rem;
-      }
-
       .map-panel #dashboard-map {
-        height: 18rem;
-        min-height: 18rem;
+        height: 15rem;
+        min-height: 15rem;
       }
 
       .dashboard-comparison-controls,
@@ -3451,7 +3442,7 @@
 
     @media (min-width:40.01rem) and (max-width:64rem) {
       .topbar .nav-links.desktop a { padding-inline:0.45rem; font-size:0.8rem; }
-      .explorer-controls, .dashboard-results-grid { grid-template-columns:minmax(0,1fr); }
+      .explorer-controls { grid-template-columns:minmax(0,1fr); }
       .filter-panel .dashboard-filters { grid-template-columns:repeat(3,minmax(0,1fr)); }
     }
 
@@ -3510,9 +3501,21 @@
       <h2 id="dashboard-heading">Interactive Market Explorer</h2>
       <p class="intro">Filter sales, compare two cities, and sort campus-town summaries. Price limits are inclusive; other questions stay fixed.</p>
       <details class="method-disclosure"><summary>Filter and data notes</summary><p>Bedrooms match the exact count. Days on market requires both dates. Distance uses recorded <code>miles_to_campus</code>; missing feature values are Unknown. A narrowed distance range includes only known distances.</p></details>
+      <section class="dashboard-feature map-panel" aria-labelledby="dashboard-map-heading">
+        <h3 id="dashboard-map-heading">Explore sales by city</h3>
+        <p class="dashboard-method">Select a marker to filter the dashboard. Nearby markers open a city chooser.</p>
+        <div class="dashboard-map-frame">
+          <div id="dashboard-map" role="application" aria-label="Map of the 18 cities in the dataset"></div>
+        </div>
+        <div class="dashboard-map-legend" aria-label="Map marker legend">
+          <span><i class="dashboard-map-dot selected" aria-hidden="true"></i>Selected city</span>
+          <span><i class="dashboard-map-dot" aria-hidden="true"></i>Other cities</span>
+        </div>
+        <p id="dashboard-map-status" class="dashboard-map-status" role="status" aria-live="polite"></p>
+      </section>
       <div class="explorer-controls">
         <details class="filter-panel" id="dashboard-filter-panel" open>
-          <summary><span>Controls</span><span class="collapsed-summary" id="dashboard-filter-summary"></span></summary>
+          <summary><span>Explorer Filters</span><span class="collapsed-summary" id="dashboard-filter-summary"></span></summary>
       <div class="dashboard-filters" aria-label="Market filters">
         <div class="dashboard-field">
           <label for="dashboard-city">City and state</label>
@@ -3527,7 +3530,7 @@
           </select>
         </div>
         <div class="dashboard-field">
-          <label for="dashboard-bedrooms">Number of bedrooms (exact count)</label>
+          <label for="dashboard-bedrooms">Number of bedrooms</label>
           <select id="dashboard-bedrooms" disabled>
             <option value="any">Loading bedroom counts…</option>
           </select>
@@ -3593,33 +3596,28 @@
       <p id="dashboard-price-help" class="dashboard-distance-help">
         Enter whole-dollar limits within $10,000–$5,000,000; both limits are inclusive.
       </p>
-        <div class="dashboard-comparison-controls">
-          <div class="dashboard-field">
-            <label for="dashboard-compare-a">City A</label>
-            <select id="dashboard-compare-a" disabled>
-              <option value="">Loading cities…</option>
-            </select>
-          </div>
-          <div class="dashboard-field">
-            <label for="dashboard-compare-b">City B</label>
-            <select id="dashboard-compare-b" disabled>
-              <option value="">Loading cities…</option>
-            </select>
-          </div>
-        </div>
         </details>
-      <section class="dashboard-feature map-panel" aria-labelledby="dashboard-map-heading">
-        <h3 id="dashboard-map-heading">Explore sales by city</h3>
-        <p class="dashboard-method">Select a city marker to filter. Nearby markers open a city chooser.</p>
-        <div class="dashboard-map-frame">
-          <div id="dashboard-map" role="application" aria-label="Map of the 18 cities in the dataset"></div>
-        </div>
-        <div class="dashboard-map-legend" aria-label="Map marker legend">
-          <span><i class="dashboard-map-dot selected" aria-hidden="true"></i>Selected city</span>
-          <span><i class="dashboard-map-dot" aria-hidden="true"></i>Other cities</span>
-        </div>
-        <p id="dashboard-map-status" class="dashboard-map-status" role="status" aria-live="polite"></p>
-      </section>
+        <section class="dashboard-feature comparison-panel" aria-labelledby="dashboard-comparison-heading">
+          <h3 id="dashboard-comparison-heading">Compare two cities</h3>
+          <div class="dashboard-comparison-controls">
+            <div class="dashboard-field">
+              <label for="dashboard-compare-a">City A</label>
+              <select id="dashboard-compare-a" disabled>
+                <option value="">Loading cities…</option>
+              </select>
+            </div>
+            <div class="dashboard-field">
+              <label for="dashboard-compare-b">City B</label>
+              <select id="dashboard-compare-b" disabled>
+                <option value="">Loading cities…</option>
+              </select>
+            </div>
+          </div>
+          <p class="dashboard-method comparison-hint">Uses shared filters and ignores the single-city selection.</p>
+          <div id="dashboard-comparison" class="dashboard-comparison-grid"></div>
+          <p id="dashboard-comparison-status" class="dashboard-comparison-status"
+            role="status" aria-live="polite"></p>
+        </section>
       </div>
       <div class="dashboard-actions explorer-actions">
         <button id="dashboard-reset" type="button">Reset Filters</button>
@@ -3645,17 +3643,7 @@
           <output id="dashboard-median-distance">—</output>
         </div>
       </div>
-      <div class="dashboard-results-grid">
       <div id="dashboard-chart"></div>
-      <section class="dashboard-feature" aria-labelledby="dashboard-comparison-heading">
-        <h3 id="dashboard-comparison-heading">Compare two cities</h3>
-        <p class="dashboard-method">Compares both cities using shared filters, ignoring the single-city selection.</p>
-
-        <div id="dashboard-comparison" class="dashboard-comparison-grid"></div>
-        <p id="dashboard-comparison-status" class="dashboard-comparison-status"
-          role="status" aria-live="polite"></p>
-      </section>
-      </div>
       <section class="dashboard-feature city-summary" aria-labelledby="dashboard-summary-heading">
         <h3 id="dashboard-summary-heading">City summary</h3>
         <p class="dashboard-method">Summaries follow current filters. Choose a sort field and direction.</p>
@@ -6841,12 +6829,11 @@
           if (!window.L) throw new Error("The local Leaflet library did not load.");
           if (!locatedCities.length) throw new Error("No city coordinates are available.");
 
-          const isDesktopMap = window.matchMedia("(min-width: 64.01rem)").matches;
           const isMobileMap = window.matchMedia("(max-width: 40rem)").matches;
           cityMap = L.map("dashboard-map", {
             scrollWheelZoom: false,
             zoomControl: true,
-            zoomSnap: 1
+            zoomSnap: 0.5
           });
           cityBoundaries = L.geoJSON({ type: "FeatureCollection", features }, {
             style: {
@@ -6855,16 +6842,15 @@
             },
             attribution: '<a href="https://github.com/topojson/us-atlas">U.S. state boundaries</a> © Mike Bostock, us-atlas'
           }).addTo(cityMap);
-          const initialMapBounds = isMobileMap
-            ? L.latLngBounds(locatedCities.map(([, city]) => [city.latitude, city.longitude])).pad(0.08)
-            : [[24.3, -125], [49.5, -66.9]];
+          const initialMapBounds = L.latLngBounds(
+            locatedCities.map(([, city]) => [city.latitude, city.longitude])
+          ).pad(isMobileMap ? 0.08 : 0.16);
           cityMap.fitBounds(initialMapBounds, {
-            padding: isMobileMap ? [12, 12] : [4, 4],
-            maxZoom: 5,
+            padding: isMobileMap ? [12, 12] : [24, 24],
+            maxZoom: isMobileMap ? 5 : 5.5,
             animate: false
           });
-          if (isDesktopMap && state.city === "all") {
-            cityMap.options.zoomSnap = 0.5;
+          if (isMobileMap && window.innerWidth > 22 * 16) {
             cityMap.setZoom(cityMap.getZoom() + 0.5, { animate: false });
           }
           const selectMapCity = (key) => {
