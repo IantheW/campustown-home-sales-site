@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>College-town home sale prices</title>
+  <title>College-Town Housing Market</title>
   <link rel="icon" href="data:,">
   <link rel="stylesheet" href="vendor/leaflet/leaflet.css"
     integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="anonymous">
@@ -88,9 +88,9 @@
     .mobile-menu[open] .nav-links { position:absolute; top:calc(100% + 0.4rem); right:0; display:grid; min-width:13rem; padding:0.4rem; border:1px solid var(--line); border-radius:0.65rem; background:var(--surface); box-shadow:var(--shadow); }
     .topbar a:focus-visible, .topbar summary:focus-visible { outline:3px solid var(--accent); outline-offset:2px; }
 
-    .hero { margin:0 0 2rem; padding:clamp(1.25rem,4vw,3rem); border:1px solid var(--line); border-radius:1rem; background:var(--surface); }
+    .hero { margin:0 0 2rem; padding:clamp(1.25rem,4vw,3rem); border:1px solid var(--line); border-radius:1rem; background:var(--surface); text-align:center; }
     .hero .eyebrow { margin:0 0 0.5rem; color:var(--accent); font-size:0.8rem; font-weight:700; letter-spacing:0.08em; text-transform:uppercase; }
-    .hero h1 { max-width:52rem; }
+    .hero h1 { max-width:none; margin-inline:auto; white-space:nowrap; }
     .hero-stats { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:0.75rem; margin-top:1.5rem; }
     .hero-stat { padding:0.9rem 1rem; border:1px solid var(--line); border-radius:0.65rem; }
     .hero-stat span { display:block; color:var(--muted); font-size:0.85rem; }
@@ -218,6 +218,19 @@
       font-size: 1.15rem;
       font-weight: 650;
     }
+
+    .question-kicker { display:grid; grid-template-columns:auto 1fr; align-items:center; gap:0.75rem; width:100%; }
+    .question-number { display:grid; place-items:center; min-width:2.6rem; height:2.6rem; padding:0 0.5rem; border-radius:0.75rem; color:var(--surface); background:var(--accent); font:800 0.88rem Manrope,sans-serif; letter-spacing:.03em; }
+    .question-name { display:block; font-size:.88rem; color:var(--muted); font-weight:600; }
+    .answer-card { margin:1rem 0; padding:1rem 1.15rem; border:1px solid var(--line); border-left:4px solid var(--accent); border-radius:0.85rem; background:color-mix(in srgb,var(--wash) 55%,var(--surface)); box-shadow:var(--shadow); }
+    .answer-card::before { content:"Answer"; display:block; margin-bottom:.3rem; color:var(--accent); font-size:.68rem; font-weight:800; letter-spacing:.1em; text-transform:uppercase; }
+    .answer-card .answer { font-size:1.05rem; line-height:1.55; }
+    .question-prompt { max-width:78ch; margin:1rem 0 .65rem; color:var(--muted); font-size:.96rem; line-height:1.55; }
+    .answer-card strong { color:var(--accent); font-weight:800; }
+    .method-disclosure { margin:1rem 0; border:1px solid var(--line); border-radius:.75rem; background:var(--surface); }
+    .method-disclosure summary { padding:.65rem .85rem; color:var(--muted); cursor:pointer; font-size:.85rem; font-weight:650; }
+    .method-disclosure p { margin:0; padding:0 .85rem .8rem; color:var(--muted); font-size:.88rem; }
+    .hero-note { max-width:54rem; margin-inline:auto; }
 
     .chart {
       margin: 1.5rem 0 0;
@@ -3469,8 +3482,8 @@
 <body>
   <div id="top"></div>
   <nav class="topbar" aria-label="Primary navigation"><div class="topbar-inner">
-    <a href="#top" class="brand-link" aria-label="College-town home sales, top">Market brief</a>
-    <div class="nav-links desktop"><a href="#market-explorer">Market Explorer</a><a href="#q1">Q1–Q10</a><a href="#insights">Insights</a><a href="#data-methods">Data and Methods</a></div>
+    <a href="#top" class="brand-link" aria-label="College-town housing market, top">Housing market</a>
+    <div class="nav-links desktop"><a href="#market-explorer">Explorer</a><a href="#q1">Questions</a><a href="#insights">Insights</a><a href="#data-methods">Methods</a></div>
     <details class="mobile-menu"><summary aria-label="Open navigation menu">Menu</summary><div class="nav-links"><a href="#market-explorer">Market Explorer</a><a href="#q1">Q1–Q10</a><a href="#insights">Insights</a><a href="#data-methods">Data and Methods</a></div></details>
 <button id="theme-toggle" class="theme-toggle" type="button" aria-pressed="false"
         aria-label="Switch to dark mode">Dark mode</button>
@@ -3479,28 +3492,16 @@
 
     <header class="hero">
       <p class="eyebrow">College-town housing market · 2023–2026</p>
-      <h1>What does a typical home cost in each college town?</h1>
-      <p class="intro">
-        Median sale prices for completed home sales in the College-town home sales dataset,
-        grouped by city and state.
-      </p>
+      <h1>College-Town Housing Market</h1>
+      <p class="intro">A data-led view of home prices, market timing, and campus-area trends.</p>
       <div class="hero-stats" aria-label="Fixed dataset statistics"><div class="hero-stat"><span>Cities</span><strong>18</strong></div><div class="hero-stat"><span>Valid sales</span><strong>35,371</strong></div><div class="hero-stat"><span>Overall median sale price</span><strong>$410,000</strong></div></div>
-      <p class="hero-note">Fixed dataset figures use sales priced $10,000–$5,000,000 inclusive. Dashboard KPIs below update with your filters.</p>
+      <p class="hero-note">18 college towns · 35,371 sales priced $10,000–$5,000,000 · March 2026 dataset. Explorer metrics update with your filters.</p>
     </header>
 
     <section id="market-explorer" class="question-section" aria-labelledby="dashboard-heading">
       <h2 id="dashboard-heading">Interactive Market Explorer</h2>
-      <p class="intro">
-        Explore completed sales with a shared set of filters. The dashboard uses sale prices from
-        $10,000 to $5,000,000, inclusive; these filters do not change Q1–Q10 or Insights.
-      </p>
-      <p class="dashboard-method">
-        Bedrooms are an exact count. Days on market is contract date minus list date when both dates
-        are valid. Distance uses <code>miles_to_campus</code>. Blank feature values are Unknown,
-        not No. By default, sales with missing distances remain included; when the distance range
-        is narrowed below the dataset's full observed range, only sales with known distances in
-        the inclusive range qualify.
-      </p>
+      <p class="intro">Filter sales, compare two cities, and sort campus-town summaries. Price limits are inclusive; other questions stay fixed.</p>
+      <details class="method-disclosure"><summary>Filter and data notes</summary><p>Bedrooms match the exact count. Days on market requires both dates. Distance uses recorded <code>miles_to_campus</code>; missing feature values are Unknown. A narrowed distance range includes only known distances.</p></details>
       <div class="explorer-controls">
         <details class="filter-panel" id="dashboard-filter-panel" open>
           <summary><span>Controls</span><span class="collapsed-summary" id="dashboard-filter-summary"></span></summary>
@@ -3601,10 +3602,7 @@
         </details>
       <section class="dashboard-feature map-panel" aria-labelledby="dashboard-map-heading">
         <h3 id="dashboard-map-heading">Explore sales by city</h3>
-        <p class="dashboard-method">
-          Each marker is positioned at the median latitude and longitude of that city's recorded sales.
-          Select a marker to filter by city. Nearby markers open a list of cities to choose from.
-        </p>
+        <p class="dashboard-method">Select a city marker to filter. Nearby markers open a city chooser.</p>
         <div class="dashboard-map-frame">
           <div id="dashboard-map" role="application" aria-label="Map of the 18 cities in the dataset"></div>
         </div>
@@ -3643,10 +3641,7 @@
       <div id="dashboard-chart"></div>
       <section class="dashboard-feature" aria-labelledby="dashboard-comparison-heading">
         <h3 id="dashboard-comparison-heading">Compare two cities</h3>
-        <p class="dashboard-method">
-          This comparison applies the shared year, bedroom, price, distance, garage, basement, and
-          fireplace filters to both cities. It ignores the single-city filter above.
-        </p>
+        <p class="dashboard-method">Compares both cities using shared filters, ignoring the single-city selection.</p>
 
         <div id="dashboard-comparison" class="dashboard-comparison-grid"></div>
         <p id="dashboard-comparison-status" class="dashboard-comparison-status"
@@ -3655,113 +3650,98 @@
       </div>
       <section class="dashboard-feature city-summary" aria-labelledby="dashboard-summary-heading">
         <h3 id="dashboard-summary-heading">City summary</h3>
-        <p class="dashboard-method">
-          City summaries use the current dashboard filters, including the selected city when one is set.
-          Choose a sort field and direction. Unavailable medians stay at the bottom.
-        </p>
+        <p class="dashboard-method">Summaries follow current filters. Choose a sort field and direction.</p>
         <div id="dashboard-city-summary"></div>
       </section>
     </section>
 
-    <section class="question-section" aria-labelledby="q1-heading"><details class="question-details" id="q1" open><summary><span class="question-title" id="q1-heading" role="heading" aria-level="2">Q1</span></summary><div class="section-content">
-      <p id="q1-answer" class="answer" aria-live="polite"></p>
-      <p class="method">
+    <section class="question-section" aria-labelledby="q1-heading"><details class="question-details" id="q1" open><summary><span class="question-kicker"><span class="question-number">Q1</span><span class="question-title" id="q1-heading" role="heading" aria-level="2">City price leader<span class="question-name">Median sale price by city</span></span></span></summary><div class="section-content">
+      <p class="question-prompt">Which city has the highest median sale price?</p>
+      <div class="answer-card"><p id="q1-answer" class="answer" aria-live="polite"></p></div>
+      <details class="method-disclosure"><summary>Calculation method</summary><p>
         <strong>Price rule:</strong> Only sales with prices from $10,000 to $5,000,000,
         inclusive, are included. City and state are grouped together. Repeated street addresses
         are retained and are not deduplicated.
-      </p>
+      </p></details>
       <p id="status" class="status">Loading the sales data…</p>
       <div id="results"></div>
     </div></details></section>
 
-    <section class="question-section" aria-labelledby="q2-heading"><details class="question-details" id="q2" open><summary><span class="question-title" id="q2-heading" role="heading" aria-level="2">Q2</span></summary><div class="section-content">
-      <p class="intro">
-        Which city’s mean sale price is furthest above its median, as a percent of the median?
-      </p>
-      <p id="q2-answer" class="answer" aria-live="polite"></p>
-      <p id="q2-explanation" class="q2-explanation"></p>
-      <p class="q2-method">
+    <section class="question-section" aria-labelledby="q2-heading"><details class="question-details" id="q2" open><summary><span class="question-kicker"><span class="question-number">Q2</span><span class="question-title" id="q2-heading" role="heading" aria-level="2">Mean vs median<span class="question-name">Where high prices widen the gap</span></span></span></summary><div class="section-content">
+      <p class="question-prompt">Which city’s mean sale price is furthest above its median, as a percent of the median?</p>
+      <div class="answer-card"><p id="q2-answer" class="answer" aria-live="polite"></p><p id="q2-explanation" class="q2-explanation"></p></div>
+      <details class="method-disclosure"><summary>Calculation method</summary><p>
         All rows are included with no price rule. Cities are grouped by city and state; repeated
         street addresses are retained.
-      </p>
+      </p></details>
       <p id="q2-status" class="status">Loading the full dataset for Q2…</p>
       <div id="q2-results"></div>
     </div></details></section>
 
-    <section class="question-section" aria-labelledby="q3-heading"><details class="question-details" id="q3" open><summary><span class="question-title" id="q3-heading" role="heading" aria-level="2">Q3</span></summary><div class="section-content">
-      <p class="intro">
-        Which cities change rank when the mean sale price is ranked with all rows and with valid prices?
-      </p>
-      <p id="q3-answer" class="answer" aria-live="polite"></p>
+    <section class="question-section" aria-labelledby="q3-heading"><details class="question-details" id="q3" open><summary><span class="question-kicker"><span class="question-number">Q3</span><span class="question-title" id="q3-heading" role="heading" aria-level="2">Mean-price rank shifts<span class="question-name">Effect of the price rule</span></span></span></summary><div class="section-content">
+      <p class="question-prompt">Which cities change rank when the mean sale price is ranked with all rows and with valid prices?</p>
+      <div class="answer-card"><p id="q3-answer" class="answer" aria-live="polite"></p></div>
       <p class="q3-explanation">
         The all-rows ranking includes every sale, including prices below $10,000 and above $5,000,000.
         The valid-price ranking includes prices from $10,000 through $5,000,000, inclusive, and excludes
         prices outside those limits. Both rankings group by city and state and keep repeated street addresses.
       </p>
-      <p class="q3-method">
+      <details class="method-disclosure"><summary>Calculation method</summary><p class="q3-method">
         Q3 always uses the full dataset and is independent of the price rule in Q1 and any website filters.
         Means are ranked using their original, unrounded values.
-      </p>
+      </p></details>
       <p id="q3-status" class="status">Loading the full dataset for Q3…</p>
       <div id="q3-results"></div>
     </div></details></section>
 
-    <section class="question-section" aria-labelledby="q4-heading"><details class="question-details" id="q4" open><summary><span class="question-title" id="q4-heading" role="heading" aria-level="2">Q4</span></summary><div class="section-content">
-      <p class="intro">
+    <section class="question-section" aria-labelledby="q4-heading"><details class="question-details" id="q4" open><summary><span class="question-kicker"><span class="question-number">Q4</span><span class="question-title" id="q4-heading" role="heading" aria-level="2">Year-over-year prices<span class="question-name">Median change across campus areas</span></span></span></summary><div class="section-content">
+      <p class="question-prompt">
         For each campus area, what was the percent change in median sale price from 2024 to 2025?
       </p>
-      <p id="q4-answer" class="answer" aria-live="polite"></p>
-      <p class="q4-method">
+      <div class="answer-card"><p id="q4-answer" class="answer" aria-live="polite"></p></div>
+      <details class="method-disclosure"><summary>Calculation method</summary><p class="q4-method">
         Q4 groups sales by university and uses sale_date to select 2024 and 2025 closings.
         Prices from $10,000 to $5,000,000, inclusive, are included; repeated street addresses
         are retained. The calculation uses the full dataset and is independent of website filters.
-      </p>
+      </p></details>
       <p id="q4-status" class="status">Loading the full dataset for Q4…</p>
       <div id="q4-results"></div>
     </div></details></section>
 
-    <section class="question-section" aria-labelledby="q5-heading"><details class="question-details" id="q5" open><summary><span class="question-title" id="q5-heading" role="heading" aria-level="2">Q5</span></summary><div class="section-content">
-      <p class="intro">
-        For each campus area, what is the median days on market? Which campus area is the slowest
-        (highest median), and which is the fastest (lowest median)?
-      </p>
-      <p id="q5-answer" class="answer" aria-live="polite"></p>
-      <p class="q5-method">
+    <section class="question-section" aria-labelledby="q5-heading"><details class="question-details" id="q5" open><summary><span class="question-kicker"><span class="question-number">Q5</span><span class="question-title" id="q5-heading" role="heading" aria-level="2">Time to contract<span class="question-name">Median days on market by campus</span></span></span></summary><div class="section-content">
+      <p class="question-prompt">For each campus area, what is the median days on market? Which campus area is the slowest (highest median), and which is the fastest (lowest median)?</p>
+      <div class="answer-card"><p id="q5-answer" class="answer" aria-live="polite"></p></div>
+      <details class="method-disclosure"><summary>Calculation method</summary><p class="q5-method">
         Q5 groups by university, includes sales priced from $10,000 to $5,000,000 inclusive, and
         calculates days on market as contract date minus list date only when both dates are present.
         Repeated street addresses are retained. Results use the full dataset and do not change with website filters.
-      </p>
+      </p></details>
       <p id="q5-status" class="status">Loading the full dataset for Q5…</p>
       <div id="q5-results"></div>
     </div></details></section>
 
-    <section class="question-section" aria-labelledby="q6-heading"><details class="question-details" id="q6" open><summary><span class="question-title" id="q6-heading" role="heading" aria-level="2">Q6</span></summary><div class="section-content">
-      <p class="intro">
-        For each campus area, what is the total annual property tax as a percent of the total sale price?
-        Which campus area has the highest tax burden, and which has the lowest?
-      </p>
-      <p id="q6-answer" class="answer" aria-live="polite"></p>
-      <p class="q6-method">
+    <section class="question-section" aria-labelledby="q6-heading"><details class="question-details" id="q6" open><summary><span class="question-kicker"><span class="question-number">Q6</span><span class="question-title" id="q6-heading" role="heading" aria-level="2">Property-tax burden<span class="question-name">Annual tax relative to sale price</span></span></span></summary><div class="section-content">
+      <p class="question-prompt">For each campus area, what is the total annual property tax as a percent of the total sale price? Which campus area has the highest tax burden, and which has the lowest?</p>
+      <div class="answer-card"><p id="q6-answer" class="answer" aria-live="polite"></p></div>
+      <details class="method-disclosure"><summary>Calculation method</summary><p class="q6-method">
         Q6 groups by university and includes sales priced from $10,000 to $5,000,000, inclusive,
         only when annual property tax is greater than zero and less than 10% of the sale price.
         Tax and sale-price totals use the same qualifying sales; repeated street addresses are retained.
         Tax burden is total annual property tax divided by total sale price, multiplied by 100.
         Rankings use unrounded totals from the full dataset and do not change with website filters.
-      </p>
+      </p></details>
       <p id="q6-status" class="status">Loading the full dataset for Q6…</p>
       <div id="q6-results"></div>
     </div></details></section>
 
-    <section class="question-section" aria-labelledby="q7-heading"><details class="question-details" id="q7" open><summary><span class="question-title" id="q7-heading" role="heading" aria-level="2">Q7</span></summary><div class="section-content">
-      <p class="intro">
-        For a selected number of bedrooms, which city has the lowest median sale price?
-      </p>
-      <p id="q7-answer" class="answer" aria-live="polite"></p>
-      <p class="q7-method">
+    <section class="question-section" aria-labelledby="q7-heading"><details class="question-details" id="q7" open><summary><span class="question-kicker"><span class="question-number">Q7</span><span class="question-title" id="q7-heading" role="heading" aria-level="2">Price by bedrooms<span class="question-name">Lowest city median by home size</span></span></span></summary><div class="section-content">
+      <p class="question-prompt">For a selected number of bedrooms, which city has the lowest median sale price?</p>
+      <div class="answer-card"><p id="q7-answer" class="answer" aria-live="polite"></p></div>
+      <details class="method-disclosure"><summary>Calculation method</summary><p class="q7-method">
         Q7 includes homes with exactly the selected number of bedrooms and sale prices from
         $10,000 to $5,000,000, inclusive. Results are grouped by city and state; repeated street
         addresses are retained.
-      </p>
+      </p></details>
       <div class="q7-controls">
         <label for="q7-bedrooms">Number of bedrooms</label>
         <select id="q7-bedrooms" disabled>
@@ -3772,16 +3752,14 @@
       <div id="q7-results"></div>
     </div></details></section>
 
-    <section class="question-section" aria-labelledby="q8-heading"><details class="question-details" id="q8" open><summary><span class="question-title" id="q8-heading" role="heading" aria-level="2">Q8</span></summary><div class="section-content">
-      <p class="intro">
-        For a selected sale-price range, which city has the shortest median days on market?
-      </p>
-      <p id="q8-answer" class="answer" aria-live="polite"></p>
-      <p class="q8-method">
+    <section class="question-section" aria-labelledby="q8-heading"><details class="question-details" id="q8" open><summary><span class="question-kicker"><span class="question-number">Q8</span><span class="question-title" id="q8-heading" role="heading" aria-level="2">Selling speed by budget<span class="question-name">Days on market across a selected range</span></span></span></summary><div class="section-content">
+      <p class="question-prompt">For a selected sale-price range, which city has the shortest median days on market?</p>
+      <div class="answer-card"><p id="q8-answer" class="answer" aria-live="polite"></p></div>
+      <details class="method-disclosure"><summary>Calculation method</summary><p class="q8-method">
         Q8 groups by city and state, uses sale prices from $10,000 to $5,000,000 inclusive,
         and calculates days on market as contract date minus list date only when both dates are present.
         Repeated street addresses are retained.
-      </p>
+      </p></details>
       <div class="q8-controls">
         <div class="q8-field">
           <label for="q8-min-price">Minimum sale price</label>
@@ -3799,16 +3777,14 @@
       <div id="q8-results"></div>
     </div></details></section>
 
-    <section class="question-section" aria-labelledby="q9-heading"><details class="question-details" id="q9" open><summary><span class="question-title" id="q9-heading" role="heading" aria-level="2">Q9</span></summary><div class="section-content">
-      <p class="intro">
-        For a selected city and year, how many sales were recorded in each month?
-      </p>
-      <p id="q9-answer" class="answer" aria-live="polite"></p>
-      <p class="method">
+    <section class="question-section" aria-labelledby="q9-heading"><details class="question-details" id="q9" open><summary><span class="question-kicker"><span class="question-number">Q9</span><span class="question-title" id="q9-heading" role="heading" aria-level="2">Monthly sales rhythm<span class="question-name">Closings by selected city and year</span></span></span></summary><div class="section-content">
+      <p class="question-prompt">For a selected city and year, how many sales were recorded in each month from January to December? Which month had the most sales?</p>
+      <div class="answer-card"><p id="q9-answer" class="answer" aria-live="polite"></p></div>
+      <details class="method-disclosure"><summary>Calculation method</summary><p class="method">
         Q9 groups cities by city and state and uses sale_date to select the year and month.
         Every row with a valid sale_date is included, regardless of sale price; repeated street
         addresses are retained.
-      </p>
+      </p></details>
       <div class="q9-controls">
         <div class="q9-field">
           <label for="q9-city">City</label>
@@ -3827,18 +3803,15 @@
       <div id="q9-results"></div>
     </div></details></section>
 
-    <section class="question-section" aria-labelledby="q10-heading"><details class="question-details" id="q10" open><summary><span class="question-title" id="q10-heading" role="heading" aria-level="2">Q10</span></summary><div class="section-content">
-      <p class="intro">
-        For a selected campus area, maximum budget, and minimum number of bedrooms, what is the
-        median distance to campus?
-      </p>
-      <p id="q10-answer" class="answer" aria-live="polite"></p>
-      <p class="method">
+    <section class="question-section" aria-labelledby="q10-heading"><details class="question-details" id="q10" open><summary><span class="question-kicker"><span class="question-number">Q10</span><span class="question-title" id="q10-heading" role="heading" aria-level="2">Distance to campus<span class="question-name">Homes within a selected budget and size</span></span></span></summary><div class="section-content">
+      <p class="question-prompt">For a selected campus area, maximum budget, and minimum number of bedrooms, what is the median distance to campus, and how many sales meet the conditions?</p>
+      <div class="answer-card"><p id="q10-answer" class="answer" aria-live="polite"></p></div>
+      <details class="method-disclosure"><summary>Calculation method</summary><p class="method">
         Q10 groups by university and includes sale prices from $10,000 to $5,000,000, inclusive,
         that are no greater than the selected budget. A higher budget does not raise the
         $5,000,000 price limit. Homes must have at least the selected number of bedrooms.
         Distances use <code>miles_to_campus</code> as recorded; repeated street addresses are retained.
-      </p>
+      </p></details>
       <div class="q10-controls">
         <div class="q10-field">
           <label for="q10-campus">Campus area</label>
@@ -3864,7 +3837,7 @@
 
     <section id="insights" class="question-section" aria-labelledby="insights-heading">
       <h2 id="insights-heading">Insights</h2>
-      <h3 class="insights-subheading">P1. Data Quality</h3>
+      <h3 class="insights-subheading"><span>P1.</span> Data quality and price rule</h3>
       <p>
         Some sale prices are unrealistic, so they can distort a summary of home values. The data
         description sheet warns about impossible prices and asks analysts to choose a rule and
@@ -3898,7 +3871,7 @@
       <div id="insights-results"></div>
       <p id="insights-change" class="insights-change"></p>
 
-      <h3 class="insights-subheading">P2. Working with a Coding Agent</h3>
+      <h3 class="insights-subheading"><span>P2.</span> Reflection on coding agents</h3>
       <p>
         Compared with doing the analysis myself using pandas or SQL in a Jupyter notebook, using
         GitHub Copilot saved me a lot of time. When I write code myself, I often spend a long time
